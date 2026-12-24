@@ -1,0 +1,52 @@
+{
+  "id": 7402,
+  "title": "银河漫游",
+  "original_title": "Across the Milky Way",
+  "release_date": "2024-09-21",
+  "poster_path": "/night.png",
+  "overview": "一名电台工程师追寻一段来自遥远星系的摩斯电码，穿过群山，等候回声。",
+  "imdb_id": "tt0740200",
+  "runtime": 128,
+  "tagline": "每颗星都有自己的频率。",
+  "genres": [
+    {
+      "name": "科幻"
+    },
+    {
+      "name": "冒险"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "CN"
+    }
+  ],
+  "vote_average": 8.36,
+  "vote_count": 37526,
+  "credits": {
+    "crew": [
+      {
+        "name": "叶远舟",
+        "job": "Director"
+      }
+    ],
+    "cast": [
+      {
+        "name": "林江",
+        "order": 0
+      },
+      {
+        "name": "夏云舒",
+        "order": 1
+      },
+      {
+        "name": "姜帆",
+        "order": 2
+      },
+      {
+        "name": "邱朗",
+        "order": 3
+      }
+    ]
+  }
+}

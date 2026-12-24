@@ -1,0 +1,368 @@
+[
+  {
+    "candidates": [
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      }
+    ],
+    "cinema": "万达影城（华南MALL店）",
+    "city": "东莞",
+    "expected": {
+      "address": "东莞市万江街道",
+      "latitude": 23,
+      "longitude": 113,
+      "name": "万达影城(华南MALL店)"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城（东莞华南MALL店）"
+      },
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      }
+    ],
+    "cinema": "万达影城（华南MALL店）",
+    "city": "东莞",
+    "expected": {
+      "address": "东莞市万江街道",
+      "latitude": 23,
+      "longitude": 113,
+      "name": "万达影城(华南MALL店)"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      }
+    ],
+    "cinema": "万达影城（华南MALL店）",
+    "city": "广州",
+    "expected": null
+  },
+  {
+    "candidates": [
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      },
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      }
+    ],
+    "cinema": "万达影城（华南MALL店）",
+    "city": "东莞",
+    "expected": null
+  },
+  {
+    "candidates": [
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      }
+    ],
+    "cinema": "万达影城（长安店）",
+    "city": "东莞",
+    "expected": null
+  },
+  {
+    "candidates": [
+      {
+        "address": "Tuen Mun, Hong Kong",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港",
+    "expected": {
+      "address": "Tuen Mun, Hong Kong",
+      "latitude": 22.4,
+      "longitude": 113.97,
+      "name": "百老汇电影中心"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Tuen Mun, Hong Kong",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "Hong Kong",
+    "expected": {
+      "address": "Tuen Mun, Hong Kong",
+      "latitude": 22.4,
+      "longitude": 113.97,
+      "name": "百老汇电影中心"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Tuen Mun, Hong Kong",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港特别行政区",
+    "expected": {
+      "address": "Tuen Mun, Hong Kong",
+      "latitude": 22.4,
+      "longitude": 113.97,
+      "name": "百老汇电影中心"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "路氹城, Macau",
+        "latitude": 22.15,
+        "longitude": 113.56,
+        "name": "银河影院"
+      }
+    ],
+    "cinema": "银河影院",
+    "city": "澳门",
+    "expected": {
+      "address": "路氹城, Macau",
+      "latitude": 22.15,
+      "longitude": 113.56,
+      "name": "银河影院"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "路氹城, Macau",
+        "latitude": 22.15,
+        "longitude": 113.56,
+        "name": "银河影院"
+      }
+    ],
+    "cinema": "银河影院",
+    "city": "Macao",
+    "expected": {
+      "address": "路氹城, Macau",
+      "latitude": 22.15,
+      "longitude": 113.56,
+      "name": "银河影院"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "松山区, Taipei",
+        "latitude": 25.04,
+        "longitude": 121.56,
+        "name": "诚品电影院"
+      }
+    ],
+    "cinema": "诚品电影院",
+    "city": "台北市",
+    "expected": {
+      "address": "松山区, Taipei",
+      "latitude": 25.04,
+      "longitude": 121.56,
+      "name": "诚品电影院"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "松山区, Taipei",
+        "latitude": 25.04,
+        "longitude": 121.56,
+        "name": "诚品电影院"
+      }
+    ],
+    "cinema": "诚品电影院",
+    "city": "Taipei",
+    "expected": {
+      "address": "松山区, Taipei",
+      "latitude": 25.04,
+      "longitude": 121.56,
+      "name": "诚品电影院"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Shinjuku, Tokyo",
+        "latitude": 35.69,
+        "longitude": 139.7,
+        "name": "新宿バルト9"
+      }
+    ],
+    "cinema": "新宿バルト9",
+    "city": "东京",
+    "expected": {
+      "address": "Shinjuku, Tokyo",
+      "latitude": 35.69,
+      "longitude": 139.7,
+      "name": "新宿バルト9"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Shinjuku, Tokyo",
+        "latitude": 35.69,
+        "longitude": 139.7,
+        "name": "新宿バルト9"
+      }
+    ],
+    "cinema": "新宿バルト9",
+    "city": "Tokyo",
+    "expected": {
+      "address": "Shinjuku, Tokyo",
+      "latitude": 35.69,
+      "longitude": 139.7,
+      "name": "新宿バルト9"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Tuen Mun, Hong Kong",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      },
+      {
+        "address": "Causeway Bay, Hong Kong",
+        "latitude": 22.28,
+        "longitude": 114.18,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港",
+    "expected": null
+  },
+  {
+    "candidates": [
+      {
+        "address": "Guangzhou, China",
+        "latitude": 23.13,
+        "longitude": 113.26,
+        "name": "百老汇电影中心"
+      },
+      {
+        "address": "Tuen Mun, Hong Kong",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港",
+    "expected": {
+      "address": "Tuen Mun, Hong Kong",
+      "latitude": 22.4,
+      "longitude": 113.97,
+      "name": "百老汇电影中心"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Tuen Mun, New Territories",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港",
+    "expected": {
+      "address": "Tuen Mun, New Territories",
+      "latitude": 22.4,
+      "longitude": 113.97,
+      "name": "百老汇电影中心"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "Tuen Mun, New Territories",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      },
+      {
+        "address": "Tsim Sha Tsui, Kowloon",
+        "latitude": 22.3,
+        "longitude": 114.17,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港",
+    "expected": null
+  },
+  {
+    "candidates": [
+      {
+        "address": "深圳市罗湖区",
+        "latitude": 22.54,
+        "longitude": 114.11,
+        "name": "百老汇广场"
+      },
+      {
+        "address": "Tuen Mun, New Territories",
+        "latitude": 22.4,
+        "longitude": 113.97,
+        "name": "百老汇电影中心"
+      }
+    ],
+    "cinema": "百老汇电影中心",
+    "city": "香港",
+    "expected": {
+      "address": "Tuen Mun, New Territories",
+      "latitude": 22.4,
+      "longitude": 113.97,
+      "name": "百老汇电影中心"
+    }
+  },
+  {
+    "candidates": [
+      {
+        "address": "东莞市万江街道",
+        "latitude": 23,
+        "longitude": 113,
+        "name": "万达影城(华南MALL店)"
+      }
+    ],
+    "cinema": "万达影城（华南MALL店）",
+    "city": "广州",
+    "expected": null
+  }
+]

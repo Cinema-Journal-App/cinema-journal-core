@@ -1,0 +1,6 @@
+[
+  {"name":"中国电影资料馆艺术影院","city":"北京","osm":"node/6389975501","latitude":39.9515387,"longitude":116.3633499,"mapKit":[39.953044,116.369805]},
+  {"name":"百老匯電影中心","city":"香港","osm":"way/160323956","latitude":22.3106463,"longitude":114.168979,"mapKit":[22.307943,114.173928]},
+  {"name":"信義威秀影城","city":"台北","osm":"relation/18356791","latitude":25.0353443,"longitude":121.5666454,"mapKit":[25.032663,121.57104]},
+  {"name":"TOHOシネマズ 新宿","city":"东京","osm":"node/3623054195","latitude":35.6951537,"longitude":139.7019637,"mapKit":null}
+]

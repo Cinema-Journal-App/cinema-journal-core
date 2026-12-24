@@ -1,0 +1,116 @@
+{
+  "_type": "yingjian-backup",
+  "version": 1,
+  "exportedAt": "2026-12-22T10:15:53Z",
+  "schema": 4,
+  "records": [
+    {
+      "id": "p01",
+      "title": "银河漫游",
+      "date": "2026.12.25",
+      "format": "IMAX 2D",
+      "cinema": "中国电影资料馆艺术影院",
+      "hall": "IMAX厅",
+      "seat": "5排8座",
+      "price": 68,
+      "currency": "CNY",
+      "note": null,
+      "special": "IMAX 激光",
+      "region": "北京",
+      "year": 2026,
+      "updatedAt": 1700000000001
+    },
+    {
+      "id": "p02",
+      "title": "雾港来信",
+      "date": "2026.12.22",
+      "format": "杜比视界 2D",
+      "cinema": "百老匯電影中心",
+      "hall": "杜比影院",
+      "seat": "6排9座",
+      "price": 78,
+      "currency": "CNY",
+      "note": "散场后还有薄雾。长镜头里那艘渡船，第二遍看才明白它要驶向哪里。",
+      "special": "杜比影院",
+      "region": "香港",
+      "year": 2026,
+      "updatedAt": 1700000000002
+    },
+    {
+      "id": "p03",
+      "title": "夏日终曲",
+      "date": "2026.12.18",
+      "format": "35mm 胶片",
+      "cinema": "信義威秀影城",
+      "hall": "1号厅",
+      "seat": "7排10座",
+      "price": 40,
+      "currency": "CNY",
+      "note": null,
+      "special": null,
+      "region": "台北",
+      "year": 2026,
+      "updatedAt": 1700000000003
+    },
+    {
+      "id": "p04",
+      "title": "东京来客",
+      "date": "2026.11.27",
+      "format": "IMAX 2D",
+      "cinema": "TOHOシネマズ 新宿",
+      "hall": "8号厅",
+      "seat": "8排11座",
+      "price": 2000,
+      "currency": "JPY",
+      "note": null,
+      "special": "IMAX",
+      "region": "东京",
+      "year": 2026,
+      "updatedAt": 1700000000004
+    }
+  ],
+  "tombstones": [],
+  "cinemaCorrections": {
+    "东京\nTOHOシネマズ 新宿": {
+      "location": {
+        "name": "TOHOシネマズ 新宿",
+        "address": "东京",
+        "latitude": 35.6951537,
+        "longitude": 139.7019637
+      },
+      "updatedAt": 1797934544439
+    },
+    "北京\n中国电影资料馆艺术影院": {
+      "location": {
+        "name": "中国电影资料馆艺术影院",
+        "address": "北京",
+        "latitude": 39.9515387,
+        "longitude": 116.3633499
+      },
+      "updatedAt": 1797934507070
+    },
+    "台北\n信義威秀影城": {
+      "location": {
+        "name": "信義威秀影城",
+        "address": "台北",
+        "latitude": 25.0353443,
+        "longitude": 121.5666454
+      },
+      "updatedAt": 1797934532706
+    },
+    "香港\n百老匯電影中心": {
+      "location": {
+        "name": "百老匯電影中心",
+        "address": "香港",
+        "latitude": 22.3106463,
+        "longitude": 114.168979
+      },
+      "updatedAt": 1797934519406
+    }
+  },
+  "posters": {},
+  "settings": {
+    "appearance": "system",
+    "homeLayout": "wall"
+  }
+}

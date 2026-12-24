@@ -1,0 +1,2254 @@
+{
+  "layout": {
+    "lines": [
+      {
+        "height": 30,
+        "text": "7排8座",
+        "width": 100,
+        "x": 300,
+        "y": 100
+      },
+      {
+        "height": 30,
+        "text": "5号厅",
+        "width": 80,
+        "x": 40,
+        "y": 104
+      },
+      {
+        "height": 60,
+        "text": "星海归途",
+        "width": 200,
+        "x": 40,
+        "y": 20
+      }
+    ],
+    "text": "星海归途\n5号厅 7排8座"
+  },
+  "rendered": {
+    "expected": {
+      "cinema": "示例影城（测试广场店）",
+      "city": "",
+      "currency": "CNY",
+      "date": "2026.12.20",
+      "format": "IMAX 2D",
+      "hall": "5号激光厅",
+      "note": "国语",
+      "price": 45,
+      "seat": "7排8座",
+      "special": null,
+      "title": "星海归途",
+      "uncertain": [
+        "title"
+      ]
+    },
+    "lines": [
+      {
+        "height": 63.99999999999994,
+        "text": "星海归途",
+        "width": 258,
+        "x": 41.999999937179496,
+        "y": 59.99999995897441
+      },
+      {
+        "height": 29.999999999999893,
+        "text": "2026年12月20日 周日19:30",
+        "width": 384,
+        "x": 39.9999981666667,
+        "y": 175.99999975000003
+      },
+      {
+        "height": 34.00000000000005,
+        "text": "示例影城（测试广场店）",
+        "width": 314,
+        "x": 39.999999913235285,
+        "y": 231.9999999749999
+      },
+      {
+        "height": 30.00000000000004,
+        "text": "5号激光厅 7排8座",
+        "width": 243.99999999999997,
+        "x": 39.999999926666675,
+        "y": 289.9999999833333
+      },
+      {
+        "height": 30.00000000000018,
+        "text": "国语 IMAX 2D",
+        "width": 190.00000000000003,
+        "x": 41.99999960454545,
+        "y": 347.9999999318181
+      },
+      {
+        "height": 30.788526535034244,
+        "text": "实付￥45.00",
+        "width": 168.28532409667972,
+        "x": 41.840401414421066,
+        "y": 404.5882042075936
+      }
+    ],
+    "text": "星海归途\n2026年12月20日 周日19:30\n示例影城（测试广场店）\n5号激光厅 7排8座\n国语 IMAX 2D\n实付￥45.00"
+  },
+  "prompts": {
+    "hinted": "这是一张电影取票/购票页面的截图（可能来自淘票票、猫眼、影院小程序或取票机照片）。请提取观影信息，严格只输出 JSON，不要输出任何其他文字：\n\n{\n  \"title\": \"影片名（字符串）\",\n  \"date\": \"放映日期，格式 YYYY.MM.DD（月日不足两位补零），如 2026.03.15（字符串）\",\n  \"format\": \"影片拷贝版本，优先从这些值中选：2D、3D、IMAX 2D、IMAX 3D、杜比视界 2D、杜比视界 3D、CINITY 2D、CINITY 3D、CINITY LED 2D、CINITY LED 3D、中国巨幕 CGS 2D、中国巨幕 CGS 3D、4DX 2D、4DX 3D、MX4D 2D、MX4D 3D、ScreenX、IMAX 70mm 胶片、70mm 胶片、35mm 胶片、16mm 胶片、球幕 2D、球幕 3D（字符串）\",\n  \"cinema\": \"影院全称，含分店名（字符串）\",\n  \"hall\": \"影厅名称（字符串）\",\n  \"seat\": \"座位，如 5排13座；多张票用空格分隔（字符串）\",\n  \"price\": \"实际支付总价的数字，不含货币符号；截图中只有积分/通兑/兑换码而无金额时填 null\",\n  \"currency\": \"price 的币种代码，从 CNY、HKD、MOP、TWD、USD、EUR、JPY、KRW 中选；人民币填 CNY，港币填 HKD，以此类推；无法确定填 CNY\",\n  \"note\": \"有价值的信息：点映、路演、观影团、国语配音等，没有则填 null\",\n  \"special\": \"特效厅标注，仅当影厅为特效厅时填写，优先从这些值中选：IMAX Xenon、IMAX COLA、IMAX XT、IMAX GT、IMAX GT 胶片、IMAX 球幕、杜比影院、杜比视界·全景声厅、杜比全景声厅、CINITY、CINITY LED、中国巨幕 CGS、LUXE 巨幕、Onyx LED、4DX、MX4D、ScreenX、球幕影院、天象厅、360° 环幕、飞行影院、4D 动感；普通厅填 null\",\n  \"city\": \"影院所在城市，如 深圳、东莞，不带「市」字（字符串）\",\n  \"uncertain\": \"你没把握的字段名数组，如 [\\\"date\\\", \\\"price\\\"]；都有把握填 []\"\n}\n\n注意：\n- date 是放映日期，不是购票日期；只有月日没有年份时，结合截图中的购票时间或当前年份推断（今天是 2026 年 12 月 17 日）\n- format 注意区分新旧标注：票面写「杜比影院」也按新标注填「杜比视界 2D / 杜比视界 3D」\n- 无法确定的字段：字符串填 \"\"，price/note/special 填 null\n\n下面是手机本机文字识别（OCR）从这张图里读出的文字，可能有错字、顺序也可能乱，只用来对照截图里看不清的小字，以截图为准：\n<<<\n星海归途\n示例影城（测试广场店）\n>>>",
+    "ocr": "星海归途\n示例影城（测试广场店）",
+    "plain": "这是一张电影取票/购票页面的截图（可能来自淘票票、猫眼、影院小程序或取票机照片）。请提取观影信息，严格只输出 JSON，不要输出任何其他文字：\n\n{\n  \"title\": \"影片名（字符串）\",\n  \"date\": \"放映日期，格式 YYYY.MM.DD（月日不足两位补零），如 2026.03.15（字符串）\",\n  \"format\": \"影片拷贝版本，优先从这些值中选：2D、3D、IMAX 2D、IMAX 3D、杜比视界 2D、杜比视界 3D、CINITY 2D、CINITY 3D、CINITY LED 2D、CINITY LED 3D、中国巨幕 CGS 2D、中国巨幕 CGS 3D、4DX 2D、4DX 3D、MX4D 2D、MX4D 3D、ScreenX、IMAX 70mm 胶片、70mm 胶片、35mm 胶片、16mm 胶片、球幕 2D、球幕 3D（字符串）\",\n  \"cinema\": \"影院全称，含分店名（字符串）\",\n  \"hall\": \"影厅名称（字符串）\",\n  \"seat\": \"座位，如 5排13座；多张票用空格分隔（字符串）\",\n  \"price\": \"实际支付总价的数字，不含货币符号；截图中只有积分/通兑/兑换码而无金额时填 null\",\n  \"currency\": \"price 的币种代码，从 CNY、HKD、MOP、TWD、USD、EUR、JPY、KRW 中选；人民币填 CNY，港币填 HKD，以此类推；无法确定填 CNY\",\n  \"note\": \"有价值的信息：点映、路演、观影团、国语配音等，没有则填 null\",\n  \"special\": \"特效厅标注，仅当影厅为特效厅时填写，优先从这些值中选：IMAX Xenon、IMAX COLA、IMAX XT、IMAX GT、IMAX GT 胶片、IMAX 球幕、杜比影院、杜比视界·全景声厅、杜比全景声厅、CINITY、CINITY LED、中国巨幕 CGS、LUXE 巨幕、Onyx LED、4DX、MX4D、ScreenX、球幕影院、天象厅、360° 环幕、飞行影院、4D 动感；普通厅填 null\",\n  \"city\": \"影院所在城市，如 深圳、东莞，不带「市」字（字符串）\",\n  \"uncertain\": \"你没把握的字段名数组，如 [\\\"date\\\", \\\"price\\\"]；都有把握填 []\"\n}\n\n注意：\n- date 是放映日期，不是购票日期；只有月日没有年份时，结合截图中的购票时间或当前年份推断（今天是 2026 年 12 月 17 日）\n- format 注意区分新旧标注：票面写「杜比影院」也按新标注填「杜比视界 2D / 杜比视界 3D」\n- 无法确定的字段：字符串填 \"\"，price/note/special 填 null"
+  },
+  "fenced": {
+    "expected": {
+      "cinema": "万达影城（华南MALL店）",
+      "city": "",
+      "currency": "CNY",
+      "date": "2025.11.26",
+      "format": "IMAX 3D",
+      "hall": "IMAX厅",
+      "note": null,
+      "price": 98.5,
+      "seat": "7排10座 7排11座",
+      "special": "IMAX GT",
+      "title": "疯狂动物城2",
+      "uncertain": []
+    },
+    "text": "好的，识别结果如下：\n```json\n{\"title\":\" 疯狂动物城2 \",\"date\":\"2025.11.26\",\"format\":\"IMAX 3D\",\"cinema\":\"万达影城（华南MALL店）\",\n \"hall\":\"IMAX厅\",\"seat\":\"7排10座 7排11座\",\"price\":98.5,\"currency\":\"cny\",\"note\":null,\"special\":\"IMAX GT\"}\n```"
+  },
+  "keyCheck": {
+    "models": [
+      "kimi-k2.5"
+    ],
+    "url": "https://api.moonshot.cn/v1/models"
+  },
+  "tickets": [
+    {
+      "expected": {
+        "cinema": "万达影城（CBD万达广场店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.15",
+        "format": "IMAX 2D",
+        "hall": "1号激光IMAX厅",
+        "note": null,
+        "price": 68,
+        "seat": "5排13座",
+        "special": null,
+        "title": "流浪地球3",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 40,
+          "text": "流浪地球3",
+          "width": 100,
+          "x": 0,
+          "y": 10
+        },
+        {
+          "height": 20,
+          "text": "2026年8月15日 19:30",
+          "width": 100,
+          "x": 0,
+          "y": 60
+        },
+        {
+          "height": 20,
+          "text": "万达影城（CBD万达广场店）",
+          "width": 100,
+          "x": 0,
+          "y": 90
+        },
+        {
+          "height": 20,
+          "text": "1号激光IMAX厅 5排13座",
+          "width": 100,
+          "x": 0,
+          "y": 120
+        },
+        {
+          "height": 20,
+          "text": "实付：¥68.00",
+          "width": 100,
+          "x": 0,
+          "y": 150
+        }
+      ],
+      "text": "流浪地球3 2026年8月15日 19:30 万达影城（CBD万达广场店） 1号激光IMAX厅 5排13座 实付：¥68.00 淘票票 取票码 1234",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.15",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2026年8月15日 某影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.15",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2026-08-15 某影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.15",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2026.08.15 某影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "5排13座 5排14座",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "5排13座 5排14座 5排13座 某影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "HKD",
+        "date": "2026.01.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 110,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "price"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某電影 2026年1月1日 百老匯戲院 HK$110",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 50,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价¥45 服务费¥5 实付¥50 某影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "杜比视界 3D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某片 2026年1月1日 某影城 杜比影院 3D",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "CINITY LED 2D",
+        "hall": "LED厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "CINITY LED",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某片 2026年1月1日 某影城 CINITY LED厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "IMAX 3D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某片 2026年1月1日 某影城 IMAX 3D",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "3D",
+        "hall": "杜比全景声厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比全景声厅",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某片 2026年1月1日 某影城 杜比全景声厅 3D",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "CINITY 3D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "CINITY",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某片 2026年1月1日 某影城 CINITY 3D 全景声",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2024.01.01",
+        "format": "IMAX 70mm 胶片",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX GT 胶片",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "奥本海默 2024年1月1日 某影城 IMAX 70mm 胶片",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2024.01.01",
+        "format": "IMAX 2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX 球幕",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "宇宙探秘 2024年1月1日 科技馆 IMAX 球幕 2D",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2024.01.01",
+        "format": "球幕 2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "球幕影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "穹顶星空 2024年1月1日 天文馆 球幕影院 2D",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2024.01.01",
+        "format": "35mm 胶片",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "花样年华 2024年1月1日 资料馆 35mm 胶片",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "2D",
+        "hall": "",
+        "note": "点映 路演",
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某片 2026年1月1日 某影城 超前点映场 主创路演",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "幸福蓝海影城（江宁店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "长安的荔枝",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 20,
+          "text": "淘票票",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 44,
+          "text": "长安的荔枝",
+          "width": 100,
+          "x": 0,
+          "y": 30
+        },
+        {
+          "height": 18,
+          "text": "2026年8月1日",
+          "width": 100,
+          "x": 0,
+          "y": 90
+        },
+        {
+          "height": 18,
+          "text": "幸福蓝海影城（江宁店）",
+          "width": 100,
+          "x": 0,
+          "y": 120
+        }
+      ],
+      "text": "淘票票 长安的荔枝 2026年8月1日 幸福蓝海影城（江宁店）",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 30,
+          "text": "取票二维码",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 18,
+          "text": "2026年8月1日",
+          "width": 100,
+          "x": 0,
+          "y": 40
+        }
+      ],
+      "text": "取票二维码 2026年8月1日",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "date"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "沙丘3 12月20日 周日 19:30 某影城",
+      "today": "2026-12-18"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.11.03",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "date"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "11月3日 某影城",
+      "today": "2026-12-18"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2025.06.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "date"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "6月1日 某影城",
+      "today": "2026-01-10"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.03.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "date"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "3月1日 某影城",
+      "today": "2026-01-10"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2月30日 某影城",
+      "today": "2026-12-18"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "下单时间 2026-12-01 10:02 沙丘3 2026年12月20日 周日 19:30 万达影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.08.15",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2026.08.15 2026.08.16",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "万达影城（华南MALL店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 20,
+          "text": "影院：万达影城(华南MALL店)",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "text": "影院：万达影城(华南MALL店)",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 3D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某影城 IMAX3D",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "中国巨幕 CGS 3D",
+        "hall": "D厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "中国巨幕 CGS",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某影城 中国巨幕3D厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "4DX 2D",
+        "hall": "DX厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "4DX",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某影城 4DX厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 39.9,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "price"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "某影城 ¥39.9",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "东莞",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [
+        "东",
+        "深圳",
+        "东莞"
+      ],
+      "lines": [],
+      "text": "万达影城（东莞华南MALL店）",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [
+        "深圳"
+      ],
+      "lines": [],
+      "text": "某影城",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 50,
+        "seat": "5排6座",
+        "special": null,
+        "title": "沙丘3",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 50,
+          "text": "19:30",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 50,
+          "text": "沙丘3",
+          "width": 100,
+          "x": 0,
+          "y": 60
+        },
+        {
+          "height": 40,
+          "text": "1234 5678",
+          "width": 100,
+          "x": 0,
+          "y": 120
+        },
+        {
+          "height": 20,
+          "text": "某影城",
+          "width": 100,
+          "x": 0,
+          "y": 200
+        },
+        {
+          "height": 20,
+          "text": "5排6座",
+          "width": 100,
+          "x": 0,
+          "y": 230
+        },
+        {
+          "height": 20,
+          "text": "2026年12月20日",
+          "width": 100,
+          "x": 0,
+          "y": 260
+        },
+        {
+          "height": 20,
+          "text": "实付 ¥50",
+          "width": 100,
+          "x": 0,
+          "y": 290
+        }
+      ],
+      "text": "19:30 沙丘3 1234 5678 某影城 5排6座 2026年12月20日 实付 ¥50",
+      "today": "2026-12-19"
+    }
+  ],
+  "ground": [
+    {
+      "aliases": {
+        "cinemas": {},
+        "halls": {},
+        "titles": {}
+      },
+      "draft": {
+        "cinema": "万达影城（东莞华南MALL店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "IMAX激光厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "沙丘 3",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "expected": {
+        "cinemaNote": {
+          "kind": "replaced",
+          "name": "万达影城（东莞华南MALL店）"
+        },
+        "draft": {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "激光IMAX厅",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": "IMAX GT",
+          "title": "沙丘3",
+          "uncertain": [
+            "special"
+          ]
+        },
+        "recognized": {
+          "cinema": "万达影城（东莞华南MALL店）",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "IMAX激光厅",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "沙丘 3",
+          "uncertain": [
+            "title"
+          ]
+        },
+        "region": "东莞",
+        "rememberedSpecial": true
+      },
+      "records": [
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.12.01",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "7排8座",
+          "special": "IMAX GT",
+          "title": "沙丘3",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.07.20",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "6排9座",
+          "special": "IMAX GT",
+          "title": "奥德赛",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.02",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排5座",
+          "special": null,
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.09",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排6座",
+          "special": "LUXE 巨幕",
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "示例影城（测试广场店）",
+          "currency": "CNY",
+          "date": "2026.03.01",
+          "format": "2D",
+          "hall": "1号厅",
+          "id": "5",
+          "note": null,
+          "price": null,
+          "region": "深圳",
+          "seat": "1排1座",
+          "special": null,
+          "title": "长夜",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "aliases": {
+        "cinemas": {},
+        "halls": {},
+        "titles": {}
+      },
+      "draft": {
+        "cinema": "万达影城(华南MALL店)",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "激光IMAX厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX 激光",
+        "title": "",
+        "uncertain": []
+      },
+      "expected": {
+        "cinemaNote": null,
+        "draft": {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "激光IMAX厅",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": "IMAX 激光",
+          "title": "",
+          "uncertain": []
+        },
+        "recognized": {
+          "cinema": "万达影城(华南MALL店)",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "激光IMAX厅",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": "IMAX 激光",
+          "title": "",
+          "uncertain": []
+        },
+        "region": "东莞",
+        "rememberedSpecial": false
+      },
+      "records": [
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.12.01",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "7排8座",
+          "special": "IMAX GT",
+          "title": "沙丘3",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.07.20",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "6排9座",
+          "special": "IMAX GT",
+          "title": "奥德赛",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.02",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排5座",
+          "special": null,
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.09",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排6座",
+          "special": "LUXE 巨幕",
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "示例影城（测试广场店）",
+          "currency": "CNY",
+          "date": "2026.03.01",
+          "format": "2D",
+          "hall": "1号厅",
+          "id": "5",
+          "note": null,
+          "price": null,
+          "region": "深圳",
+          "seat": "1排1座",
+          "special": null,
+          "title": "长夜",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "aliases": {
+        "cinemas": {},
+        "halls": {},
+        "titles": {}
+      },
+      "draft": {
+        "cinema": "博纳影城（滨江店）",
+        "city": "杭州",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "expected": {
+        "cinemaNote": null,
+        "draft": {
+          "cinema": "博纳影城（滨江店）",
+          "city": "杭州",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "",
+          "uncertain": []
+        },
+        "recognized": {
+          "cinema": "博纳影城（滨江店）",
+          "city": "杭州",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "",
+          "uncertain": []
+        },
+        "region": "杭州",
+        "rememberedSpecial": false
+      },
+      "records": [
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.12.01",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "7排8座",
+          "special": "IMAX GT",
+          "title": "沙丘3",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.07.20",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "6排9座",
+          "special": "IMAX GT",
+          "title": "奥德赛",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.02",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排5座",
+          "special": null,
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.09",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排6座",
+          "special": "LUXE 巨幕",
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "示例影城（测试广场店）",
+          "currency": "CNY",
+          "date": "2026.03.01",
+          "format": "2D",
+          "hall": "1号厅",
+          "id": "5",
+          "note": null,
+          "price": null,
+          "region": "深圳",
+          "seat": "1排1座",
+          "special": null,
+          "title": "长夜",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "aliases": {
+        "cinemas": {},
+        "halls": {},
+        "titles": {}
+      },
+      "draft": {
+        "cinema": "万达影城（宝安店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "expected": {
+        "cinemaNote": {
+          "kind": "suggestion",
+          "name": "万达影城（宝安大仟里店）"
+        },
+        "draft": {
+          "cinema": "万达影城（宝安店）",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "",
+          "uncertain": []
+        },
+        "recognized": {
+          "cinema": "万达影城（宝安店）",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "",
+          "uncertain": []
+        },
+        "region": "",
+        "rememberedSpecial": false
+      },
+      "records": [
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.12.01",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "7排8座",
+          "special": "IMAX GT",
+          "title": "沙丘3",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.07.20",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "6排9座",
+          "special": "IMAX GT",
+          "title": "奥德赛",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.02",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排5座",
+          "special": null,
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.09",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排6座",
+          "special": "LUXE 巨幕",
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "示例影城（测试广场店）",
+          "currency": "CNY",
+          "date": "2026.03.01",
+          "format": "2D",
+          "hall": "1号厅",
+          "id": "5",
+          "note": null,
+          "price": null,
+          "region": "深圳",
+          "seat": "1排1座",
+          "special": null,
+          "title": "长夜",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（宝安大仟里店）",
+          "currency": "CNY",
+          "date": "2026.01.01",
+          "format": "",
+          "hall": "",
+          "id": "6",
+          "note": null,
+          "price": null,
+          "region": "",
+          "seat": "",
+          "special": null,
+          "title": "长夜",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "aliases": {
+        "cinemas": {
+          "wandacinema华南": "万达影城 (华南 MALL 店)"
+        },
+        "halls": {
+          "万达影城 (华南 MALL 店)|3厅": "3号厅"
+        },
+        "titles": {
+          "星海归逢": "星海归途"
+        }
+      },
+      "draft": {
+        "cinema": "WANDA CINEMA 华南",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "2D",
+        "hall": "3厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "星海归逢",
+        "uncertain": []
+      },
+      "expected": {
+        "cinemaNote": {
+          "kind": "remembered",
+          "name": "WANDA CINEMA 华南"
+        },
+        "draft": {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "3号厅",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "星海归途",
+          "uncertain": []
+        },
+        "recognized": {
+          "cinema": "WANDA CINEMA 华南",
+          "city": "",
+          "currency": "CNY",
+          "date": "2026.12.20",
+          "format": "2D",
+          "hall": "3厅",
+          "note": null,
+          "price": null,
+          "seat": "",
+          "special": null,
+          "title": "星海归逢",
+          "uncertain": []
+        },
+        "region": "东莞",
+        "rememberedSpecial": false
+      },
+      "records": [
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.12.01",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "7排8座",
+          "special": "IMAX GT",
+          "title": "沙丘3",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.07.20",
+          "format": "IMAX 2D",
+          "hall": "激光IMAX厅",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "6排9座",
+          "special": "IMAX GT",
+          "title": "奥德赛",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.02",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排5座",
+          "special": null,
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城 (华南 MALL 店)",
+          "currency": "CNY",
+          "date": "2026.05.09",
+          "format": "2D",
+          "hall": "3号厅",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "东莞",
+          "seat": "5排6座",
+          "special": "LUXE 巨幕",
+          "title": "星海归途",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "示例影城（测试广场店）",
+          "currency": "CNY",
+          "date": "2026.03.01",
+          "format": "2D",
+          "hall": "1号厅",
+          "id": "5",
+          "note": null,
+          "price": null,
+          "region": "深圳",
+          "seat": "1排1座",
+          "special": null,
+          "title": "长夜",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ]
+    }
+  ],
+  "webTickets": [
+    {
+      "text": "流浪地球3 2026年8月15日 19:30 万达影城（CBD万达广场店） 1号激光IMAX厅 5排13座 实付：¥68.00 淘票票 取票码 1234",
+      "lines": [
+        {
+          "text": "流浪地球3",
+          "x": 0,
+          "y": 10,
+          "width": 100,
+          "height": 40
+        },
+        {
+          "text": "2026年8月15日 19:30",
+          "x": 0,
+          "y": 60,
+          "width": 100,
+          "height": 20
+        },
+        {
+          "text": "万达影城（CBD万达广场店）",
+          "x": 0,
+          "y": 90,
+          "width": 100,
+          "height": 20
+        },
+        {
+          "text": "1号激光IMAX厅 5排13座",
+          "x": 0,
+          "y": 120,
+          "width": 100,
+          "height": 20
+        },
+        {
+          "text": "实付：¥68.00",
+          "x": 0,
+          "y": 150,
+          "width": 100,
+          "height": 20
+        }
+      ],
+      "expected": {
+        "title": "流浪地球3",
+        "date": "2026.8.15",
+        "format": "IMAX 2D",
+        "cinema": "万达影城（CBD万达广场店）",
+        "hall": "1号激光IMAX厅",
+        "seat": "5排13座",
+        "price": 68,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "2026年8月15日 某影城",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.8.15",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "2026-08-15 某影城",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.8.15",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "2026.08.15 某影城",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.8.15",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "5排13座 5排14座 5排13座 某影城",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "5排13座 5排14座",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "某電影 2026年1月1日 百老匯戲院 HK$110",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.1.1",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": 110,
+        "currency": "HKD",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "票价¥45 服务费¥5 实付¥50 某影城",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": 50,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "某片 2026年1月1日 某影城 杜比影院 3D",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.1.1",
+        "format": "杜比视界 3D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": "杜比影院"
+      }
+    },
+    {
+      "text": "某片 2026年1月1日 某影城 CINITY LED厅",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.1.1",
+        "format": "CINITY LED 2D",
+        "cinema": "",
+        "hall": "LED厅",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": "CINITY LED"
+      }
+    },
+    {
+      "text": "某片 2026年1月1日 某影城 IMAX 3D",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.1.1",
+        "format": "IMAX 3D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "某片 2026年1月1日 某影城 杜比全景声厅 3D",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.1.1",
+        "format": "3D",
+        "cinema": "",
+        "hall": "杜比全景声厅",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": "杜比全景声厅"
+      }
+    },
+    {
+      "text": "奥本海默 2024年1月1日 某影城 IMAX 70mm 胶片",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2024.1.1",
+        "format": "IMAX 70mm 胶片",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": "IMAX GT 胶片"
+      }
+    },
+    {
+      "text": "穹顶星空 2024年1月1日 天文馆 球幕影院 2D",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2024.1.1",
+        "format": "球幕 2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": "球幕影院"
+      }
+    },
+    {
+      "text": "某片 2026年1月1日 某影城 超前点映场 主创路演",
+      "lines": [],
+      "expected": {
+        "title": "",
+        "date": "2026.1.1",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": "点映 路演",
+        "special": null
+      }
+    },
+    {
+      "text": "淘票票 长安的荔枝 2026年8月1日 幸福蓝海影城（江宁店）",
+      "lines": [
+        {
+          "text": "淘票票",
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 20
+        },
+        {
+          "text": "长安的荔枝",
+          "x": 0,
+          "y": 30,
+          "width": 100,
+          "height": 44
+        },
+        {
+          "text": "2026年8月1日",
+          "x": 0,
+          "y": 90,
+          "width": 100,
+          "height": 18
+        },
+        {
+          "text": "幸福蓝海影城（江宁店）",
+          "x": 0,
+          "y": 120,
+          "width": 100,
+          "height": 18
+        }
+      ],
+      "expected": {
+        "title": "长安的荔枝",
+        "date": "2026.8.1",
+        "format": "2D",
+        "cinema": "幸福蓝海影城（江宁店）",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    },
+    {
+      "text": "取票二维码 2026年8月1日",
+      "lines": [
+        {
+          "text": "取票二维码",
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 30
+        },
+        {
+          "text": "2026年8月1日",
+          "x": 0,
+          "y": 40,
+          "width": 100,
+          "height": 18
+        }
+      ],
+      "expected": {
+        "title": "",
+        "date": "2026.8.1",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "currency": "CNY",
+        "note": null,
+        "special": null
+      }
+    }
+  ],
+  "models": {
+    "rawIds": [
+      "text-10",
+      "test-vl",
+      "test-vl",
+      "tts-1",
+      "suggested",
+      "qwen3",
+      "embedding",
+      "text-2",
+      "Gpt-4",
+      "claude",
+      "kimi-k2.5",
+      "whisper",
+      "rerank",
+      "moderation",
+      "flash",
+      "  ",
+      ""
+    ],
+    "recommended": [
+      "suggested"
+    ],
+    "ids": [
+      "text-10",
+      "test-vl",
+      "tts-1",
+      "suggested",
+      "qwen3",
+      "embedding",
+      "text-2",
+      "Gpt-4",
+      "claude",
+      "kimi-k2.5",
+      "whisper",
+      "rerank",
+      "moderation",
+      "flash"
+    ],
+    "choices": [
+      "flash",
+      "kimi-k2.5",
+      "test-vl",
+      "claude",
+      "Gpt-4",
+      "qwen3",
+      "text-2",
+      "text-10"
+    ]
+  },
+  "providers": [
+    {
+      "body": {
+        "model": "deepseek-flash",
+        "temperature": 0.1,
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                }
+              },
+              {
+                "type": "text",
+                "text": "$hinted"
+              }
+            ],
+            "role": "user"
+          }
+        ]
+      },
+      "id": "deepseek",
+      "model": "deepseek-flash",
+      "url": "https://api.deepseek.com/v1/chat/completions"
+    },
+    {
+      "body": {
+        "model": "kimi-k2.5",
+        "temperature": 1,
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                }
+              },
+              {
+                "type": "text",
+                "text": "$hinted"
+              }
+            ],
+            "role": "user"
+          }
+        ]
+      },
+      "id": "moonshot",
+      "model": "kimi-k2.5",
+      "url": "https://api.moonshot.cn/v1/chat/completions"
+    },
+    {
+      "body": {
+        "model": "qwen3.6-flash",
+        "temperature": 0.1,
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                }
+              },
+              {
+                "type": "text",
+                "text": "$hinted"
+              }
+            ],
+            "role": "user"
+          }
+        ]
+      },
+      "id": "qwen",
+      "model": "qwen3.6-flash",
+      "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    },
+    {
+      "body": {
+        "model": "doubao-seed-1-6-vision-250815",
+        "temperature": 0.1,
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                }
+              },
+              {
+                "type": "text",
+                "text": "$hinted"
+              }
+            ],
+            "role": "user"
+          }
+        ]
+      },
+      "id": "ark",
+      "model": "doubao-seed-1-6-vision-250815",
+      "url": "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+    },
+    {
+      "body": {
+        "model": "gemini-2.5-flash",
+        "temperature": 0.1,
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                }
+              },
+              {
+                "type": "text",
+                "text": "$hinted"
+              }
+            ],
+            "role": "user"
+          }
+        ]
+      },
+      "id": "gemini",
+      "model": "gemini-2.5-flash",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    },
+    {
+      "body": {
+        "model": "gpt-4.1-mini",
+        "temperature": 0.1,
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                }
+              },
+              {
+                "type": "text",
+                "text": "$hinted"
+              }
+            ],
+            "role": "user"
+          }
+        ]
+      },
+      "id": "openai",
+      "model": "gpt-4.1-mini",
+      "url": "https://api.openai.com/v1/chat/completions"
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "image_url": {
+                  "url": "data:image/jpeg;base64,/9g="
+                },
+                "type": "image_url"
+              },
+              {
+                "text": "$hinted",
+                "type": "text"
+              }
+            ]
+          }
+        ],
+        "model": "custom-vl",
+        "temperature": 0.1
+      },
+      "id": "custom",
+      "model": "custom-vl",
+      "url": "https://api.openai.com/v1/chat/completions"
+    }
+  ]
+}

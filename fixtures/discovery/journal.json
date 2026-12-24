@@ -1,0 +1,90 @@
+{
+  "schema": 3,
+  "records": [
+    {
+      "id": "p01",
+      "title": "银河漫游",
+      "date": "2026.12.25",
+      "format": "IMAX 2D",
+      "cinema": "万达影城（CBD店）",
+      "hall": "IMAX厅",
+      "seat": "5排8座",
+      "price": 68,
+      "currency": "CNY",
+      "note": null,
+      "special": "IMAX 激光",
+      "region": "北京",
+      "year": 2026,
+      "updatedAt": 1700000000001
+    },
+    {
+      "id": "p02",
+      "title": "雾港来信",
+      "date": "2026.12.22",
+      "format": "杜比视界 2D",
+      "cinema": "万达影城（五角场店）",
+      "hall": "杜比影院",
+      "seat": "6排9座",
+      "price": 78,
+      "currency": "CNY",
+      "note": "散场后还有薄雾。长镜头里那艘渡船，第二遍看才明白它要驶向哪里。",
+      "special": "杜比影院",
+      "region": "上海",
+      "year": 2026,
+      "updatedAt": 1700000000002
+    },
+    {
+      "id": "p03",
+      "title": "雾港 来信",
+      "date": "2026.12.18",
+      "format": "35mm 胶片",
+      "cinema": "中国电影资料馆（艺术影院）",
+      "hall": "1号厅",
+      "seat": "7排10座",
+      "price": 40,
+      "currency": "CNY",
+      "note": null,
+      "special": null,
+      "region": "北京",
+      "year": 2026,
+      "updatedAt": 1700000000003
+    },
+    {
+      "id": "p04",
+      "title": "夜航手记",
+      "date": "2026.11.27",
+      "format": "IMAX 2D",
+      "cinema": "TOHO CINEMAS 新宿",
+      "hall": "8号厅",
+      "seat": "8排11座",
+      "price": 2000,
+      "currency": "JPY",
+      "note": null,
+      "special": "IMAX",
+      "region": "东京",
+      "year": 2026,
+      "updatedAt": 1700000000004
+    }
+  ],
+  "tombstones": [],
+  "posters": {
+    "雾港来信|2026": {
+      "match": null,
+      "updatedAt": 0
+    },
+    "雾港 来信|2026": {
+      "match": null,
+      "updatedAt": 0
+    },
+    "夜航手记|2026": {
+      "match": {
+        "id": 7403,
+        "title": "春日列车",
+        "poster": null,
+        "year": 2022
+      },
+      "updatedAt": 0
+    }
+  },
+  "cinemaCorrections": {}
+}

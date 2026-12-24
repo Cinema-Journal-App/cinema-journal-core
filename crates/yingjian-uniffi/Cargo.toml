@@ -1,0 +1,22 @@
+[package]
+name = "yingjian-uniffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yingjian-core.workspace = true
+uniffi = { version = "0.33", default-features = false, features = ["macro-scaffolding"] }
+thiserror.workspace = true
+
+[features]
+bindgen = ["uniffi/cli", "uniffi/cargo-metadata"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]

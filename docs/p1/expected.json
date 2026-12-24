@@ -1,0 +1,266 @@
+{
+  "sample": "sample.json",
+  "today": "2026.12.22",
+  "home": {
+    "records": 36,
+    "cinemas": 11,
+    "cities": 8,
+    "sections": {
+      "2019": 2,
+      "2020": 1,
+      "2021": 1,
+      "2022": 1,
+      "2023": 3,
+      "2024": 4,
+      "2025": 8,
+      "2026": 16
+    },
+    "featuredPrefix": [
+      {
+        "id": "p02",
+        "label": "今日场次"
+      },
+      {
+        "id": "p01",
+        "label": "下一场"
+      },
+      {
+        "id": "p17",
+        "label": "历史上的今天"
+      }
+    ]
+  },
+  "detail": {
+    "id": "p02",
+    "position": 2,
+    "ordinal": 35,
+    "yearOrdinal": 15,
+    "ticketNumber": "73745453"
+  },
+  "filters": [
+    {
+      "filter": {
+        "region": "北京"
+      },
+      "ids": [
+        "p01",
+        "p03",
+        "p08",
+        "p12",
+        "p13",
+        "p14",
+        "p17",
+        "p18",
+        "p21",
+        "p24",
+        "p25",
+        "p27",
+        "p32",
+        "p33"
+      ]
+    },
+    {
+      "filter": {
+        "query": "北京 万达",
+        "year": 2026
+      },
+      "ids": [
+        "p01",
+        "p08",
+        "p12",
+        "p13"
+      ]
+    }
+  ],
+  "statistics": {
+    "all": {
+      "totalScreenings": 36,
+      "uniqueFilms": 30,
+      "uniqueCinemas": 11,
+      "uniqueRegions": 8,
+      "spending": [
+        {
+          "average": 58.63793103448276,
+          "count": 29,
+          "currency": "CNY",
+          "total": 1700.5
+        },
+        {
+          "average": 95.0,
+          "count": 3,
+          "currency": "HKD",
+          "total": 285.0
+        },
+        {
+          "average": 2000.0,
+          "count": 2,
+          "currency": "JPY",
+          "total": 4000.0
+        },
+        {
+          "average": 330.0,
+          "count": 1,
+          "currency": "TWD",
+          "total": 330.0
+        }
+      ]
+    },
+    "2026": {
+      "totalScreenings": 16,
+      "uniqueFilms": 15,
+      "uniqueCinemas": 10,
+      "uniqueRegions": 8,
+      "spending": [
+        {
+          "average": 54.958333333333336,
+          "count": 12,
+          "currency": "CNY",
+          "total": 659.5
+        },
+        {
+          "average": 2000.0,
+          "count": 1,
+          "currency": "JPY",
+          "total": 2000.0
+        },
+        {
+          "average": 95.0,
+          "count": 1,
+          "currency": "HKD",
+          "total": 95.0
+        },
+        {
+          "average": 330.0,
+          "count": 1,
+          "currency": "TWD",
+          "total": 330.0
+        }
+      ],
+      "activeDays": 15,
+      "yoy": {
+        "cnySpend": 659.5,
+        "count": 16,
+        "countDelta": 8,
+        "countPercent": 100,
+        "maxMonth": 12,
+        "previousCNYSpend": 409.5,
+        "previousCount": 8,
+        "previousYear": 2025,
+        "spendDelta": 250,
+        "spendPercent": 61
+      }
+    }
+  },
+  "map": {
+    "visits": 35,
+    "cities": {
+      "北京": 14,
+      "上海": 8,
+      "成都": 3,
+      "深圳": 3,
+      "香港": 3,
+      "东京": 2,
+      "广州": 1,
+      "台北": 1
+    }
+  },
+  "cinemaMergeGroups": [
+    [
+      "万达影城（CBD店）",
+      "万达影城(CBD店)"
+    ]
+  ],
+  "badges": [
+    {
+      "category": "IMAX 激光",
+      "chainLogo": "chain-wanda-rtime",
+      "filmLogo": "format-imax",
+      "hallLogo": "format-imax",
+      "id": "p01"
+    },
+    {
+      "category": "杜比视界",
+      "chainLogo": "chain-wanda-rtime",
+      "filmLogo": "format-dolby-vision",
+      "hallLogo": "format-dolby-cinema",
+      "id": "p02"
+    },
+    {
+      "category": "普通 2D",
+      "chainLogo": null,
+      "filmLogo": null,
+      "hallLogo": null,
+      "id": "p09"
+    },
+    {
+      "category": "普通 2D",
+      "chainLogo": null,
+      "filmLogo": null,
+      "hallLogo": null,
+      "id": "p11"
+    },
+    {
+      "category": "IMAX 激光",
+      "chainLogo": "chain-wanda-rtime",
+      "filmLogo": "format-imax",
+      "hallLogo": "format-imax",
+      "id": "p12"
+    },
+    {
+      "category": "IMAX 激光",
+      "chainLogo": "chain-wanda",
+      "filmLogo": "format-imax",
+      "hallLogo": "format-imax",
+      "id": "p13"
+    },
+    {
+      "category": "杜比视界",
+      "chainLogo": "chain-wanda",
+      "filmLogo": "format-dolby-vision",
+      "hallLogo": "format-dolby-cinema",
+      "id": "p35"
+    },
+    {
+      "category": "杜比视界",
+      "chainLogo": "chain-wanda",
+      "filmLogo": "format-dolby-vision-legacy",
+      "hallLogo": "format-dolby-cinema-legacy",
+      "id": "p36"
+    }
+  ],
+  "transfer": {
+    "records": 36,
+    "dropped": 0,
+    "mergeIntoSame": {
+      "added": 0,
+      "skipped": 36
+    },
+    "replaceEmpty": 36
+  },
+  "exportPixels": {
+    "annual-dark": [
+      1200,
+      3310
+    ],
+    "annual-paper": [
+      1200,
+      3310
+    ],
+    "landscape-dark": [
+      1200,
+      630
+    ],
+    "landscape-paper": [
+      1200,
+      630
+    ],
+    "portrait-dark": [
+      1200,
+      2238
+    ],
+    "portrait-paper": [
+      1200,
+      2238
+    ]
+  }
+}

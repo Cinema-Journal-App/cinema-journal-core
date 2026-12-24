@@ -1,0 +1,122 @@
+{
+  "android": {
+    "1000": {
+      "coldLaunchMs": [
+        920,
+        507,
+        367
+      ],
+      "medianMs": 507,
+      "pssKiB": {
+        "start": 97445,
+        "wall": 102807,
+        "tickets": 107079
+      },
+      "wall": {
+        "Total frames rendered": 212,
+        "Janky frames": 3,
+        "95th percentile": 18,
+        "95th gpu percentile": 17,
+        "Number Slow UI thread": 0,
+        "Number Slow bitmap uploads": 0,
+        "Number Slow issue draw commands": 2,
+        "jankyPercent": 1.42
+      },
+      "tickets": {
+        "Total frames rendered": 213,
+        "Janky frames": 2,
+        "95th percentile": 19,
+        "95th gpu percentile": 17,
+        "Number Slow UI thread": 0,
+        "Number Slow bitmap uploads": 0,
+        "Number Slow issue draw commands": 2,
+        "jankyPercent": 0.94
+      }
+    },
+    "5000": {
+      "coldLaunchMs": [
+        784,
+        347,
+        428
+      ],
+      "medianMs": 428,
+      "pssKiB": {
+        "start": 139835,
+        "wall": 104470,
+        "tickets": 116736
+      },
+      "wall": {
+        "Total frames rendered": 211,
+        "Janky frames": 5,
+        "95th percentile": 24,
+        "95th gpu percentile": 21,
+        "Number Slow UI thread": 1,
+        "Number Slow bitmap uploads": 0,
+        "Number Slow issue draw commands": 4,
+        "jankyPercent": 2.37
+      },
+      "tickets": {
+        "Total frames rendered": 215,
+        "Janky frames": 3,
+        "95th percentile": 19,
+        "95th gpu percentile": 17,
+        "Number Slow UI thread": 0,
+        "Number Slow bitmap uploads": 0,
+        "Number Slow issue draw commands": 3,
+        "jankyPercent": 1.4
+      }
+    }
+  },
+  "harmony": {
+    "1000": {
+      "coldLaunchMs": [
+        1037,
+        993,
+        999
+      ],
+      "medianMs": 999,
+      "pssKiB": {
+        "start": 70910,
+        "wall": 81890,
+        "tickets": 102900
+      },
+      "wall": {
+        "intervals": 393,
+        "p95Ms": 15.542,
+        "layoutP95Ms": 1.271,
+        "within16_67msPercent": 95.17
+      },
+      "tickets": {
+        "intervals": 381,
+        "p95Ms": 15.58,
+        "layoutP95Ms": 3.464,
+        "within16_67msPercent": 95.01
+      }
+    },
+    "5000": {
+      "coldLaunchMs": [
+        898,
+        910,
+        974
+      ],
+      "medianMs": 910,
+      "pssKiB": {
+        "start": 124459,
+        "wall": 90490,
+        "tickets": 114592
+      },
+      "wall": {
+        "intervals": 330,
+        "p95Ms": 15.542,
+        "layoutP95Ms": 0.681,
+        "within16_67msPercent": 96.06
+      },
+      "tickets": {
+        "intervals": 361,
+        "p95Ms": 15.542,
+        "layoutP95Ms": 2.272,
+        "within16_67msPercent": 98.89
+      }
+    }
+  }
+}

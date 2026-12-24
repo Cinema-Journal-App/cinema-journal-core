@@ -1,0 +1,342 @@
+{
+  "ios": {
+    "_type": "yingjian-backup",
+    "cinemaCorrections": {
+      "北京\n中国电影资料馆（艺术影院）": {
+        "location": {
+          "address": "北京",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "name": "中国电影资料馆"
+        },
+        "updatedAt": 42
+      }
+    },
+    "exportedAt": "2026-12-19T01:00:00Z",
+    "posters": {
+      "沙丘2|2024": {
+        "match": {
+          "id": 693134,
+          "poster": "/dune2.jpg",
+          "title": "沙丘2",
+          "year": 2024
+        },
+        "updatedAt": 1234
+      },
+      "花样年华|2025": {
+        "match": null,
+        "updatedAt": 0
+      }
+    },
+    "records": [
+      {
+        "cinema": "中国电影资料馆（艺术影院）",
+        "currency": "CNY",
+        "date": "2024.03.08",
+        "format": "IMAX 2D",
+        "hall": "1号厅",
+        "id": "id-1",
+        "note": "含明信片, 映后交流",
+        "price": 68.5,
+        "region": "北京",
+        "seat": "6排8座",
+        "special": "IMAX GT",
+        "title": "沙丘2",
+        "updatedAt": 100,
+        "year": 2024
+      },
+      {
+        "cinema": "百老汇电影中心",
+        "currency": "HKD",
+        "date": "2025.02.?",
+        "format": "2D",
+        "hall": "2厅",
+        "id": "id-2",
+        "note": "第一行\n第二行 \"引语\"",
+        "region": "香港",
+        "seat": "5排7座",
+        "title": "花样年华",
+        "updatedAt": 200,
+        "year": 2025
+      }
+    ],
+    "schema": 4,
+    "settings": {
+      "appearance": "dark",
+      "homeLayout": "tickets",
+      "ignoredCinemaMerges": [
+        "a|b"
+      ],
+      "ignoredMatchReviews": [
+        "e|f"
+      ],
+      "ignoredTitleFixes": [
+        "c|d"
+      ],
+      "omdbKey": "omdb-backup-key",
+      "ticketAliases": {
+        "cinemas": {
+          "万达cbd": "万达影城（CBD店）"
+        },
+        "halls": {},
+        "titles": {}
+      },
+      "tmdbKey": "tmdb-backup-key",
+      "visionCustomBaseURL": "https://example.com/v1",
+      "visionMode": "local",
+      "visionModels": {
+        "openai": "gpt-4.1-mini"
+      },
+      "visionProvider": "openai"
+    },
+    "tombstones": [
+      {
+        "deletedAt": 35,
+        "id": "gone"
+      }
+    ],
+    "version": 1
+  },
+  "web": {
+    "_type": "yingjian-backup",
+    "version": 1,
+    "exportedAt": "2026-12-19T01:00:00.000Z",
+    "schema": 4,
+    "records": [
+      {
+        "id": "r1",
+        "title": "流浪地球 2 🎬",
+        "date": "2026.01.01",
+        "format": "2D",
+        "cinema": "",
+        "hall": "",
+        "seat": "",
+        "price": 59,
+        "currency": "CNY",
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 30
+      }
+    ],
+    "tombstones": [
+      {
+        "id": "gone",
+        "deletedAt": 10
+      }
+    ],
+    "posters": {
+      "A|2025": {
+        "match": null,
+        "updatedAt": 15
+      }
+    },
+    "cinemaCorrections": {
+      "杭州\n影院": {
+        "updatedAt": 50
+      }
+    },
+    "settings": {
+      "homeLayout": "tickets",
+      "ignoredCinemaMerges": [
+        "A|B"
+      ],
+      "ticketAliases": {
+        "titles": {
+          "a": "A"
+        },
+        "cinemas": {},
+        "halls": {}
+      },
+      "appearance": "system",
+      "visionMode": "cloud",
+      "visionProvider": "qwen",
+      "visionCustomBaseURL": "",
+      "visionModels": {
+        "qwen": "test-vl"
+      },
+      "tmdbKey": "tmdb-backup-key",
+      "omdbKey": "omdb-backup-key"
+    }
+  },
+  "records": [
+    {
+      "cinema": "中国电影资料馆（艺术影院）",
+      "currency": "CNY",
+      "date": "2024.03.08",
+      "format": "IMAX 2D",
+      "hall": "1号厅",
+      "id": "id-1",
+      "note": "含明信片, 映后交流",
+      "price": 68.5,
+      "region": "北京",
+      "seat": "6排8座",
+      "special": "IMAX GT",
+      "title": "沙丘2",
+      "updatedAt": 100,
+      "year": 2024
+    },
+    {
+      "cinema": "百老汇电影中心",
+      "currency": "HKD",
+      "date": "2025.02.?",
+      "format": "2D",
+      "hall": "2厅",
+      "id": "id-2",
+      "note": "第一行\n第二行 \"引语\"",
+      "region": "香港",
+      "seat": "5排7座",
+      "title": "花样年华",
+      "updatedAt": 200,
+      "year": 2025
+    }
+  ],
+  "csv": "﻿影片,日期,地区,格式,影院,影厅,座位,票价,币种,备注,特效厅标注\n沙丘2,2024.03.08,北京,IMAX 2D,中国电影资料馆（艺术影院）,1号厅,6排8座,68.5,CNY,\"含明信片, 映后交流\",IMAX GT\n花样年华,2025.02.?,香港,2D,百老汇电影中心,2厅,5排7座,,HKD,\"第一行\n第二行 \"\"引语\"\"\",",
+  "localSnapshot": {
+    "cinemaCorrections": {
+      "北京\n中国电影资料馆（艺术影院）": {
+        "location": {
+          "address": "北京",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "name": "中国电影资料馆"
+        },
+        "updatedAt": 42
+      }
+    },
+    "localOMDb": {
+      "cleared": true,
+      "updatedAt": 456
+    },
+    "localTMDB": {
+      "cleared": false,
+      "updatedAt": 123
+    },
+    "posters": {
+      "沙丘2|2024": {
+        "match": {
+          "id": 693134,
+          "poster": "/dune2.jpg",
+          "title": "沙丘2",
+          "year": 2024
+        },
+        "updatedAt": 1234
+      },
+      "花样年华|2025": {
+        "match": null,
+        "updatedAt": 0
+      }
+    },
+    "records": [
+      {
+        "cinema": "中国电影资料馆（艺术影院）",
+        "currency": "CNY",
+        "date": "2024.03.08",
+        "format": "IMAX 2D",
+        "hall": "1号厅",
+        "id": "id-1",
+        "note": "含明信片, 映后交流",
+        "price": 68.5,
+        "region": "北京",
+        "seat": "6排8座",
+        "special": "IMAX GT",
+        "title": "沙丘2",
+        "updatedAt": 100,
+        "year": 2024
+      },
+      {
+        "cinema": "百老汇电影中心",
+        "currency": "HKD",
+        "date": "2025.02.?",
+        "format": "2D",
+        "hall": "2厅",
+        "id": "id-2",
+        "note": "第一行\n第二行 \"引语\"",
+        "region": "香港",
+        "seat": "5排7座",
+        "title": "花样年华",
+        "updatedAt": 200,
+        "year": 2025
+      }
+    ],
+    "schema": 4,
+    "tombstones": [
+      {
+        "deletedAt": 35,
+        "id": "gone"
+      }
+    ]
+  },
+  "preferences": {
+    "current": {
+      "homeLayout": "tickets",
+      "ignoredCinemaMerges": [
+        "A|B"
+      ],
+      "ticketAliases": {
+        "titles": {
+          "a": "A"
+        },
+        "cinemas": {},
+        "halls": {}
+      },
+      "appearance": "system",
+      "visionMode": "cloud",
+      "visionProvider": "qwen",
+      "visionCustomBaseURL": "https://old.example/v1",
+      "visionModels": {
+        "qwen": "test-vl"
+      },
+      "tmdbKey": "tmdb-backup-key",
+      "omdbKey": "omdb-backup-key"
+    },
+    "imported": {
+      "visionCustomBaseURL": "https://new.example/v1",
+      "tmdbKey": "  ",
+      "omdbKey": " new-omdb ",
+      "visionModels": {
+        "qwen": " new-model "
+      },
+      "ignoredCinemaMerges": [
+        "A|B",
+        "B|C"
+      ],
+      "ticketAliases": {
+        "titles": {
+          "a": "A2"
+        },
+        "cinemas": {
+          "萬達": "万达"
+        },
+        "halls": {}
+      }
+    },
+    "keepGateway": true,
+    "expected": {
+      "homeLayout": "tickets",
+      "ignoredCinemaMerges": [
+        "A|B",
+        "B|C"
+      ],
+      "ticketAliases": {
+        "titles": {
+          "a": "A2"
+        },
+        "cinemas": {
+          "萬達": "万达"
+        },
+        "halls": {}
+      },
+      "appearance": "system",
+      "visionMode": "cloud",
+      "visionProvider": "qwen",
+      "visionCustomBaseURL": "https://old.example/v1",
+      "visionModels": {
+        "qwen": "new-model"
+      },
+      "tmdbKey": "tmdb-backup-key",
+      "omdbKey": "new-omdb"
+    }
+  }
+}

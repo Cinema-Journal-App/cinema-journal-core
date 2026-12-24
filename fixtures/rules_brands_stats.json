@@ -1,0 +1,4071 @@
+{
+  "film": [
+    {
+      "caption": "2D",
+      "color": 7893356,
+      "film": {
+        "brand": null,
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "2D"
+    },
+    {
+      "caption": "3D",
+      "color": 11051678,
+      "film": {
+        "brand": null,
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "3D"
+    },
+    {
+      "caption": "2D",
+      "color": 3113197,
+      "film": {
+        "brand": "imax",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "IMAX 2D"
+    },
+    {
+      "caption": "3D",
+      "color": 3113197,
+      "film": {
+        "brand": "imax",
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "IMAX 3D"
+    },
+    {
+      "caption": "2D",
+      "color": 9133302,
+      "film": {
+        "brand": "dolbyVision",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "杜比视界 2D"
+    },
+    {
+      "caption": "3D",
+      "color": 9133302,
+      "film": {
+        "brand": "dolbyVision",
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "杜比视界 3D"
+    },
+    {
+      "caption": "2D",
+      "color": 14427686,
+      "film": {
+        "brand": "cinity",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "CINITY 2D"
+    },
+    {
+      "caption": "3D",
+      "color": 14427686,
+      "film": {
+        "brand": "cinity",
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "CINITY 3D"
+    },
+    {
+      "caption": "2D · LED",
+      "color": 14427686,
+      "film": {
+        "brand": "cinity",
+        "dimension": "2D",
+        "extra": "LED",
+        "sound": []
+      },
+      "format": "CINITY LED 2D"
+    },
+    {
+      "caption": "3D · LED",
+      "color": 14427686,
+      "film": {
+        "brand": "cinity",
+        "dimension": "3D",
+        "extra": "LED",
+        "sound": []
+      },
+      "format": "CINITY LED 3D"
+    },
+    {
+      "caption": "2D",
+      "color": 15357964,
+      "film": {
+        "brand": "cgs",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "中国巨幕 CGS 2D"
+    },
+    {
+      "caption": "3D",
+      "color": 15357964,
+      "film": {
+        "brand": "cgs",
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "中国巨幕 CGS 3D"
+    },
+    {
+      "caption": "2D",
+      "color": 16478597,
+      "film": {
+        "brand": "fourDX",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "4DX 2D"
+    },
+    {
+      "caption": "3D",
+      "color": 16478597,
+      "film": {
+        "brand": "fourDX",
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "4DX 3D"
+    },
+    {
+      "caption": "2D",
+      "color": 4906624,
+      "film": {
+        "brand": "mx4d",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "MX4D 2D"
+    },
+    {
+      "caption": "3D",
+      "color": 4906624,
+      "film": {
+        "brand": "mx4d",
+        "dimension": "3D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "MX4D 3D"
+    },
+    {
+      "caption": "",
+      "color": 3718648,
+      "film": {
+        "brand": "screenX",
+        "dimension": null,
+        "extra": null,
+        "sound": []
+      },
+      "format": "ScreenX"
+    },
+    {
+      "caption": "70mm 胶片",
+      "color": 16096779,
+      "film": {
+        "brand": "imax",
+        "dimension": null,
+        "extra": "70mm 胶片",
+        "sound": []
+      },
+      "format": "IMAX 70mm 胶片"
+    },
+    {
+      "caption": "70mm 胶片",
+      "color": 14251782,
+      "film": {
+        "brand": null,
+        "dimension": null,
+        "extra": "70mm 胶片",
+        "sound": []
+      },
+      "format": "70mm 胶片"
+    },
+    {
+      "caption": "35mm 胶片",
+      "color": 14251782,
+      "film": {
+        "brand": null,
+        "dimension": null,
+        "extra": "35mm 胶片",
+        "sound": []
+      },
+      "format": "35mm 胶片"
+    },
+    {
+      "caption": "16mm 胶片",
+      "color": 14251782,
+      "film": {
+        "brand": null,
+        "dimension": null,
+        "extra": "16mm 胶片",
+        "sound": []
+      },
+      "format": "16mm 胶片"
+    },
+    {
+      "caption": "2D · 球幕",
+      "color": 440020,
+      "film": {
+        "brand": null,
+        "dimension": "2D",
+        "extra": "球幕",
+        "sound": []
+      },
+      "format": "球幕 2D"
+    },
+    {
+      "caption": "3D · 球幕",
+      "color": 440020,
+      "film": {
+        "brand": null,
+        "dimension": "3D",
+        "extra": "球幕",
+        "sound": []
+      },
+      "format": "球幕 3D"
+    },
+    {
+      "caption": "2D",
+      "color": 7893356,
+      "film": {
+        "brand": null,
+        "dimension": "2D",
+        "extra": null,
+        "sound": [
+          "dolbyAtmos"
+        ]
+      },
+      "format": "2D/杜比全景声"
+    },
+    {
+      "caption": "2D",
+      "color": 7893356,
+      "film": {
+        "brand": null,
+        "dimension": "2D",
+        "extra": null,
+        "sound": [
+          "dtsX"
+        ]
+      },
+      "format": "2D/DTS:X"
+    },
+    {
+      "caption": "2D",
+      "color": 9133302,
+      "film": {
+        "brand": "dolbyCinema",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "Dolby Cinema 2D/Dolby Atmos"
+    },
+    {
+      "caption": "3D",
+      "color": 14427686,
+      "film": {
+        "brand": "cinity",
+        "dimension": "3D",
+        "extra": null,
+        "sound": [
+          "dolbyAtmos"
+        ]
+      },
+      "format": "CINITY 3D/杜比全景声"
+    },
+    {
+      "caption": "2D",
+      "color": 9133302,
+      "film": {
+        "brand": "dolbyVisionAtmos",
+        "dimension": "2D",
+        "extra": null,
+        "sound": []
+      },
+      "format": "杜比视界+全景声 2D"
+    },
+    {
+      "caption": "2D · LED",
+      "color": 14427686,
+      "film": {
+        "brand": "cinity",
+        "dimension": "2D",
+        "extra": "LED",
+        "sound": []
+      },
+      "format": "ＣＩＮＩＴＹ ＬＥＤ ２Ｄ"
+    },
+    {
+      "caption": "70mm 胶片",
+      "color": 16096779,
+      "film": {
+        "brand": "imax",
+        "dimension": null,
+        "extra": "70mm 胶片",
+        "sound": []
+      },
+      "format": "IMAX 70mm 胶片"
+    },
+    {
+      "caption": "",
+      "color": 7893356,
+      "film": {
+        "brand": null,
+        "dimension": null,
+        "extra": null,
+        "sound": []
+      },
+      "format": ""
+    }
+  ],
+  "hall": [
+    {
+      "color": 3113197,
+      "hall": {
+        "brand": "imax",
+        "variant": "Xenon"
+      },
+      "special": "IMAX Xenon"
+    },
+    {
+      "color": 5688562,
+      "hall": {
+        "brand": "imax",
+        "variant": "COLA"
+      },
+      "special": "IMAX COLA"
+    },
+    {
+      "color": 5688562,
+      "hall": {
+        "brand": "imax",
+        "variant": "XT"
+      },
+      "special": "IMAX XT"
+    },
+    {
+      "color": 5688562,
+      "hall": {
+        "brand": "imax",
+        "variant": "GT"
+      },
+      "special": "IMAX GT"
+    },
+    {
+      "color": 16096779,
+      "hall": {
+        "brand": "imax",
+        "variant": "GT 胶片"
+      },
+      "special": "IMAX GT 胶片"
+    },
+    {
+      "color": 440020,
+      "hall": {
+        "brand": "imax",
+        "variant": "球幕"
+      },
+      "special": "IMAX 球幕"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyCinema",
+        "variant": null
+      },
+      "special": "杜比影院"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyVisionAtmos",
+        "variant": null
+      },
+      "special": "杜比视界·全景声厅"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyAtmos",
+        "variant": null
+      },
+      "special": "杜比全景声厅"
+    },
+    {
+      "color": 14427686,
+      "hall": {
+        "brand": "cinity",
+        "variant": null
+      },
+      "special": "CINITY"
+    },
+    {
+      "color": 14427686,
+      "hall": {
+        "brand": "cinity",
+        "variant": "LED"
+      },
+      "special": "CINITY LED"
+    },
+    {
+      "color": 15357964,
+      "hall": {
+        "brand": "cgs",
+        "variant": null
+      },
+      "special": "中国巨幕 CGS"
+    },
+    {
+      "color": 15381256,
+      "hall": {
+        "brand": "luxe",
+        "variant": null
+      },
+      "special": "LUXE 巨幕"
+    },
+    {
+      "color": 1357990,
+      "hall": {
+        "brand": "onyx",
+        "variant": "LED"
+      },
+      "special": "Onyx LED"
+    },
+    {
+      "color": 16478597,
+      "hall": {
+        "brand": "fourDX",
+        "variant": null
+      },
+      "special": "4DX"
+    },
+    {
+      "color": 4906624,
+      "hall": {
+        "brand": "mx4d",
+        "variant": null
+      },
+      "special": "MX4D"
+    },
+    {
+      "color": 3718648,
+      "hall": {
+        "brand": "screenX",
+        "variant": null
+      },
+      "special": "ScreenX"
+    },
+    {
+      "color": 440020,
+      "hall": {
+        "brand": null,
+        "variant": "球幕影院"
+      },
+      "special": "球幕影院"
+    },
+    {
+      "color": 440020,
+      "hall": {
+        "brand": null,
+        "variant": "天象"
+      },
+      "special": "天象厅"
+    },
+    {
+      "color": 959977,
+      "hall": {
+        "brand": null,
+        "variant": "360° 环幕"
+      },
+      "special": "360° 环幕"
+    },
+    {
+      "color": 959977,
+      "hall": {
+        "brand": null,
+        "variant": "飞行影院"
+      },
+      "special": "飞行影院"
+    },
+    {
+      "color": 16020150,
+      "hall": {
+        "brand": null,
+        "variant": "4D 动感"
+      },
+      "special": "4D 动感"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyVisionAtmos",
+        "variant": null
+      },
+      "special": "杜比视界 + 全景声"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyVisionAtmos",
+        "variant": null
+      },
+      "special": "杜比视界 杜比全景声厅"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyVisionAtmos",
+        "variant": null
+      },
+      "special": "Dolby Vision + Atmos"
+    },
+    {
+      "color": 14427686,
+      "hall": {
+        "brand": "cled",
+        "variant": null
+      },
+      "special": "CLED"
+    },
+    {
+      "color": 9133302,
+      "hall": {
+        "brand": "dolbyCinema",
+        "variant": "I27"
+      },
+      "special": "杜比影院+I27"
+    },
+    {
+      "color": 9741240,
+      "hall": {
+        "brand": null,
+        "variant": "LD Plus"
+      },
+      "special": "LD Plus"
+    },
+    {
+      "color": 5688562,
+      "hall": {
+        "brand": "imax",
+        "variant": "激光"
+      },
+      "special": "激光IMAX厅"
+    },
+    {
+      "color": null,
+      "hall": null,
+      "special": " "
+    }
+  ],
+  "chain": [
+    {
+      "chain": "万达",
+      "cinema": "万达影城（万达广场店）",
+      "slug": "chain-wanda-rtime"
+    },
+    {
+      "chain": "万象",
+      "cinema": "万象影城（万达广场店）",
+      "slug": "chain-mixc"
+    },
+    {
+      "chain": "CGV",
+      "cinema": "cgv影城（万达广场店）",
+      "slug": "chain-cgv"
+    },
+    {
+      "chain": "卢米埃",
+      "cinema": "卢米埃影城（万达广场店）",
+      "slug": "chain-lumiere"
+    },
+    {
+      "chain": "博纳",
+      "cinema": "博纳影城（万达广场店）",
+      "slug": "chain-bona"
+    },
+    {
+      "chain": "奥斯卡",
+      "cinema": "奥斯卡影城（万达广场店）",
+      "slug": "chain-oscar"
+    },
+    {
+      "chain": "幸福蓝海",
+      "cinema": "幸福蓝海影城（万达广场店）",
+      "slug": "chain-omnijoi"
+    },
+    {
+      "chain": "沃美",
+      "cinema": "沃美影城（万达广场店）",
+      "slug": "chain-wome"
+    },
+    {
+      "chain": "寰映",
+      "cinema": "寰映影城（万达广场店）",
+      "slug": "chain-huanying"
+    },
+    {
+      "chain": "上影",
+      "cinema": "上影影城（万达广场店）",
+      "slug": "chain-sfc"
+    },
+    {
+      "chain": "上影",
+      "cinema": "sfc影城（万达广场店）",
+      "slug": "chain-sfc"
+    },
+    {
+      "chain": "横店",
+      "cinema": "横店影城（万达广场店）",
+      "slug": "chain-hengdian"
+    },
+    {
+      "chain": "中影",
+      "cinema": "中影影城（万达广场店）",
+      "slug": "chain-chinafilm"
+    },
+    {
+      "chain": "英皇",
+      "cinema": "英皇影城（万达广场店）",
+      "slug": "chain-emperor"
+    },
+    {
+      "chain": "UME",
+      "cinema": "ume影城（万达广场店）",
+      "slug": "chain-ume"
+    },
+    {
+      "chain": "金逸",
+      "cinema": "金逸影城（万达广场店）",
+      "slug": "chain-jinyi"
+    },
+    {
+      "chain": "大地",
+      "cinema": "大地影城（万达广场店）",
+      "slug": "chain-dadi"
+    },
+    {
+      "chain": "耀莱成龙",
+      "cinema": "耀莱影城（万达广场店）",
+      "slug": "chain-yaolai"
+    },
+    {
+      "chain": "星轶",
+      "cinema": "星轶影城（万达广场店）",
+      "slug": "chain-xingyi"
+    },
+    {
+      "chain": "华夏",
+      "cinema": "华夏影城（万达广场店）",
+      "slug": "chain-huaxia"
+    },
+    {
+      "chain": "保利",
+      "cinema": "保利影城（万达广场店）",
+      "slug": "chain-poly"
+    },
+    {
+      "chain": "百老汇",
+      "cinema": "百老汇影城（万达广场店）",
+      "slug": "chain-broadway"
+    },
+    {
+      "chain": "嘉禾",
+      "cinema": "嘉禾影城（万达广场店）",
+      "slug": "chain-goldenharvest"
+    },
+    {
+      "chain": "MCL",
+      "cinema": "mcl影城（万达广场店）",
+      "slug": "chain-mcl"
+    },
+    {
+      "chain": "星美",
+      "cinema": "星美影城（万达广场店）",
+      "slug": "chain-stellar"
+    },
+    {
+      "chain": "太平洋",
+      "cinema": "太平洋影城（万达广场店）",
+      "slug": "chain-pacific"
+    },
+    {
+      "chain": "苏宁",
+      "cinema": "苏宁影城（万达广场店）",
+      "slug": "chain-suning"
+    },
+    {
+      "chain": "文投",
+      "cinema": "文投影城（万达广场店）",
+      "slug": "chain-wentou"
+    },
+    {
+      "chain": "喜满客",
+      "cinema": "喜满客影城（万达广场店）",
+      "slug": "chain-ximanke"
+    },
+    {
+      "chain": "海岸",
+      "cinema": "海岸影城（万达广场店）",
+      "slug": "chain-haian"
+    },
+    {
+      "chain": "宝能",
+      "cinema": "宝能影城（万达广场店）",
+      "slug": "chain-baoneng"
+    },
+    {
+      "chain": "银兴",
+      "cinema": "银兴影城（万达广场店）",
+      "slug": "chain-yinxing"
+    },
+    {
+      "chain": "新天地",
+      "cinema": "新天地影城（万达广场店）",
+      "slug": "chain-xintiandi"
+    },
+    {
+      "chain": "嘉华",
+      "cinema": "嘉华影城（万达广场店）",
+      "slug": "chain-jiahua"
+    },
+    {
+      "chain": "百丽宫",
+      "cinema": "百丽宫影城（万达广场店）",
+      "slug": "chain-palace"
+    },
+    {
+      "chain": "飞扬",
+      "cinema": "飞扬影城（万达广场店）",
+      "slug": "chain-feiyang"
+    },
+    {
+      "chain": "Cinema City",
+      "cinema": "cinema city影城（万达广场店）",
+      "slug": "chain-cinemacity"
+    },
+    {
+      "chain": "AMC",
+      "cinema": "amc影城（万达广场店）",
+      "slug": "chain-amc"
+    },
+    {
+      "chain": "Cinemark",
+      "cinema": "cinemark影城（万达广场店）",
+      "slug": "chain-cinemark"
+    }
+  ],
+  "logos": [
+    {
+      "date": "2019.11.14",
+      "formats": {
+        "cgs": "format-cgs",
+        "cinity": "format-cinity",
+        "cled": "format-cled",
+        "dolbyAtmos": "format-dolby-atmos-legacy",
+        "dolbyCinema": "format-dolby-cinema-legacy",
+        "dolbyVision": "format-dolby-vision-legacy",
+        "dolbyVisionAtmos": "format-dolby-vision-atmos",
+        "dtsX": "format-dtsx",
+        "fourDX": "format-4dx",
+        "imax": "format-imax",
+        "luxe": "format-luxe",
+        "mx4d": "format-mx4d",
+        "onyx": "format-onyx",
+        "screenX": "format-screenx"
+      },
+      "wanda": "chain-wanda"
+    },
+    {
+      "date": "2019.11.15",
+      "formats": {
+        "cgs": "format-cgs",
+        "cinity": "format-cinity",
+        "cled": "format-cled",
+        "dolbyAtmos": "format-dolby-atmos",
+        "dolbyCinema": "format-dolby-cinema",
+        "dolbyVision": "format-dolby-vision",
+        "dolbyVisionAtmos": "format-dolby-vision-atmos",
+        "dtsX": "format-dtsx",
+        "fourDX": "format-4dx",
+        "imax": "format-imax",
+        "luxe": "format-luxe",
+        "mx4d": "format-mx4d",
+        "onyx": "format-onyx",
+        "screenX": "format-screenx"
+      },
+      "wanda": "chain-wanda"
+    },
+    {
+      "date": "2026.04.19",
+      "formats": {
+        "cgs": "format-cgs",
+        "cinity": "format-cinity",
+        "cled": "format-cled",
+        "dolbyAtmos": "format-dolby-atmos",
+        "dolbyCinema": "format-dolby-cinema",
+        "dolbyVision": "format-dolby-vision",
+        "dolbyVisionAtmos": "format-dolby-vision-atmos",
+        "dtsX": "format-dtsx",
+        "fourDX": "format-4dx",
+        "imax": "format-imax",
+        "luxe": "format-luxe",
+        "mx4d": "format-mx4d",
+        "onyx": "format-onyx",
+        "screenX": "format-screenx"
+      },
+      "wanda": "chain-wanda"
+    },
+    {
+      "date": "2026.04.20",
+      "formats": {
+        "cgs": "format-cgs",
+        "cinity": "format-cinity",
+        "cled": "format-cled",
+        "dolbyAtmos": "format-dolby-atmos",
+        "dolbyCinema": "format-dolby-cinema",
+        "dolbyVision": "format-dolby-vision",
+        "dolbyVisionAtmos": "format-dolby-vision-atmos",
+        "dtsX": "format-dtsx",
+        "fourDX": "format-4dx",
+        "imax": "format-imax",
+        "luxe": "format-luxe",
+        "mx4d": "format-mx4d",
+        "onyx": "format-onyx",
+        "screenX": "format-screenx"
+      },
+      "wanda": "chain-wanda-rtime"
+    }
+  ],
+  "stats": [
+    {
+      "expected": {
+        "activeDays": 0,
+        "availableYears": [
+          2026
+        ],
+        "busiestDay": null,
+        "dayCounts": {},
+        "dayRecords": {},
+        "formats": [
+          {
+            "category": "普通 2D",
+            "colorHex": 7893356,
+            "count": 5,
+            "share": 1
+          }
+        ],
+        "hasForeignCurrency": false,
+        "monthlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 1
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 2,
+            "month": 3
+          },
+          {
+            "cnySpend": 0,
+            "count": 1,
+            "month": 4
+          },
+          {
+            "cnySpend": 0,
+            "count": 2,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [
+          {
+            "count": 2,
+            "latestDate": "2026.03.15",
+            "recordIDs": [
+              "2",
+              "1"
+            ],
+            "title": "沙丘2"
+          }
+        ],
+        "selectedYear": null,
+        "spending": [],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 1,
+            "latestDate": "2026.03.10",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          },
+          {
+            "chain": "CGV",
+            "count": 1,
+            "latestDate": "2026.05.09",
+            "name": "CGV影城（颐堤港店）",
+            "region": ""
+          }
+        ],
+        "totalScreenings": 5,
+        "uniqueCinemas": 2,
+        "uniqueFilms": 4,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 5,
+            "year": 2026
+          }
+        ],
+        "yoy": null
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.03.10",
+          "format": "2D",
+          "hall": "",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "沙丘2",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "?",
+          "currency": "CNY",
+          "date": "2026.03.15",
+          "format": "2D",
+          "hall": "",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "未知",
+          "seat": "",
+          "special": null,
+          "title": "沙丘2",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "？",
+          "currency": "CNY",
+          "date": "2026.04.01",
+          "format": "2D",
+          "hall": "",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "",
+          "seat": "",
+          "special": null,
+          "title": "奥本海默",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "",
+          "currency": "CNY",
+          "date": "2026.05.02",
+          "format": "2D",
+          "hall": "",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "上海",
+          "seat": "",
+          "special": null,
+          "title": "盗梦空间",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "CGV影城（颐堤港店）",
+          "currency": "CNY",
+          "date": "2026.05.09",
+          "format": "2D",
+          "hall": "",
+          "id": "5",
+          "note": null,
+          "price": null,
+          "region": "",
+          "seat": "",
+          "special": null,
+          "title": "星际穿越",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": null
+    },
+    {
+      "expected": {
+        "activeDays": 0,
+        "availableYears": [
+          2026
+        ],
+        "busiestDay": null,
+        "dayCounts": {},
+        "dayRecords": {},
+        "formats": [
+          {
+            "category": "普通 2D",
+            "colorHex": 7893356,
+            "count": 5,
+            "share": 1
+          }
+        ],
+        "hasForeignCurrency": true,
+        "monthlyTrend": [
+          {
+            "cnySpend": 150,
+            "count": 3,
+            "month": 1
+          },
+          {
+            "cnySpend": 0,
+            "count": 2,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 3
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 4
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [],
+        "selectedYear": null,
+        "spending": [
+          {
+            "average": 140,
+            "count": 2,
+            "currency": "HKD",
+            "total": 280
+          },
+          {
+            "average": 75,
+            "count": 2,
+            "currency": "CNY",
+            "total": 150
+          }
+        ],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 5,
+            "latestDate": "2026.02.02",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          }
+        ],
+        "totalScreenings": 5,
+        "uniqueCinemas": 1,
+        "uniqueFilms": 5,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 150,
+            "count": 5,
+            "year": 2026
+          }
+        ],
+        "yoy": null
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.01",
+          "format": "2D",
+          "hall": "",
+          "id": "1",
+          "note": null,
+          "price": 60,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "A",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "",
+          "date": "2026.01.02",
+          "format": "2D",
+          "hall": "",
+          "id": "2",
+          "note": null,
+          "price": 90,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "B",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.03",
+          "format": "2D",
+          "hall": "",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "C",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "HKD",
+          "date": "2026.02.01",
+          "format": "2D",
+          "hall": "",
+          "id": "4",
+          "note": null,
+          "price": 120,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "D",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "HKD",
+          "date": "2026.02.02",
+          "format": "2D",
+          "hall": "",
+          "id": "5",
+          "note": null,
+          "price": 160,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "E",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": null
+    },
+    {
+      "expected": {
+        "activeDays": 2,
+        "availableYears": [
+          2026,
+          2025
+        ],
+        "busiestDay": {
+          "count": 1,
+          "day": 20,
+          "month": 5
+        },
+        "dayCounts": {
+          "5-12": 1,
+          "5-20": 1
+        },
+        "dayRecords": {
+          "5-12": [
+            "C"
+          ],
+          "5-20": [
+            "D"
+          ]
+        },
+        "formats": [
+          {
+            "category": "普通 2D",
+            "colorHex": 7893356,
+            "count": 3,
+            "share": 1
+          }
+        ],
+        "hasForeignCurrency": true,
+        "monthlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 1
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 3
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 4
+          },
+          {
+            "cnySpend": 150,
+            "count": 3,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [],
+        "selectedYear": 2026,
+        "spending": [
+          {
+            "average": 75,
+            "count": 2,
+            "currency": "CNY",
+            "total": 150
+          },
+          {
+            "average": 100,
+            "count": 1,
+            "currency": "HKD",
+            "total": 100
+          }
+        ],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 3,
+            "latestDate": "2026.05.?",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          }
+        ],
+        "totalScreenings": 3,
+        "uniqueCinemas": 1,
+        "uniqueFilms": 3,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 50,
+            "count": 1,
+            "year": 2025
+          },
+          {
+            "cnySpend": 150,
+            "count": 3,
+            "year": 2026
+          }
+        ],
+        "yoy": {
+          "cnySpend": 150,
+          "count": 3,
+          "countDelta": 2,
+          "countPercent": 200,
+          "maxMonth": 5,
+          "previousCNYSpend": 50,
+          "previousCount": 1,
+          "previousYear": 2025,
+          "spendDelta": 100,
+          "spendPercent": 200
+        }
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.01.10",
+          "format": "2D",
+          "hall": "",
+          "id": "1",
+          "note": null,
+          "price": 50,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "A",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.05.?",
+          "format": "2D",
+          "hall": "",
+          "id": "2",
+          "note": null,
+          "price": 70,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "B",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "HKD",
+          "date": "2026.05.12",
+          "format": "2D",
+          "hall": "",
+          "id": "3",
+          "note": null,
+          "price": 100,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "C",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.05.20",
+          "format": "2D",
+          "hall": "",
+          "id": "4",
+          "note": null,
+          "price": 80,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "D",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "expected": {
+        "activeDays": 0,
+        "availableYears": [
+          2026
+        ],
+        "busiestDay": null,
+        "dayCounts": {},
+        "dayRecords": {},
+        "formats": [
+          {
+            "category": "杜比视界",
+            "colorHex": 9133302,
+            "count": 2,
+            "share": 0.5
+          },
+          {
+            "category": "IMAX 氙灯",
+            "colorHex": 3113197,
+            "count": 1,
+            "share": 0.25
+          },
+          {
+            "category": "IMAX 激光",
+            "colorHex": 5688562,
+            "count": 1,
+            "share": 0.25
+          }
+        ],
+        "hasForeignCurrency": false,
+        "monthlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 4,
+            "month": 1
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 3
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 4
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [],
+        "selectedYear": null,
+        "spending": [],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 4,
+            "latestDate": "2026.01.04",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          }
+        ],
+        "totalScreenings": 4,
+        "uniqueCinemas": 1,
+        "uniqueFilms": 4,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 4,
+            "year": 2026
+          }
+        ],
+        "yoy": null
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.01",
+          "format": "2D",
+          "hall": "",
+          "id": "1",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": "杜比影院",
+          "title": "A",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.02",
+          "format": "IMAX 3D",
+          "hall": "",
+          "id": "2",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": "IMAX GT",
+          "title": "B",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.03",
+          "format": "IMAX 2D",
+          "hall": "",
+          "id": "3",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "C",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.04",
+          "format": "2D",
+          "hall": "",
+          "id": "4",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": "杜比视界",
+          "title": "D",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": null
+    },
+    {
+      "expected": {
+        "activeDays": 2,
+        "availableYears": [
+          2026,
+          2025
+        ],
+        "busiestDay": {
+          "count": 1,
+          "day": 1,
+          "month": 4
+        },
+        "dayCounts": {
+          "1-15": 1,
+          "4-1": 1
+        },
+        "dayRecords": {
+          "1-15": [
+            "D"
+          ],
+          "4-1": [
+            "E"
+          ]
+        },
+        "formats": [
+          {
+            "category": "普通 2D",
+            "colorHex": 7893356,
+            "count": 2,
+            "share": 1
+          }
+        ],
+        "hasForeignCurrency": false,
+        "monthlyTrend": [
+          {
+            "cnySpend": 60,
+            "count": 1,
+            "month": 1
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 3
+          },
+          {
+            "cnySpend": 90,
+            "count": 1,
+            "month": 4
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [],
+        "selectedYear": 2026,
+        "spending": [
+          {
+            "average": 75,
+            "count": 2,
+            "currency": "CNY",
+            "total": 150
+          }
+        ],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 2,
+            "latestDate": "2026.04.01",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          }
+        ],
+        "totalScreenings": 2,
+        "uniqueCinemas": 1,
+        "uniqueFilms": 2,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 320,
+            "count": 3,
+            "year": 2025
+          },
+          {
+            "cnySpend": 150,
+            "count": 2,
+            "year": 2026
+          }
+        ],
+        "yoy": {
+          "cnySpend": 150,
+          "count": 2,
+          "countDelta": 0,
+          "countPercent": 0,
+          "maxMonth": 4,
+          "previousCNYSpend": 120,
+          "previousCount": 2,
+          "previousYear": 2025,
+          "spendDelta": 30,
+          "spendPercent": 25
+        }
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.02.10",
+          "format": "2D",
+          "hall": "",
+          "id": "1",
+          "note": null,
+          "price": 50,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "A",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.04.10",
+          "format": "2D",
+          "hall": "",
+          "id": "2",
+          "note": null,
+          "price": 70,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "B",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.11.10",
+          "format": "2D",
+          "hall": "",
+          "id": "3",
+          "note": null,
+          "price": 200,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "C",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.15",
+          "format": "2D",
+          "hall": "",
+          "id": "4",
+          "note": null,
+          "price": 60,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "D",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.04.01",
+          "format": "2D",
+          "hall": "",
+          "id": "5",
+          "note": null,
+          "price": 90,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "E",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "expected": {
+        "activeDays": 3,
+        "availableYears": [
+          2026,
+          2025
+        ],
+        "busiestDay": {
+          "count": 1,
+          "day": 10,
+          "month": 11
+        },
+        "dayCounts": {
+          "2-10": 1,
+          "4-10": 1,
+          "11-10": 1
+        },
+        "dayRecords": {
+          "2-10": [
+            "A"
+          ],
+          "4-10": [
+            "B"
+          ],
+          "11-10": [
+            "C"
+          ]
+        },
+        "formats": [
+          {
+            "category": "普通 2D",
+            "colorHex": 7893356,
+            "count": 3,
+            "share": 1
+          }
+        ],
+        "hasForeignCurrency": false,
+        "monthlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 1
+          },
+          {
+            "cnySpend": 50,
+            "count": 1,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 3
+          },
+          {
+            "cnySpend": 70,
+            "count": 1,
+            "month": 4
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 200,
+            "count": 1,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [],
+        "selectedYear": 2025,
+        "spending": [
+          {
+            "average": 106.66666666666667,
+            "count": 3,
+            "currency": "CNY",
+            "total": 320
+          }
+        ],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 3,
+            "latestDate": "2025.11.10",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          }
+        ],
+        "totalScreenings": 3,
+        "uniqueCinemas": 1,
+        "uniqueFilms": 3,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 320,
+            "count": 3,
+            "year": 2025
+          },
+          {
+            "cnySpend": 150,
+            "count": 2,
+            "year": 2026
+          }
+        ],
+        "yoy": null
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.02.10",
+          "format": "2D",
+          "hall": "",
+          "id": "1",
+          "note": null,
+          "price": 50,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "A",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.04.10",
+          "format": "2D",
+          "hall": "",
+          "id": "2",
+          "note": null,
+          "price": 70,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "B",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2025.11.10",
+          "format": "2D",
+          "hall": "",
+          "id": "3",
+          "note": null,
+          "price": 200,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "C",
+          "updatedAt": 0,
+          "year": 2025
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.01.15",
+          "format": "2D",
+          "hall": "",
+          "id": "4",
+          "note": null,
+          "price": 60,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "D",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.04.01",
+          "format": "2D",
+          "hall": "",
+          "id": "5",
+          "note": null,
+          "price": 90,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "E",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": 2025
+    },
+    {
+      "expected": {
+        "activeDays": 3,
+        "availableYears": [
+          2026
+        ],
+        "busiestDay": {
+          "count": 2,
+          "day": 5,
+          "month": 3
+        },
+        "dayCounts": {
+          "2-14": 2,
+          "3-5": 2,
+          "4-10": 1
+        },
+        "dayRecords": {
+          "2-14": [
+            "花样年华",
+            "花样年华"
+          ],
+          "3-5": [
+            "沙丘2",
+            "奥本海默"
+          ],
+          "4-10": [
+            "沙丘2"
+          ]
+        },
+        "formats": [
+          {
+            "category": "普通 2D",
+            "colorHex": 7893356,
+            "count": 6,
+            "share": 1
+          }
+        ],
+        "hasForeignCurrency": false,
+        "monthlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 1
+          },
+          {
+            "cnySpend": 0,
+            "count": 2,
+            "month": 2
+          },
+          {
+            "cnySpend": 0,
+            "count": 2,
+            "month": 3
+          },
+          {
+            "cnySpend": 0,
+            "count": 1,
+            "month": 4
+          },
+          {
+            "cnySpend": 0,
+            "count": 1,
+            "month": 5
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 6
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 7
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 8
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 9
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 10
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 11
+          },
+          {
+            "cnySpend": 0,
+            "count": 0,
+            "month": 12
+          }
+        ],
+        "rewatched": [
+          {
+            "count": 3,
+            "latestDate": "2026.05.?",
+            "recordIDs": [
+              "r4",
+              "r3",
+              "r1"
+            ],
+            "title": "沙丘2"
+          },
+          {
+            "count": 2,
+            "latestDate": "2026.02.14",
+            "recordIDs": [
+              "r5",
+              "r6"
+            ],
+            "title": "花样年华"
+          }
+        ],
+        "selectedYear": 2026,
+        "spending": [],
+        "topCinemas": [
+          {
+            "chain": "万达",
+            "count": 3,
+            "latestDate": "2026.05.?",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
+          },
+          {
+            "chain": "百老汇",
+            "count": 2,
+            "latestDate": "2026.02.14",
+            "name": "百老汇电影中心",
+            "region": "北京"
+          },
+          {
+            "chain": "CGV",
+            "count": 1,
+            "latestDate": "2026.04.10",
+            "name": "CGV影城（颐堤港店）",
+            "region": "北京"
+          }
+        ],
+        "totalScreenings": 6,
+        "uniqueCinemas": 3,
+        "uniqueFilms": 3,
+        "uniqueRegions": 1,
+        "yearlyTrend": [
+          {
+            "cnySpend": 0,
+            "count": 6,
+            "year": 2026
+          }
+        ],
+        "yoy": null
+      },
+      "records": [
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.03.05",
+          "format": "2D",
+          "hall": "",
+          "id": "r1",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "沙丘2",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.03.05",
+          "format": "2D",
+          "hall": "",
+          "id": "r2",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "奥本海默",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "CGV影城（颐堤港店）",
+          "currency": "CNY",
+          "date": "2026.04.10",
+          "format": "2D",
+          "hall": "",
+          "id": "r3",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "沙丘2",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "万达影城（CBD店）",
+          "currency": "CNY",
+          "date": "2026.05.?",
+          "format": "2D",
+          "hall": "",
+          "id": "r4",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "沙丘2",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "百老汇电影中心",
+          "currency": "CNY",
+          "date": "2026.02.14",
+          "format": "2D",
+          "hall": "",
+          "id": "r5",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "花样年华",
+          "updatedAt": 0,
+          "year": 2026
+        },
+        {
+          "cinema": "百老汇电影中心",
+          "currency": "CNY",
+          "date": "2026.02.14",
+          "format": "2D",
+          "hall": "",
+          "id": "r6",
+          "note": null,
+          "price": null,
+          "region": "北京",
+          "seat": "",
+          "special": null,
+          "title": "花样年华",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "year": 2026
+    }
+  ],
+  "filter": [
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "dateDesc",
+        "year": 2024
+      },
+      "ids": [
+        "4",
+        "1"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": "北京",
+        "sort": "dateDesc",
+        "year": null
+      },
+      "ids": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": "IMAX 激光",
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "dateDesc",
+        "year": null
+      },
+      "ids": [
+        "3",
+        "1"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": "百老汇电影中心",
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "dateDesc",
+        "year": null
+      },
+      "ids": [
+        "2"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": true,
+        "query": "",
+        "region": null,
+        "sort": "dateDesc",
+        "year": null
+      },
+      "ids": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": "IMAX 激光",
+        "onlyWithPhoto": false,
+        "query": "北京 2024",
+        "region": null,
+        "sort": "dateDesc",
+        "year": null
+      },
+      "ids": [
+        "1"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "priceAsc",
+        "year": null
+      },
+      "ids": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "priceDesc",
+        "year": null
+      },
+      "ids": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "dateAsc",
+        "year": null
+      },
+      "ids": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "",
+        "region": null,
+        "sort": "titleAsc",
+        "year": null
+      },
+      "ids": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "filter": {
+        "cinema": null,
+        "formatCategory": null,
+        "onlyWithPhoto": false,
+        "query": "Dune",
+        "region": "北京",
+        "sort": "dateDesc",
+        "year": 2024
+      },
+      "ids": [
+        "1"
+      ]
+    }
+  ],
+  "titles": {
+    "expected": {
+      "fixes": [
+        {
+          "id": "碟中谍8：最终清算\u001f碟中碟8：最终清算",
+          "reason": "typo",
+          "suggested": "碟中谍8：最终清算",
+          "titles": [
+            "碟中碟8：最终清算"
+          ]
+        },
+        {
+          "id": "胆大党：邪视\u001f当哒当：斜视",
+          "reason": "typo",
+          "suggested": "胆大党：邪视",
+          "titles": [
+            "当哒当：斜视"
+          ]
+        },
+        {
+          "id": "沙丘 2\u001f沙丘 2\u001f沙丘2",
+          "reason": "variant",
+          "suggested": "沙丘 2",
+          "titles": [
+            "沙丘 2",
+            "沙丘2"
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "id": "天堂电影院\u001f3",
+          "match": {
+            "id": 3,
+            "poster": "/3.jpg",
+            "title": "最后一场胶片电影放映",
+            "year": null
+          },
+          "related": false,
+          "title": "天堂电影院"
+        }
+      ]
+    },
+    "posters": {
+      "天堂电影院|2024": {
+        "match": {
+          "id": 3,
+          "poster": "/3.jpg",
+          "title": "最后一场胶片电影放映",
+          "year": null
+        },
+        "updatedAt": 0
+      },
+      "奧德賽|2026": {
+        "match": {
+          "id": 7,
+          "poster": "/7.jpg",
+          "title": "奥德赛",
+          "year": null
+        },
+        "updatedAt": 0
+      },
+      "当哒当：斜视|2025": {
+        "match": {
+          "id": 6,
+          "poster": "/6.jpg",
+          "title": "胆大党：邪视",
+          "year": null
+        },
+        "updatedAt": 9
+      },
+      "沙丘 2|2024": {
+        "match": {
+          "id": 2,
+          "poster": "/2.jpg",
+          "title": "沙丘2",
+          "year": null
+        },
+        "updatedAt": 0
+      },
+      "沙丘2|2024": {
+        "match": {
+          "id": 2,
+          "poster": "/2.jpg",
+          "title": "沙丘2",
+          "year": null
+        },
+        "updatedAt": 0
+      },
+      "流浪地球 2|2023": {
+        "match": {
+          "id": 4,
+          "poster": "/4.jpg",
+          "title": "流浪地球2",
+          "year": null
+        },
+        "updatedAt": 0
+      },
+      "温泉屋的小老板娘|2018": {
+        "match": {
+          "id": 5,
+          "poster": "/5.jpg",
+          "title": "年轻的老板娘是小学生！",
+          "year": null
+        },
+        "updatedAt": 9
+      },
+      "碟中碟8：最终清算|2025": {
+        "match": {
+          "id": 1,
+          "poster": "/1.jpg",
+          "title": "碟中谍8：最终清算",
+          "year": null
+        },
+        "updatedAt": 0
+      }
+    },
+    "records": [
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2025.05.30",
+        "format": "",
+        "hall": "",
+        "id": "1",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "碟中碟8：最终清算",
+        "updatedAt": 1,
+        "year": 2025
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2024.03.08",
+        "format": "",
+        "hall": "",
+        "id": "2",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "沙丘 2",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2024.03.20",
+        "format": "",
+        "hall": "",
+        "id": "3",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "沙丘 2",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2024.04.01",
+        "format": "",
+        "hall": "",
+        "id": "4",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "沙丘2",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2024.06.01",
+        "format": "",
+        "hall": "",
+        "id": "5",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "天堂电影院",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2023.01.22",
+        "format": "",
+        "hall": "",
+        "id": "6",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "流浪地球 2",
+        "updatedAt": 1,
+        "year": 2023
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2018.09.21",
+        "format": "",
+        "hall": "",
+        "id": "7",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "温泉屋的小老板娘",
+        "updatedAt": 1,
+        "year": 2018
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2025.09.12",
+        "format": "",
+        "hall": "",
+        "id": "8",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "当哒当：斜视",
+        "updatedAt": 1,
+        "year": 2025
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2026.07.17",
+        "format": "",
+        "hall": "",
+        "id": "9",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "奧德賽",
+        "updatedAt": 1,
+        "year": 2026
+      }
+    ]
+  },
+  "mergeCinema": {
+    "expected": [
+      {
+        "id": "万达影城(华南MALL店)\u001f万达影城（华南Mall店）",
+        "names": [
+          "万达影城（华南Mall店）",
+          "万达影城(华南MALL店)"
+        ],
+        "reason": "sameName"
+      },
+      {
+        "id": "CGV影城（万象城IMAX店）\u001fCGV影城（万象城激光IMAX店）",
+        "names": [
+          "CGV影城（万象城IMAX店）",
+          "CGV影城（万象城激光IMAX店）"
+        ],
+        "reason": "similarName"
+      }
+    ],
+    "records": [
+      {
+        "cinema": "万达影城（华南Mall店）",
+        "currency": "CNY",
+        "date": "2025.07.26",
+        "format": "",
+        "hall": "",
+        "id": "1",
+        "note": null,
+        "price": null,
+        "region": "东莞",
+        "seat": "",
+        "special": null,
+        "title": "A",
+        "updatedAt": 1,
+        "year": 2025
+      },
+      {
+        "cinema": "万达影城（华南Mall店）",
+        "currency": "CNY",
+        "date": "2025.08.01",
+        "format": "",
+        "hall": "",
+        "id": "2",
+        "note": null,
+        "price": null,
+        "region": "东莞",
+        "seat": "",
+        "special": null,
+        "title": "B",
+        "updatedAt": 1,
+        "year": 2025
+      },
+      {
+        "cinema": "万达影城(华南MALL店)",
+        "currency": "CNY",
+        "date": "2026.12.20",
+        "format": "",
+        "hall": "",
+        "id": "3",
+        "note": null,
+        "price": null,
+        "region": "东莞",
+        "seat": "",
+        "special": null,
+        "title": "C",
+        "updatedAt": 1,
+        "year": 2026
+      },
+      {
+        "cinema": "CGV影城（万象城激光IMAX店）",
+        "currency": "CNY",
+        "date": "2023.04.05",
+        "format": "",
+        "hall": "",
+        "id": "4",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "D",
+        "updatedAt": 1,
+        "year": 2023
+      },
+      {
+        "cinema": "CGV影城（万象城IMAX店）",
+        "currency": "CNY",
+        "date": "2024.04.27",
+        "format": "",
+        "hall": "",
+        "id": "5",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "E",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "CGV影城（万象城IMAX店）",
+        "currency": "CNY",
+        "date": "2024.05.01",
+        "format": "",
+        "hall": "",
+        "id": "6",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "F",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "万象影城（深圳湾万象城旗舰店）",
+        "currency": "CNY",
+        "date": "2024.01.01",
+        "format": "",
+        "hall": "",
+        "id": "7",
+        "note": null,
+        "price": null,
+        "region": "深圳",
+        "seat": "",
+        "special": null,
+        "title": "G",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "万象影城（深圳万象城店）",
+        "currency": "CNY",
+        "date": "2024.01.02",
+        "format": "",
+        "hall": "",
+        "id": "8",
+        "note": null,
+        "price": null,
+        "region": "深圳",
+        "seat": "",
+        "special": null,
+        "title": "H",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "万达影城（高新万达广场店）",
+        "currency": "CNY",
+        "date": "2024.01.03",
+        "format": "",
+        "hall": "",
+        "id": "9",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "I",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "万达影城（碑林万达广场店）",
+        "currency": "CNY",
+        "date": "2024.01.04",
+        "format": "",
+        "hall": "",
+        "id": "10",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "J",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "CGV影城（万象城店）",
+        "currency": "CNY",
+        "date": "2024.01.05",
+        "format": "",
+        "hall": "",
+        "id": "11",
+        "note": null,
+        "price": null,
+        "region": "青岛",
+        "seat": "",
+        "special": null,
+        "title": "K",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "?",
+        "currency": "CNY",
+        "date": "2024.01.06",
+        "format": "",
+        "hall": "",
+        "id": "12",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "L",
+        "updatedAt": 1,
+        "year": 2024
+      },
+      {
+        "cinema": "？",
+        "currency": "CNY",
+        "date": "2024.01.07",
+        "format": "",
+        "hall": "",
+        "id": "13",
+        "note": null,
+        "price": null,
+        "region": "西安",
+        "seat": "",
+        "special": null,
+        "title": "M",
+        "updatedAt": 1,
+        "year": 2024
+      }
+    ]
+  },
+  "viewingCities": {
+    "expected": [
+      {
+        "cinemas": [
+          {
+            "lastDate": "2026.12.01",
+            "name": "万达",
+            "visits": 2
+          },
+          {
+            "lastDate": "2026.01.01",
+            "name": "百老汇",
+            "visits": 1
+          }
+        ],
+        "name": "深圳",
+        "visits": 3
+      },
+      {
+        "cinemas": [
+          {
+            "lastDate": "2026.01.01",
+            "name": "万达",
+            "visits": 1
+          }
+        ],
+        "name": "广州",
+        "visits": 1
+      }
+    ],
+    "records": [
+      {
+        "cinema": "万达",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "1",
+        "note": null,
+        "price": null,
+        "region": "深圳",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "万达",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "2",
+        "note": null,
+        "price": null,
+        "region": "广州",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "百老汇",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "3",
+        "note": null,
+        "price": null,
+        "region": "深圳",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "万达",
+        "currency": "CNY",
+        "date": "2026.12.01",
+        "format": "",
+        "hall": "",
+        "id": "4",
+        "note": null,
+        "price": null,
+        "region": "深圳",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "万达",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "5",
+        "note": null,
+        "price": null,
+        "region": "",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "？",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "6",
+        "note": null,
+        "price": null,
+        "region": "未知",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "7",
+        "note": null,
+        "price": null,
+        "region": "上海",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      },
+      {
+        "cinema": "?",
+        "currency": "CNY",
+        "date": "2026.01.01",
+        "format": "",
+        "hall": "",
+        "id": "8",
+        "note": null,
+        "price": null,
+        "region": "未知",
+        "seat": "",
+        "special": null,
+        "title": "春光乍泄",
+        "updatedAt": 0,
+        "year": 2026
+      }
+    ]
+  },
+  "matches": {
+    "cinemas": [
+      "万达影城 (华南 MALL 店)",
+      "CGV影城（万象城IMAX店）",
+      "CGV影城（万象天地店）",
+      "万达影城（宝安大仟里店）",
+      "奥斯卡熙地港国际影城"
+    ],
+    "titles": [
+      "沙丘3",
+      "排球少年!! 垃圾场决战",
+      "奥德赛"
+    ]
+  },
+  "sample": [
+    {
+      "cinema": "万达影城（CBD店）",
+      "currency": "CNY",
+      "date": "2024.03.08",
+      "format": "IMAX 2D",
+      "hall": "",
+      "id": "1",
+      "note": null,
+      "price": 95,
+      "region": "北京",
+      "seat": "",
+      "special": "IMAX GT",
+      "title": "沙丘2",
+      "updatedAt": 0,
+      "year": 2024
+    },
+    {
+      "cinema": "百老汇电影中心",
+      "currency": "CNY",
+      "date": "2023.08.30",
+      "format": "2D",
+      "hall": "",
+      "id": "2",
+      "note": null,
+      "price": 68,
+      "region": "北京",
+      "seat": "",
+      "special": null,
+      "title": "奥本海默",
+      "updatedAt": 0,
+      "year": 2023
+    },
+    {
+      "cinema": "英皇戲院（iSQUARE）",
+      "currency": "HKD",
+      "date": "2025.06.27",
+      "format": "IMAX 2D",
+      "hall": "",
+      "id": "3",
+      "note": null,
+      "price": 140,
+      "region": "香港",
+      "seat": "",
+      "special": "激光IMAX",
+      "title": "F1：狂飙飞车",
+      "updatedAt": 0,
+      "year": 2025
+    },
+    {
+      "cinema": "CGV影城（万象城店）",
+      "currency": "CNY",
+      "date": "2024.06.10",
+      "format": "2D",
+      "hall": "",
+      "id": "4",
+      "note": null,
+      "price": null,
+      "region": "深圳",
+      "seat": "",
+      "special": "杜比影院",
+      "title": "机器人之梦",
+      "updatedAt": 0,
+      "year": 2024
+    }
+  ],
+  "web": {
+    "records": [
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2025.01.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "2",
+        "title": "片名",
+        "date": "2025.02.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "3",
+        "title": "片名",
+        "date": "2025.03.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "4",
+        "title": "片名",
+        "date": "2025.04.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "5",
+        "title": "片名",
+        "date": "2025.05.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "6",
+        "title": "片名",
+        "date": "2025.06.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "7",
+        "title": "片名",
+        "date": "2025.07.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "8",
+        "title": "片名",
+        "date": "2025.08.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "9",
+        "title": "片名",
+        "date": "2025.09.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "10",
+        "title": "片名",
+        "date": "2025.10.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "11",
+        "title": "片名",
+        "date": "2025.11.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "12",
+        "title": "片名",
+        "date": "2025.12.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 30,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2025,
+        "updatedAt": 0
+      },
+      {
+        "id": "1000",
+        "title": "片名",
+        "date": "2026.01.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 50,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1001",
+        "title": "片名",
+        "date": "2026.02.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 50,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1002",
+        "title": "片名",
+        "date": "2026.03.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 50,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1003",
+        "title": "片名",
+        "date": "2026.01.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 50,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1004",
+        "title": "片名",
+        "date": "2026.02.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": 50,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 0
+      }
+    ],
+    "yoy": {
+      "maxMonth": 3,
+      "count": 5,
+      "prevCount": 3,
+      "countDelta": 2,
+      "countPercent": 67,
+      "spend": 250,
+      "prevSpend": 90,
+      "spendDelta": 160,
+      "spendPercent": 178
+    },
+    "spending": [
+      {
+        "currency": "CNY",
+        "spend": 610,
+        "count": 17,
+        "avg": 35.88235294117647
+      }
+    ],
+    "overview": {
+      "total": 17,
+      "films": 1,
+      "cinemas": 1,
+      "regions": 0
+    },
+    "days": {
+      "1-10": 2,
+      "2-10": 2,
+      "3-10": 1
+    }
+  },
+  "map": {
+    "records": [
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2024.12.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "note": null,
+        "special": null,
+        "region": "北京",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2026.01.01",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "note": null,
+        "special": null,
+        "region": "广州",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2026.01.10",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "note": null,
+        "special": null,
+        "region": " 北京 ",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2026.01.01",
+        "format": "2D",
+        "cinema": "百丽宫",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "note": null,
+        "special": null,
+        "region": "北京",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2026.01.01",
+        "format": "2D",
+        "cinema": "？",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "note": null,
+        "special": null,
+        "region": "上海",
+        "year": 2026,
+        "updatedAt": 0
+      },
+      {
+        "id": "1",
+        "title": "片名",
+        "date": "2026.01.01",
+        "format": "2D",
+        "cinema": "万达影城",
+        "hall": "",
+        "seat": "",
+        "price": null,
+        "note": null,
+        "special": null,
+        "region": "",
+        "year": 2026,
+        "updatedAt": 0
+      }
+    ],
+    "expected": [
+      {
+        "name": "北京",
+        "cinemas": [
+          {
+            "key": "北京\n万达影城",
+            "name": "万达影城",
+            "records": [
+              {
+                "id": "1",
+                "title": "片名",
+                "date": "2026.01.10",
+                "format": "2D",
+                "cinema": "万达影城",
+                "hall": "",
+                "seat": "",
+                "price": null,
+                "note": null,
+                "special": null,
+                "region": " 北京 ",
+                "year": 2026,
+                "updatedAt": 0
+              },
+              {
+                "id": "1",
+                "title": "片名",
+                "date": "2024.12.10",
+                "format": "2D",
+                "cinema": "万达影城",
+                "hall": "",
+                "seat": "",
+                "price": null,
+                "note": null,
+                "special": null,
+                "region": "北京",
+                "year": 2026,
+                "updatedAt": 0
+              }
+            ]
+          },
+          {
+            "key": "北京\n百丽宫",
+            "name": "百丽宫",
+            "records": [
+              {
+                "id": "1",
+                "title": "片名",
+                "date": "2026.01.01",
+                "format": "2D",
+                "cinema": "百丽宫",
+                "hall": "",
+                "seat": "",
+                "price": null,
+                "note": null,
+                "special": null,
+                "region": "北京",
+                "year": 2026,
+                "updatedAt": 0
+              }
+            ]
+          }
+        ],
+        "visits": 3
+      },
+      {
+        "name": "广州",
+        "cinemas": [
+          {
+            "key": "广州\n万达影城",
+            "name": "万达影城",
+            "records": [
+              {
+                "id": "1",
+                "title": "片名",
+                "date": "2026.01.01",
+                "format": "2D",
+                "cinema": "万达影城",
+                "hall": "",
+                "seat": "",
+                "price": null,
+                "note": null,
+                "special": null,
+                "region": "广州",
+                "year": 2026,
+                "updatedAt": 0
+              }
+            ]
+          }
+        ],
+        "visits": 1
+      }
+    ]
+  },
+  "featured": [
+    {
+      "records": [
+        {
+          "id": "a",
+          "title": "片名",
+          "date": "2026.01.?",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2026,
+          "updatedAt": 0
+        },
+        {
+          "id": "b",
+          "title": "片名",
+          "date": "2025.12.31",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2025,
+          "updatedAt": 0
+        }
+      ],
+      "today": "2026.01.01",
+      "expected": [
+        [
+          "b",
+          "往年这周"
+        ],
+        [
+          "a",
+          "随机回顾"
+        ]
+      ]
+    },
+    {
+      "records": [
+        {
+          "id": "2027.01.01",
+          "title": "片名",
+          "date": "2027.01.01",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2027,
+          "updatedAt": 0
+        },
+        {
+          "id": "2026.12.31",
+          "title": "片名",
+          "date": "2026.12.31",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2026,
+          "updatedAt": 0
+        },
+        {
+          "id": "2026.12.30",
+          "title": "片名",
+          "date": "2026.12.30",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2026,
+          "updatedAt": 0
+        },
+        {
+          "id": "2025.12.30",
+          "title": "片名",
+          "date": "2025.12.30",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2025,
+          "updatedAt": 0
+        },
+        {
+          "id": "2024.12.?",
+          "title": "片名",
+          "date": "2024.12.?",
+          "format": "2D",
+          "cinema": "万达影城",
+          "hall": "",
+          "seat": "",
+          "price": null,
+          "note": null,
+          "special": null,
+          "region": "",
+          "year": 2024,
+          "updatedAt": 0
+        }
+      ],
+      "today": "2026.12.30",
+      "expected": [
+        [
+          "2026.12.30",
+          "今日场次"
+        ],
+        [
+          "2026.12.31",
+          "下一场"
+        ],
+        [
+          "2027.01.01",
+          "待看"
+        ],
+        [
+          "2025.12.30",
+          "历史上的今天"
+        ],
+        [
+          "2024.12.?",
+          "随机回顾"
+        ]
+      ]
+    }
+  ],
+  "dates": [
+    [
+      "2026.7.4",
+      "2026.07.04"
+    ],
+    [
+      " 2026.12.20 ",
+      "2026.12.20"
+    ],
+    [
+      "2026.7.?",
+      "2026.07.?"
+    ],
+    [
+      "2026.07.？",
+      "2026.07.?"
+    ],
+    [
+      "2026-07-04",
+      "2026-07-04"
+    ],
+    [
+      "26.7.4",
+      "26.7.4"
+    ],
+    [
+      "2026.123.4",
+      "2026.123.4"
+    ]
+  ],
+  "categories": [
+    [
+      "IMAX 2D",
+      "IMAX GT",
+      "IMAX 激光"
+    ],
+    [
+      "IMAX 70mm 胶片",
+      "IMAX GT 胶片",
+      "IMAX 胶片"
+    ],
+    [
+      "IMAX 2D",
+      "IMAX 球幕",
+      "IMAX 球幕"
+    ],
+    [
+      "IMAX 2D",
+      "",
+      "IMAX 氙灯"
+    ],
+    [
+      "2D",
+      "杜比影院",
+      "杜比视界"
+    ],
+    [
+      "CINITY LED 2D",
+      "CINITY LED",
+      "CINITY"
+    ],
+    [
+      "中国巨幕 CGS 2D",
+      "",
+      "中国巨幕"
+    ],
+    [
+      "2D",
+      "mx4d",
+      "MX4D"
+    ],
+    [
+      "球幕 2D",
+      "球幕影院",
+      "球幕"
+    ],
+    [
+      "2D",
+      "飞行影院",
+      "环幕 / 飞行"
+    ],
+    [
+      "2D",
+      "4D 动感",
+      "4D 动感"
+    ],
+    [
+      "35mm 胶片",
+      "",
+      "胶片"
+    ],
+    [
+      "3D",
+      "",
+      "普通 3D"
+    ],
+    [
+      "",
+      "",
+      "其他"
+    ]
+  ],
+  "tickets": {
+    "3f2504e0-4f89-11d3-9a0c-0305e82c3301": 86315680,
+    "沙丘3": 45492789
+  },
+  "brandDates": [
+    [
+      "dolbyCinema",
+      "2019.11.14",
+      "format-dolby-cinema-legacy"
+    ],
+    [
+      "dolbyVision",
+      "2019-11-14",
+      "format-dolby-vision-legacy"
+    ],
+    [
+      "dolbyAtmos",
+      "2018.06.01",
+      "format-dolby-atmos-legacy"
+    ],
+    [
+      "dolbyCinema",
+      "2019.11.15",
+      "format-dolby-cinema"
+    ],
+    [
+      "dolbyVision",
+      "2020.01.01",
+      "format-dolby-vision"
+    ],
+    [
+      "dolbyAtmos",
+      "2019.11.15",
+      "format-dolby-atmos"
+    ],
+    [
+      "dolbyCinema",
+      "",
+      "format-dolby-cinema"
+    ],
+    [
+      "dolbyCinema",
+      "",
+      "format-dolby-cinema"
+    ],
+    [
+      "dolbyVisionAtmos",
+      "2018.01.01",
+      "format-dolby-vision-atmos"
+    ]
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "_type": "yingjian-backup",
+  "version": 1,
+  "exportedAt": "2026-12-22T06:11:54Z",
+  "schema": 4,
+  "records": [
+    {
+      "id": "id-1",
+      "title": "沙丘2",
+      "date": "2024.03.08",
+      "format": "IMAX 2D",
+      "cinema": "中国电影资料馆（艺术影院）",
+      "hall": "1号厅",
+      "seat": "6排8座",
+      "price": 68.5,
+      "currency": "CNY",
+      "note": "含明信片, 映后交流",
+      "special": "IMAX GT",
+      "region": "北京",
+      "year": 2024,
+      "updatedAt": 1797919890461
+    },
+    {
+      "id": "id-2",
+      "title": "花样年华",
+      "date": "2025.02.?",
+      "format": "2D",
+      "cinema": "百老汇电影中心",
+      "hall": "2厅",
+      "seat": "5排7座",
+      "price": null,
+      "currency": "HKD",
+      "note": "第一行\n第二行 \"引语\"",
+      "special": null,
+      "region": "香港",
+      "year": 2025,
+      "updatedAt": 1797919890461
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "gone",
+      "deletedAt": 35
+    }
+  ],
+  "cinemaCorrections": {
+    "北京\n中国电影资料馆（艺术影院）": {
+      "location": {
+        "name": "中国电影资料馆",
+        "address": "北京",
+        "latitude": 39.9,
+        "longitude": 116.4
+      },
+      "updatedAt": 42
+    }
+  },
+  "posters": {
+    "沙丘2|2024": {
+      "match": {
+        "id": 693134,
+        "poster": "/dune2.jpg",
+        "title": "沙丘2",
+        "year": 2024
+      },
+      "updatedAt": 1234
+    },
+    "花样年华|2025": {
+      "match": null,
+      "updatedAt": 0
+    }
+  },
+  "settings": {
+    "appearance": "dark",
+    "homeLayout": "tickets",
+    "visionMode": "local",
+    "visionProvider": "openai",
+    "visionCustomBaseURL": "https://example.com/v1",
+    "visionModels": {
+      "openai": "gpt-4.1-mini"
+    },
+    "ignoredCinemaMerges": [
+      "a|b"
+    ],
+    "ignoredTitleFixes": [
+      "c|d"
+    ],
+    "ignoredMatchReviews": [
+      "e|f"
+    ],
+    "ticketAliases": {
+      "titles": {},
+      "cinemas": {
+        "万达cbd": "万达影城（CBD店）"
+      },
+      "halls": {}
+    },
+    "tmdbKey": "tmdb-backup-key",
+    "omdbKey": "omdb-backup-key"
+  }
+}

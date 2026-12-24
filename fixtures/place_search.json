@@ -1,0 +1,102 @@
+{
+  "query": "万达 影城",
+  "center": {
+    "latitude": 31.2,
+    "longitude": 121.55
+  },
+  "url": "https://photon.komoot.io/api/?q=%E4%B8%87%E8%BE%BE+%E5%BD%B1%E5%9F%8E&limit=8&lat=31.2&lon=121.55",
+  "response": {
+    "features": [
+      {
+        "properties": {
+          "name": "台北",
+          "country": "中国",
+          "state": "台湾",
+          "city": "台北",
+          "type": "city"
+        },
+        "geometry": {
+          "coordinates": [
+            121.5,
+            25
+          ]
+        }
+      },
+      {
+        "properties": {
+          "name": "万达影城",
+          "country": "中国",
+          "state": "上海",
+          "city": "上海",
+          "street": "西藏中路",
+          "housenumber": "18号",
+          "type": "house"
+        },
+        "geometry": {
+          "coordinates": [
+            121.46,
+            31.23
+          ]
+        }
+      },
+      {
+        "properties": {
+          "name": "浦东新区",
+          "city": "上海",
+          "type": "district"
+        },
+        "geometry": {
+          "coordinates": [
+            121.6,
+            31.19
+          ]
+        }
+      },
+      {
+        "properties": {
+          "city": "上海"
+        },
+        "geometry": {
+          "coordinates": [
+            121.4,
+            31.3
+          ]
+        }
+      }
+    ]
+  },
+  "all": [
+    {
+      "name": "台北",
+      "address": "中国 台湾 台北",
+      "latitude": 25,
+      "longitude": 121.5
+    },
+    {
+      "name": "万达影城",
+      "address": "中国 上海 西藏中路 18号",
+      "latitude": 31.23,
+      "longitude": 121.46
+    },
+    {
+      "name": "浦东新区",
+      "address": "上海",
+      "latitude": 31.19,
+      "longitude": 121.6
+    }
+  ],
+  "cities": [
+    {
+      "name": "台北",
+      "address": "中国 台湾 台北",
+      "latitude": 25,
+      "longitude": 121.5
+    },
+    {
+      "name": "浦东新区",
+      "address": "上海",
+      "latitude": 31.19,
+      "longitude": 121.6
+    }
+  ]
+}

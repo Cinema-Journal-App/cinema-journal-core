@@ -1,0 +1,11 @@
+/target/
+/dist/
+.DS_Store
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+**/.idea/
+**/.hvigor/
+**/oh_modules/
+__pycache__/

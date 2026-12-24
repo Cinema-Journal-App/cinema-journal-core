@@ -1,0 +1,69 @@
+{
+  "web": {
+    "东京\nTOHOシネマズ 新宿": {
+      "location": {
+        "name": "TOHOシネマズ 新宿",
+        "address": "东京",
+        "latitude": 35.6951537,
+        "longitude": 139.7019637
+      },
+      "updatedAt": 1797916800000
+    },
+    "北京\n中国电影资料馆艺术影院": {
+      "location": {
+        "name": "中国电影资料馆艺术影院",
+        "address": "北京",
+        "latitude": 39.9515387,
+        "longitude": 116.3633499
+      },
+      "updatedAt": 1797916800000
+    },
+    "台北\n信義威秀影城": {
+      "location": {
+        "name": "信義威秀影城",
+        "address": "台北",
+        "latitude": 25.0353443,
+        "longitude": 121.5666454
+      },
+      "updatedAt": 1797916800000
+    },
+    "香港\n百老匯電影中心": {
+      "location": {
+        "name": "百老匯電影中心",
+        "address": "香港",
+        "latitude": 22.3106463,
+        "longitude": 114.168979
+      },
+      "updatedAt": 1797916800000
+    }
+  },
+  "ios": {
+    "北京\n中国电影资料馆艺术影院": {
+      "location": {
+        "address": "北京",
+        "latitude": 39.953044,
+        "longitude": 116.369805,
+        "name": "中国电影资料馆艺术影院"
+      },
+      "updatedAt": 1797916800000
+    },
+    "台北\n信義威秀影城": {
+      "location": {
+        "address": "台北",
+        "latitude": 25.032663,
+        "longitude": 121.57104,
+        "name": "信義威秀影城"
+      },
+      "updatedAt": 1797916800000
+    },
+    "香港\n百老匯電影中心": {
+      "location": {
+        "address": "香港",
+        "latitude": 22.307943,
+        "longitude": 114.173928,
+        "name": "百老匯電影中心"
+      },
+      "updatedAt": 1797916800000
+    }
+  }
+}

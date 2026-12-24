@@ -1,0 +1,30 @@
+[package]
+name = "yingjian-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+csv = "1"
+fast2s = "0.3.1"
+getrandom = "0.3"
+hmac = "0.12"
+icu_collator = "2"
+icu_locale_core = "2"
+pbkdf2 = "0.12"
+pinyin = { version = "0.11", default-features = false, features = ["plain"] }
+regex = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+unicode-normalization = "0.1"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"

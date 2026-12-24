@@ -1,0 +1,220 @@
+{
+  "tmdb": {
+    "expected": [
+      {
+        "id": 1,
+        "poster": null,
+        "title": "无海报",
+        "year": null
+      },
+      {
+        "id": 2,
+        "poster": "/b.jpg",
+        "title": "沙丘",
+        "year": 2021
+      },
+      {
+        "id": 3,
+        "poster": "/3.jpg",
+        "title": "T3",
+        "year": null
+      },
+      {
+        "id": 4,
+        "poster": "/4.jpg",
+        "title": "T4",
+        "year": null
+      },
+      {
+        "id": 5,
+        "poster": "/5.jpg",
+        "title": "T5",
+        "year": null
+      },
+      {
+        "id": 6,
+        "poster": "/6.jpg",
+        "title": "T6",
+        "year": null
+      },
+      {
+        "id": 7,
+        "poster": "/7.jpg",
+        "title": "T7",
+        "year": null
+      },
+      {
+        "id": 8,
+        "poster": "/8.jpg",
+        "title": "T8",
+        "year": null
+      }
+    ],
+    "text": "{\"results\":[{\"release_date\":\"\",\"poster_path\":null,\"id\":1,\"title\":\"无海报\"},{\"release_date\":\"2021-10-22\",\"id\":2,\"poster_path\":\"\\/b.jpg\"},{\"poster_path\":\"\\/3.jpg\",\"id\":3,\"title\":\"T3\"},{\"poster_path\":\"\\/4.jpg\",\"title\":\"T4\",\"id\":4},{\"poster_path\":\"\\/5.jpg\",\"title\":\"T5\",\"id\":5},{\"id\":6,\"title\":\"T6\",\"poster_path\":\"\\/6.jpg\"},{\"poster_path\":\"\\/7.jpg\",\"title\":\"T7\",\"id\":7},{\"poster_path\":\"\\/8.jpg\",\"id\":8,\"title\":\"T8\"},{\"title\":\"T9\",\"id\":9,\"poster_path\":\"\\/9.jpg\"},{\"poster_path\":\"\\/10.jpg\",\"title\":\"T10\",\"id\":10}]}"
+  },
+  "filmInfo": {
+    "expected": {
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway"
+      ],
+      "countries": [
+        "GB",
+        "US"
+      ],
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "冒险",
+        "剧情"
+      ],
+      "imdbID": "tt0816692",
+      "originalTitle": "Interstellar",
+      "overview": "近未来的地球…",
+      "releaseDate": "2014-11-05",
+      "runtime": 169,
+      "tagline": "",
+      "title": "星际穿越",
+      "tmdbID": 157336,
+      "voteAverage": 8.466,
+      "voteCount": 37000
+    },
+    "text": "{\"id\":157336,\"title\":\"\\u200b星际穿越\",\"original_title\":\"Interstellar\",\"overview\":\" 近未来的地球… \",\n \"tagline\":\"\",\"release_date\":\"2014-11-05\",\"runtime\":169,\n \"genres\":[{\"id\":12,\"name\":\"冒险\"},{\"id\":18,\"name\":\"剧情\"}],\n \"production_countries\":[{\"iso_3166_1\":\"GB\",\"name\":\"United Kingdom\"},{\"iso_3166_1\":\"US\",\"name\":\"United States of America\"}],\n \"vote_average\":8.466,\"vote_count\":37000,\"imdb_id\":\"tt0816692\",\n \"credits\":{\"cast\":[{\"name\":\"Anne Hathaway\",\"order\":1},{\"name\":\"Matthew McConaughey\",\"order\":0}],\n            \"crew\":[{\"name\":\"Hans Zimmer\",\"job\":\"Original Music Composer\"},{\"name\":\"Christopher Nolan\",\"job\":\"Director\"},\n                    {\"name\":\"Christopher Nolan\",\"job\":\"Director\"}]}}"
+  },
+  "ratings": {
+    "expected": {
+      "imdb": "8.7",
+      "imdbVotes": "2,300,000",
+      "metacritic": "74",
+      "rottenTomatoes": "73%"
+    },
+    "text": "{\"Title\":\"Interstellar\",\"imdbRating\":\"8.7\",\"imdbVotes\":\"2,300,000\",\"Metascore\":\"74\",\n \"Ratings\":[{\"Source\":\"Internet Movie Database\",\"Value\":\"8.7/10\"},{\"Source\":\"Rotten Tomatoes\",\"Value\":\"73%\"},\n            {\"Source\":\"Metacritic\",\"Value\":\"74/100\"}],\"Response\":\"True\"}"
+  },
+  "reviews": {
+    "movie": {
+      "vote_count": 5,
+      "vote_average": 8.38,
+      "imdb_id": "tt0111161"
+    },
+    "reviews": {
+      "Response": "True",
+      "Ratings": [
+        {
+          "Source": "Internet Movie Database",
+          "Value": "9.3/10"
+        },
+        {
+          "Source": "Rotten Tomatoes",
+          "Value": "89%"
+        },
+        {
+          "Source": "Metacritic",
+          "Value": "82/100"
+        }
+      ]
+    },
+    "urls": [
+      "https://api.tmdb.org/3/movie/278?api_key=tmdb-backup-key",
+      "https://www.omdbapi.com/?apikey=new-omdb&i=tt0111161"
+    ],
+    "expected": [
+      "TMDB 8.4/10",
+      "IMDb 9.3/10",
+      "烂番茄 89%",
+      "Metacritic 82/100"
+    ]
+  },
+  "posterCache": {
+    "v1": {
+      "甲|2020": {
+        "id": 1,
+        "poster": "/p1.jpg",
+        "title": "片1",
+        "year": 2020
+      },
+      "乙|2021": null,
+      "坏|2022": "x"
+    },
+    "entries": {
+      "甲|2020": {
+        "match": {
+          "id": 1,
+          "poster": "/p1.jpg",
+          "title": "片1",
+          "year": 2020
+        },
+        "updatedAt": 0
+      },
+      "乙|2021": {
+        "match": null,
+        "updatedAt": 0
+      }
+    }
+  },
+  "posterPatch": {
+    "before": {
+      "甲|2020": {
+        "match": {
+          "id": 1,
+          "poster": "/p1.jpg",
+          "title": "片1",
+          "year": 2020
+        },
+        "updatedAt": 0
+      }
+    },
+    "patch": {
+      "甲|2020": {
+        "id": 9,
+        "poster": "/p9.jpg",
+        "title": "片9",
+        "year": 2020
+      },
+      "乙|2020": {
+        "id": 2,
+        "poster": "/p2.jpg",
+        "title": "片2",
+        "year": 2020
+      }
+    },
+    "automatic": {
+      "甲|2020": {
+        "match": {
+          "id": 1,
+          "poster": "/p1.jpg",
+          "title": "片1",
+          "year": 2020
+        },
+        "updatedAt": 0
+      },
+      "乙|2020": {
+        "match": {
+          "id": 2,
+          "poster": "/p2.jpg",
+          "title": "片2",
+          "year": 2020
+        },
+        "updatedAt": 0
+      }
+    },
+    "manual": {
+      "甲|2020": null
+    },
+    "expected": {
+      "甲|2020": {
+        "match": null,
+        "updatedAt": 1780000000000
+      },
+      "乙|2020": {
+        "match": {
+          "id": 2,
+          "poster": "/p2.jpg",
+          "title": "片2",
+          "year": 2020
+        },
+        "updatedAt": 0
+      }
+    }
+  }
+}

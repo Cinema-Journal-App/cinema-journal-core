@@ -1,0 +1,164 @@
+{
+  "ios": {
+    "conditions": [
+      "v1",
+      "v2._~+/=-"
+    ],
+    "newer": {
+      "cinemaCorrections": {},
+      "posters": {},
+      "records": [
+        {
+          "cinema": "",
+          "currency": "CNY",
+          "date": "2026.12.22",
+          "format": "",
+          "hall": "",
+          "id": "other",
+          "region": "",
+          "seat": "",
+          "title": "新场次",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "schema": 3,
+      "tombstones": []
+    },
+    "uploaded": {
+      "apiKeys": {
+        "tmdb": {
+          "updatedAt": 0,
+          "value": "local-key"
+        }
+      },
+      "cinemaCorrections": {},
+      "posters": {},
+      "records": [
+        {
+          "cinema": "",
+          "currency": "CNY",
+          "date": "2026.12.22",
+          "format": "",
+          "hall": "",
+          "id": "other",
+          "region": "",
+          "seat": "",
+          "title": "新场次",
+          "updatedAt": 0,
+          "year": 2026
+        }
+      ],
+      "schema": 5,
+      "tombstones": []
+    },
+    "url": "https://dav.jianguoyun.com/dav/"
+  },
+  "web": [
+    {
+      "url": "https://dav.example.com/dav/",
+      "syncApiKeys": false,
+      "tags": [
+        "\"v1\"",
+        "\"v2\""
+      ],
+      "conditions": [
+        "*",
+        "\"v1\"",
+        "\"v2\""
+      ],
+      "ids": [
+        "latest",
+        "mine"
+      ]
+    },
+    {
+      "url": "https://dav.jianguoyun.com/dav/",
+      "syncApiKeys": false,
+      "tags": [
+        "v1",
+        "v2"
+      ],
+      "conditions": [
+        "*",
+        "v1",
+        "v2"
+      ],
+      "ids": [
+        "latest",
+        "mine"
+      ]
+    },
+    {
+      "url": "https://dav.jianguoyun.com/dav/",
+      "syncApiKeys": true,
+      "tags": [
+        "V1._~+/=-",
+        "V2._~+/=-"
+      ],
+      "conditions": [
+        "*",
+        "V1._~+/=-",
+        "V2._~+/=-"
+      ],
+      "ids": [
+        "latest",
+        "mine"
+      ]
+    }
+  ],
+  "readOnly": [
+    [
+      "https://dav.example.com/dav/",
+      null
+    ],
+    [
+      "https://dav.example.com/dav/",
+      "W/\"v1\""
+    ],
+    [
+      "https://dav.example.com/dav/",
+      "v1"
+    ],
+    [
+      "https://dav.jianguoyun.com.example.org/dav/",
+      "v1"
+    ],
+    [
+      "https://dav.example.com/dav/",
+      "\"v1\", \"v2\""
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "\"v1\", \"v2\""
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      null
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "*"
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "W/\"v1\""
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "W/v1"
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "w/v1"
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "v1,v2"
+    ],
+    [
+      "https://dav.jianguoyun.com/dav/",
+      "v 1"
+    ]
+  ]
+}

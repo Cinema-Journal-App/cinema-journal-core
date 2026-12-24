@@ -1,0 +1,18 @@
+[package]
+name = "yingjian-ohos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_env = "ohos")'.dependencies]
+yingjian-core.workspace = true
+napi-ohos = { version = "1.2", features = ["napi8"] }
+napi-derive-ohos = "1.2"
+futures-executor = "0.3"
+
+[build-dependencies]
+napi-build-ohos = "1"

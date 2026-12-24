@@ -1,0 +1,109 @@
+{
+  "cinemaCorrections" : {
+    "东京\nTOHOシネマズ 新宿" : {
+      "location" : {
+        "address" : "P15-4",
+        "latitude" : 35.69487939698304,
+        "longitude" : 139.702494459025,
+        "name" : "TOHOシネマズ 新宿"
+      },
+      "updatedAt" : 1797935794091
+    },
+    "北京\n中国电影资料馆艺术影院" : {
+      "location" : {
+        "address" : "P15-1",
+        "latitude" : 39.95126459537512,
+        "longitude" : 116.36391178599781,
+        "name" : "中国电影资料馆艺术影院"
+      },
+      "updatedAt" : 1797935743725
+    },
+    "台北\n信義威秀影城" : {
+      "location" : {
+        "address" : "P15-3",
+        "latitude" : 25.035069551576715,
+        "longitude" : 121.56712191731167,
+        "name" : "信義威秀影城"
+      },
+      "updatedAt" : 1797935776341
+    },
+    "香港\n百老匯電影中心" : {
+      "location" : {
+        "address" : "P15-2",
+        "latitude" : 22.310371455042024,
+        "longitude" : 114.16944584736439,
+        "name" : "百老匯電影中心"
+      },
+      "updatedAt" : 1797935759208
+    }
+  },
+  "posters" : {
+
+  },
+  "records" : [
+    {
+      "cinema" : "中国电影资料馆艺术影院",
+      "currency" : "CNY",
+      "date" : "2026.12.25",
+      "format" : "IMAX 2D",
+      "hall" : "IMAX厅",
+      "id" : "p01",
+      "price" : 68,
+      "region" : "北京",
+      "seat" : "5排8座",
+      "special" : "IMAX 激光",
+      "title" : "银河漫游",
+      "updatedAt" : 1700000000001,
+      "year" : 2026
+    },
+    {
+      "cinema" : "百老匯電影中心",
+      "currency" : "CNY",
+      "date" : "2026.12.22",
+      "format" : "杜比视界 2D",
+      "hall" : "杜比影院",
+      "id" : "p02",
+      "note" : "散场后还有薄雾。长镜头里那艘渡船，第二遍看才明白它要驶向哪里。",
+      "price" : 78,
+      "region" : "香港",
+      "seat" : "6排9座",
+      "special" : "杜比影院",
+      "title" : "雾港来信",
+      "updatedAt" : 1700000000002,
+      "year" : 2026
+    },
+    {
+      "cinema" : "信義威秀影城",
+      "currency" : "CNY",
+      "date" : "2026.12.18",
+      "format" : "35mm 胶片",
+      "hall" : "1号厅",
+      "id" : "p03",
+      "price" : 40,
+      "region" : "台北",
+      "seat" : "7排10座",
+      "title" : "夏日终曲",
+      "updatedAt" : 1700000000003,
+      "year" : 2026
+    },
+    {
+      "cinema" : "TOHOシネマズ 新宿",
+      "currency" : "JPY",
+      "date" : "2026.11.27",
+      "format" : "IMAX 2D",
+      "hall" : "8号厅",
+      "id" : "p04",
+      "price" : 2000,
+      "region" : "东京",
+      "seat" : "8排11座",
+      "special" : "IMAX",
+      "title" : "东京来客",
+      "updatedAt" : 1700000000004,
+      "year" : 2026
+    }
+  ],
+  "schema" : 4,
+  "tombstones" : [
+
+  ]
+}

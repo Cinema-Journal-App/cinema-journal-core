@@ -1,0 +1,26 @@
+[
+  {
+    "source": "ios",
+    "passphrase": "口令-test 🎬",
+    "plaintext": "{\"apiKeys\":{\"omdb\":{\"updatedAt\":456,\"value\":\"\"},\"tmdb\":{\"updatedAt\":123,\"value\":\"tmdb-secret\"}},\"cinemaCorrections\":{\"北京\\n中国电影资料馆（艺术影院）\":{\"location\":{\"address\":\"北京\",\"latitude\":39.9,\"longitude\":116.4,\"name\":\"中国电影资料馆\"},\"updatedAt\":42}},\"posters\":{\"沙丘2|2024\":{\"match\":{\"id\":693134,\"poster\":\"/dune2.jpg\",\"title\":\"沙丘2\",\"year\":2024},\"updatedAt\":1234},\"花样年华|2025\":{\"match\":null,\"updatedAt\":0}},\"records\":[{\"cinema\":\"中国电影资料馆（艺术影院）\",\"currency\":\"CNY\",\"date\":\"2024.03.08\",\"format\":\"IMAX 2D\",\"hall\":\"1号厅\",\"id\":\"id-1\",\"note\":\"含明信片, 映后交流\",\"price\":68.5,\"region\":\"北京\",\"seat\":\"6排8座\",\"special\":\"IMAX GT\",\"title\":\"沙丘2\",\"updatedAt\":100,\"year\":2024},{\"cinema\":\"百老汇电影中心\",\"currency\":\"HKD\",\"date\":\"2025.02.?\",\"format\":\"2D\",\"hall\":\"2厅\",\"id\":\"id-2\",\"note\":\"第一行\\n第二行 \\\"引语\\\"\",\"region\":\"香港\",\"seat\":\"5排7座\",\"title\":\"花样年华\",\"updatedAt\":200,\"year\":2025}],\"schema\":5,\"tombstones\":[{\"deletedAt\":35,\"id\":\"gone\"}]}",
+    "envelope": {
+      "v": 1,
+      "iter": 210000,
+      "data": "TW3Bw08pdvOjRaAWblyDZrt7b8nIr+dmMaqi7kOtJ0QFSepZcpIwcWsxNLeeADzT14yzq9OsYAOaNh2prB/zj8fSWF0xTjAgg7LyI+lP1mb2hCzsP22Vo8j0tDZUz5ivrcVB4rcsM7hIp+WYTvOSsLiD4/bEfnurL4wPZJxrmARPqBdO/uY3s31wnr0N+2kOwoTTcA2XAF2Ij2uu2UU47+d3SqbYY0uK7R4FN+9CCXhOG3bZWzyGtpdkvGaFJLkACM82PP6n4Y/MMF5BEVjjBOy+vK00KQoy0jJPr8AMpWto8Z6lbXtV3Znm9lB5zIjDaG1F7kAGXsrol9S5dLG6dfXR16R2RnonfHFle7PjoA+Z4nA2ejemRSfyuaIyaBMmPyst7kDrbOi52gKUxTYc2qW/HrXftVjZvCxqf+ETvJQqlBdUmY15lbj2FnBcyZC7hzbunjSGP4oALSoJUGn2n+NUD9zoPCGHaIm7bu5u77aEQw7fWB0lURh5lG7K18bHBv6T3LuaOiws1/qFlrSy3SJz5eidmCHmCG72W6z4Yt7MDJHwgDHjuHlefS704/VPAWSjqcMNukg69wPL/vzWOJaT3gZJ4q3jJaTqrX8KKAy5Oi2xTxpi/76Llwti8hO1R27Fv40016+uuaFAVCryJGteAVzIFPPn/9vPFw4VnbpwUpggFAwmecowAtFKSrUM/4IyC7nfNRVkYrTIgfeJ2bu72a7KhKS5emtCdKa8cUnaxFL+Ek+nyRVGu8sotnIzDA2j5px2h8XwV55rGvqLEdn5c8zRhvRkCCXazq88QuQJXcPX0aPeYYb1IH2zpDQYdq590jI7SdgdOnpxVwvGlfXVga7eSbUKV9PotIw+0hwLhQ8R3pGwd4y5t1qinWtRBJUjfEbCUNax5OKIU4ZWXboB/YBp0fzMdQ8uUmaq0igkwOQXhjCZ5lgtlrqz5mqeQM5tMWozX0hVTSr4qnH+CNGsb7fdgkzlvc8PW3lIhfiK6eaCs61GxK0sf1mKcpwFyISIDiGyYSv9j4+IxYsQD3qh5Z8Uy/ZdqE45SdFHTxstlRrlD+9PDhUgUBI5M+1kDZNYutMCvDnMw747b8snJKr7HjQPerjoBrlXpDntXvNC8gINI15siyhV3cFmsPk4SXutwkQdsWUCgaAsuEed6Qh0gqC/7B/gED45/H8oXLBkVM3uxoytwgFC3VEP4GJDEAh70DRWRoB/fNPXW7uHH+FLwqCQ1ONkpFmGB9aUDVEq5s1Uv3UVcc5etGs95FXX1lC3BAxgr9bj6ZgU7UhfRtUHqDIRQhCEjSKlZrFH9Oi30kb/lfVyQsPLzftO8oszsqyuyTgl/VLr5luUrcUEPBmHDcH/0T3/Dr3jSZq3HY1YAsb4/2maJNwM8YTPOqCdz2mJiWUx",
+      "iv": "xpWENUgPn5pgJleg",
+      "salt": "hUtsNY028yvXQ5HUpQn+lA=="
+    }
+  },
+  {
+    "source": "web",
+    "passphrase": "口令-test 🎬",
+    "plaintext": "{\"schema\":5,\"cinemaCorrections\":{\"杭州\\n影院\":{\"updatedAt\":50}},\"apiKeys\":{\"tmdb\":{\"value\":\"top-level-key\",\"updatedAt\":99}},\"records\":[{\"id\":\"r1\",\"title\":\"流浪地球 2 🎬\",\"date\":\"2026.01.01\",\"format\":\"2D\",\"cinema\":\"\",\"hall\":\"\",\"seat\":\"\",\"price\":59,\"currency\":\"CNY\",\"note\":null,\"special\":null,\"region\":\"\",\"year\":2026,\"updatedAt\":30}],\"tombstones\":[{\"id\":\"gone\",\"deletedAt\":10}],\"posters\":{\"A|2025\":{\"match\":null,\"updatedAt\":15}}}",
+    "envelope": {
+      "v": 1,
+      "iter": 210000,
+      "salt": "s0JXz8igk3nQaBF9aHT4yQ==",
+      "iv": "p2gRBHmlW5TQ8ujP",
+      "data": "g6t5yU/rETs0vXVQBwNFyCCpoTcwM0fUOjRA2R6w1gQtWQLx3/HM1aiRo9ixYIs3BS7Ll1x6LhH/PFZmsIs/cLkVncEOcKXysipZOo3Duc9dyBCxa4bOQCUMM7qcotj6A5em8c2vSWT+h2LYO3bnVg9hFuFv6wjUa6OZMCoqQpwxSJvOvLnPx202Cbm1xupL/CeG6lMrn6mDRnc/zDKxy7i4rzBQd+XihBRo1r5W8fk5+XEIjXcLRjKVPHliRGgLOs0eOljXC7G/HF1swI63klSN6abgmGVTr0QTCZ4owc/POEPxMp+4QPRL86Wt2AA7CyAnEvDf0vblCyehtX4fTCqWrSHLEFhus78hy0EyNuqoDsKONapQXE3L6rI2LQ3vBiIyEB5T6isKuZfvrm8/xyzMiEnMIMV8dF9G+6jPDevL0EbrstvQ7uaRgTeR09FcLVATM0bPqoHPBWCqUficZLxOapSMesI5OJa2soUYoyEgW4Sx7rPHXCw16FUfG1egysa32qgqdpuB+swTXISjyydKfFMMQgZ6ZqNhYRBh/P3fY7XpMNHDxZJ7hCgwFIridyZvh3eLt2Fmwtqz0jEC84N4LNLo"
+    }
+  }
+]
