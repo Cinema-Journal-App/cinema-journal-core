@@ -1,8 +1,11 @@
 <p align="center">
-  <img src="assets/icon/AppIcon.png" width="76" alt="影见放映机图标">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Cinema-Journal-App/cinema-journal-core/main/assets/icon/AppIcon-Dark.png">
+    <img src="assets/icon/AppIcon.png" width="76" alt="影见">
+  </picture>
 </p>
 <h1 align="center">影见 · Cinema Journal Core</h1>
-<p align="center">Shared Rust library for Android and HarmonyOS NEXT</p>
+<p align="center"><em>Shared Rust library for Android and HarmonyOS NEXT.</em></p>
 <p align="center">
   <a href="https://github.com/Cinema-Journal-App">影见</a> ·
   <a href="docs/bindings.md">接口契约</a> ·
@@ -10,7 +13,7 @@
   <a href="https://github.com/Cinema-Journal-App/cinema-journal-swiftui/blob/main/docs/sync-protocol.md">同步协议</a>
 </p>
 
-同一张票根从 Android 导出，在鸿蒙恢复，再与 iOS 或网页同步。这个工作区负责记录、同步与备份的共同规则，也提供验证四端能否互读的测试样本。
+一份在 Android 导出的片库，可以在鸿蒙恢复，再通过 WebDAV 与 iOS 或网页同步。这里维护观影记录、同步与备份的共同规则，并用四端生成的样本验证读写结果。
 
 | 使用方 | 接入方式 | 负责的工作 |
 | --- | --- | --- |
