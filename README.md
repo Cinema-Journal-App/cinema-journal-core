@@ -126,7 +126,8 @@ scripts/test-interop.sh
 
 - [双端架构](docs/p1/engineering.md) · [页面对照](docs/p1/screens.md) · [示例片库](docs/p1/sample.json)
 - [离线片库](docs/p1.1/README.md) · [数据互通](docs/p1.2/README.md) · [查找与资料](docs/p1.3/README.md) · [票根识别](docs/p1.4/README.md)
-- [影院地图](docs/p1.5/README.md) · [统计与放映](docs/p1.6/README.md) · [双端验收](docs/p1.7/README.md) · [界面与交互](docs/p2.0/README.md) · [转场设计](docs/p2.1/README.md)
+- [影院地图](docs/p1.5/README.md) · [统计与放映](docs/p1.6/README.md) · [双端验收](docs/p1.7/README.md)
+- [界面与交互](docs/p2.0/README.md) · [转场设计](docs/p2.1/README.md) · [鸿蒙精修计划](docs/p2.2/README.md)
 
 ## 素材与许可
 
