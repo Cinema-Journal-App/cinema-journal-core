@@ -11,18 +11,18 @@ studio="${DEVECO_CLI_STUDIO_PATH:-/Applications/DevEco-Studio.app}/Contents"
 export PATH="$studio/sdk/default/openharmony/toolchains:$studio/tools/ohpm/bin:$studio/tools/node/bin:$PATH"
 devecocli device list
 export OHOS_DEVICE='替换为本机显示的真机序列号'
-hdc -t "$OHOS_DEVICE" shell bm dump -a | grep 'app.yingjian.harmony'
+hdc -t "$OHOS_DEVICE" shell bm dump -a | grep 'app.yingjian.arkui'
 scripts/build.sh --build-mode release
 ```
 
-选择没有个人片库的测试设备。如果已有 `app.yingjian.harmony`，保留现有应用，在工程副本中为测试设置独立的 Bundle Name，再为该包申请签名。测试地图时要核对 Map Kit 工程绑定的包名和证书。
+选择没有个人片库的测试设备。如果已有 `app.yingjian.arkui`，保留现有应用，在工程副本中为测试设置独立的 Bundle Name，再为该包申请签名。测试华为地图时，先在 AppGallery Connect 为实际测试包名对应的应用[开通地图服务](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/map-config-agc)，再生成调试 Profile。
 
 在 DevEco Studio 打开工程，在项目的 Signing Configs 中登录有权限的华为开发者账号，选中测试设备，为当前包名配置开发证书和包含该设备的 Profile。已有对应材料可直接选择。调试签名只供登记过的设备内测。证书、口令、Profile 与含本机签名配置的工程文件留在本机。
 
 在 Studio 中选择 Release 构建模式，构建签名 HAP。确认产物属于目标包名，再安装。命令中的 `bundle` 跟随实际包名修改。
 
 ```sh
-bundle=app.yingjian.harmony
+bundle=app.yingjian.arkui
 hap="$PWD/entry/build/default/outputs/default/entry-default-signed.hap"
 devecocli device app install --device "$OHOS_DEVICE" "$hap"
 hdc -t "$OHOS_DEVICE" shell aa start -a EntryAbility -b "$bundle"
@@ -49,7 +49,7 @@ hdc -t "$OHOS_DEVICE" shell aa start -a EntryAbility -b "$bundle"
 
 ## 性能采样
 
-在主工程先构建独立的测量工程，再用 Studio 打开 `build/benchmark`。为 `app.yingjian.harmony.benchmark` 单独配置真机签名，按 Release 构建。测量脚本会安装这个包，写入两组合成片库，结束后卸载。若设备已有同名包，脚本会停止。测量期间保持前台亮屏。
+在主工程先构建独立的测量工程，再用 Studio 打开 `build/benchmark`。为 `app.yingjian.arkui.benchmark` 单独配置真机签名，按 Release 构建。测量脚本会安装这个包，写入两组合成片库，结束后卸载。若设备已有同名包，脚本会停止。测量期间保持前台亮屏。
 
 ```sh
 python3 scripts/test-project.py benchmark --release
