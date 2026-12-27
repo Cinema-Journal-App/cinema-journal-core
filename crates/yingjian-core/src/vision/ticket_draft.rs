@@ -40,7 +40,7 @@ impl Default for TicketDraft {
         Self {
             title: String::new(),
             date: String::new(),
-            format: "2D".into(),
+            format: String::new(),
             cinema: String::new(),
             hall: String::new(),
             seat: String::new(),
@@ -104,6 +104,7 @@ impl TicketDraft {
         }
         if self.price.is_none() && local.price.is_some() {
             self.price = local.price;
+            self.currency.clone_from(&local.currency);
             self.uncertain.insert(Price);
         }
     }
@@ -138,20 +139,30 @@ impl TicketDraft {
                     Format => value == "2D",
                     _ => false,
                 };
-            if !src.is_empty() && src != value && (!filling_gaps || blank) {
+            let inferred_format =
+                field == Format && src == "2D" && self.uncertain.contains(&Format);
+            if !src.is_empty() && src != value && (blank || (!filling_gaps && !inferred_format)) {
                 *dest = src.into();
                 changed.insert(field);
             }
         }
-        if self.price.is_some() && self.price != r.price && (!filling_gaps || r.price.is_none()) {
-            r.price = self.price;
-            changed.insert(Price);
+        if self.price.is_some() && (!filling_gaps || r.price.is_none()) {
+            if self.price != r.price {
+                r.price = self.price;
+                changed.insert(Price);
+            }
             if self.currency != r.currency {
                 r.currency.clone_from(&self.currency);
                 changed.insert(Currency);
             }
-        } else if !filling_gaps && self.price.is_none() && r.price.is_none() {
+        } else if !filling_gaps
+            && self.price.is_none()
+            && r.price.is_none()
+            && r.currency == "CNY"
+            && self.currency != r.currency
+        {
             r.currency.clone_from(&self.currency);
+            changed.insert(Currency);
         }
         for (dest, src, field) in [
             (&mut r.special, &self.special, Special),

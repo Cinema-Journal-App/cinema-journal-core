@@ -4,7 +4,7 @@
 
 | 项目 | 版本 |
 | --- | --- |
-| iOS | `cinema-journal-swiftui` · `6d2dc9a0289029e51cd526e000de8c20dd88009a` |
+| iOS | `cinema-journal-swiftui` · `61806a3c12e63f564223d1e92f107ede65b8b464` |
 | Web | `movie-tracker` · `de8654780dd2880c79885879577a30b29cb8b0d5` |
 | 主机 | macOS，Rust 1.100.0、Swift 6.4.4、Node 26.15.0、JDK 21 |
 | Android | UniFFI 0.33、cargo-ndk 4.1.2、NDK 28.2.13676358、AGP 9.4.1 |
@@ -54,10 +54,10 @@ cargo test --workspace
 | [rules_brands_stats.json](../fixtures/rules_brands_stats.json) | 31 个影片制式输入、30 个特殊厅输入、39 个院线关键词、切标日期、筛选、清理、统计、城市分组与首页回顾 |
 | [cinema_matching.json](../fixtures/cinema_matching.json) | 20 个 Swift 候选组，含港澳台、海外、同名分店和地址缺省 |
 | [place_search.json](../fixtures/place_search.json) | 地点查询 URL、经纬度顺序、城市过滤和地址去重 |
-| [ticket_ocr_grounding.json](../fixtures/ticket_ocr_grounding.json) | 34 个 Swift 和 16 个 Web 文本样本、渲染票面、历史接地、模型列表、提示词及 7 个服务商请求 |
+| [ticket_ocr_grounding.json](../fixtures/ticket_ocr_grounding.json) | 93 个 Swift 和 16 个 Web 文本样本、渲染票面、历史接地、模型列表、提示词及 7 个服务商请求 |
 | [film_info.json](../fixtures/film_info.json) | TMDB 搜索与详情、OMDb 评分、Web 组合评分和海报缓存 |
 
-Swift 采集保留原始 OCR 输入和同一用例的参考日期。Web 票面比较将非补零日期转换为统一格式，额外的城市和不确定字段由 Swift 样本校验。金额和坐标按数值比较，记录 ID、文本、排序、协议字段和数组逐项比较。
+Swift 采集保留原始 OCR 输入和同一用例的参考日期。Web 票面比较将非补零日期转换为统一格式，影厅、特效厅、城市和不确定字段用相同输入的 Swift 样本校验。纯文本缺少行框时，含日期或座位的影院名留空。金额和坐标按数值比较，记录 ID、文本、排序、协议字段和数组逐项比较。
 
 ## 兼容性取舍
 

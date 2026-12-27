@@ -128,7 +128,7 @@
         "note": null,
         "price": 68,
         "seat": "5排13座",
-        "special": null,
+        "special": "IMAX 激光",
         "title": "流浪地球3",
         "uncertain": [
           "title"
@@ -177,7 +177,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "2026年8月15日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.08.15",
@@ -188,7 +188,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -208,7 +210,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -228,7 +232,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -237,7 +243,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "5排13座5排14座5排13座某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
@@ -248,7 +254,9 @@
         "seat": "5排13座 5排14座",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -257,7 +265,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某電影2026年1月1日百老匯戲院",
         "city": "",
         "currency": "HKD",
         "date": "2026.01.01",
@@ -269,6 +277,7 @@
         "special": null,
         "title": "",
         "uncertain": [
+          "format",
           "price"
         ]
       },
@@ -290,7 +299,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -299,7 +310,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某片2026年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.01.01",
@@ -319,12 +330,12 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某片2026年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.01.01",
         "format": "CINITY LED 2D",
-        "hall": "LED厅",
+        "hall": "CINITY LED厅",
         "note": null,
         "price": null,
         "seat": "",
@@ -339,7 +350,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某片2026年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.01.01",
@@ -359,7 +370,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某片2026年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.01.01",
@@ -379,7 +390,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某片2026年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.01.01",
@@ -399,7 +410,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "奥本海默2024年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2024.01.01",
@@ -479,7 +490,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某片2026年1月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.01.01",
@@ -490,7 +501,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -511,6 +524,7 @@
         "special": null,
         "title": "长安的荔枝",
         "uncertain": [
+          "format",
           "title"
         ]
       },
@@ -561,7 +575,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [
@@ -597,7 +613,8 @@
         "special": null,
         "title": "",
         "uncertain": [
-          "date"
+          "date",
+          "format"
         ]
       },
       "knownRegions": [],
@@ -607,7 +624,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "11月3日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.11.03",
@@ -619,7 +636,8 @@
         "special": null,
         "title": "",
         "uncertain": [
-          "date"
+          "date",
+          "format"
         ]
       },
       "knownRegions": [],
@@ -629,7 +647,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "6月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2025.06.01",
@@ -641,7 +659,8 @@
         "special": null,
         "title": "",
         "uncertain": [
-          "date"
+          "date",
+          "format"
         ]
       },
       "knownRegions": [],
@@ -651,7 +670,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "3月1日某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.03.01",
@@ -663,7 +682,8 @@
         "special": null,
         "title": "",
         "uncertain": [
-          "date"
+          "date",
+          "format"
         ]
       },
       "knownRegions": [],
@@ -673,7 +693,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "2月30日某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
@@ -684,7 +704,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -704,7 +726,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -724,7 +748,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [],
@@ -744,7 +770,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [],
       "lines": [
@@ -761,7 +789,506 @@
     },
     {
       "expected": {
+        "cinema": "中影（星河店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "4号厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "cinema",
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "中影□城（星河店）\n4号厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "万达影城（五角场店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.22",
+        "format": "杜比视界 2D",
+        "hall": "杜比影院",
+        "note": null,
+        "price": 78,
+        "seat": "6排9座",
+        "special": "杜比影院",
+        "title": "雾港来信",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 40,
+          "text": "雾港来信",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 20,
+          "text": "杜比视界 杜比影院",
+          "width": 100,
+          "x": 0,
+          "y": 50
+        },
+        {
+          "height": 20,
+          "text": "日期 2026.12.22周二",
+          "width": 100,
+          "x": 0,
+          "y": 100
+        },
+        {
+          "height": 20,
+          "text": "影院 万达影城（五角场店）",
+          "width": 100,
+          "x": 0,
+          "y": 150
+        },
+        {
+          "height": 20,
+          "text": "影厅 杜比影院・6排9座",
+          "width": 100,
+          "x": 0,
+          "y": 200
+        },
+        {
+          "height": 20,
+          "text": "票价 ¥78",
+          "width": 100,
+          "x": 0,
+          "y": 250
+        }
+      ],
+      "text": "雾港来信\n杜比视界 杜比影院\n日期 2026.12.22周二\n影院 万达影城（五角场店）\n影厅 杜比影院・6排9座\n票价 ¥78",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "万达影城（CBD店）",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "IMAX厅",
+        "note": null,
+        "price": 68,
+        "seat": "5排9座",
+        "special": "IMAX 激光",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "IMAX 激光\n影院\n万达影城（CBD店）\n影厅 座位\nIMAX厅 5排9座\n票价\n¥68",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
         "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "杜比影院",
+        "note": null,
+        "price": null,
+        "seat": "6排9座",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅 座位\n杜比影院 6排9座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "3号厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅：3号厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "3厅",
+        "note": null,
+        "price": null,
+        "seat": "5排6座",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅 3厅 5排6座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "5号激光IMAX厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX 激光",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅\n5号激光IMAX厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "CINITY LED 2D",
+        "hall": "CINITY LED厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "CINITY LED",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅：CINITY LED厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "杜比影院厅",
+        "note": null,
+        "price": null,
+        "seat": "6排9座",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "杜比影院厅 6排9座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "6号 IMAX 激光厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX 激光",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅 6号 IMAX 激光厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "激光 IMAX 厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX 激光",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅 激光 IMAX 厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "House 3",
+        "note": null,
+        "price": null,
+        "seat": "C7",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅 House 3 座位 C7",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "4DX 2D",
+        "hall": "4DX厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "4DX",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅：4DX厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "6排9座",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅：— 座位 6排9座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "6排9座",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅 座位\n6排9座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "特效厅 IMAX",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "3号影厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "3号影厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影 厅 座位",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "杜比影院",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 20,
+          "text": "杜比影院",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 20,
+          "text": "影厅 杜比影院",
+          "width": 100,
+          "x": 0,
+          "y": 30
+        }
+      ],
+      "text": "杜比影院\n影厅 杜比影院",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "5排9座",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "杜比视界 杜比影院\n5排9座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
@@ -781,12 +1308,12 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
         "format": "中国巨幕 CGS 3D",
-        "hall": "D厅",
+        "hall": "中国巨幕3D厅",
         "note": null,
         "price": null,
         "seat": "",
@@ -801,12 +1328,12 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
         "format": "4DX 2D",
-        "hall": "DX厅",
+        "hall": "4DX厅",
         "note": null,
         "price": null,
         "seat": "",
@@ -821,7 +1348,1040 @@
     },
     {
       "expected": {
+        "cinema": "示例电影城-海滨店",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "CINITY LED 2D",
+        "hall": "6号CINITY LED 厅",
+        "note": null,
+        "price": null,
+        "seat": "9排15座",
+        "special": "CINITY LED",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "示例电影城-海滨店\nLED 厅 6号CINITY\n6号CINITY LED 厅 9排15号\n9排15座\n影厅服务费 3元",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
         "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "杜比影院厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "影厅：\n影厅：杜比影院厅（请对号入座）",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "7号杜比影院",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比影院",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "7号杜比影院 4K48帧",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "G排15座 C排7座",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "座号 G排15座 C排 7座",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "示例IMAX影城",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "1号厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "山海之间（2D）\n示例IMAX影城\n1号厅",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "示例IMAX影城",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "IMAX厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "IMAX 激光",
+        "title": "",
+        "uncertain": []
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "示例IMAX影城\nIMAX厅（激光）",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "示例影城",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 2D",
+        "hall": "2号厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比视界·全景声厅",
+        "title": "雾港来信2",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 52,
+          "text": "EXAMPLE CINEMA",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 30,
+          "text": "示例影城",
+          "width": 100,
+          "x": 0,
+          "y": 48
+        },
+        {
+          "height": 18,
+          "text": "2号厅",
+          "width": 100,
+          "x": 0,
+          "y": 90
+        },
+        {
+          "height": 28,
+          "text": "片名：雾港来信2（杜比视界 2D）",
+          "width": 100,
+          "x": 0,
+          "y": 130
+        },
+        {
+          "height": 40,
+          "text": "爆米花套餐",
+          "width": 100,
+          "x": 0,
+          "y": 160
+        }
+      ],
+      "text": "EXAMPLE CINEMA\n示例影城\n2号厅\n片名：雾港来信2（杜比视界 2D）\n爆米花套餐",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "示例影城",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "2号厅",
+        "note": "国语",
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "山海之间：夏",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 52,
+          "text": "EXAMPLE CINEMA",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 30,
+          "text": "示例影城",
+          "width": 100,
+          "x": 0,
+          "y": 48
+        },
+        {
+          "height": 18,
+          "text": "2号厅",
+          "width": 100,
+          "x": 0,
+          "y": 90
+        },
+        {
+          "height": 28,
+          "text": "山海之间：夏（国语）2D",
+          "width": 100,
+          "x": 0,
+          "y": 130
+        },
+        {
+          "height": 40,
+          "text": "爆米花套餐",
+          "width": 100,
+          "x": 0,
+          "y": 160
+        }
+      ],
+      "text": "EXAMPLE CINEMA\n示例影城\n2号厅\n山海之间：夏（国语）2D\n爆米花套餐",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "示例影城",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "杜比视界 3D",
+        "hall": "2号厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": "杜比视界·全景声厅",
+        "title": "山海之间：夏",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 52,
+          "text": "EXAMPLE CINEMA",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 30,
+          "text": "示例影城",
+          "width": 100,
+          "x": 0,
+          "y": 48
+        },
+        {
+          "height": 18,
+          "text": "2号厅",
+          "width": 100,
+          "x": 0,
+          "y": 90
+        },
+        {
+          "height": 28,
+          "text": "杜比视界3D-山海之间：夏",
+          "width": 100,
+          "x": 0,
+          "y": 130
+        },
+        {
+          "height": 40,
+          "text": "爆米花套餐",
+          "width": 100,
+          "x": 0,
+          "y": 160
+        }
+      ],
+      "text": "EXAMPLE CINEMA\n示例影城\n2号厅\n杜比视界3D-山海之间：夏\n爆米花套餐",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "示例影城",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "IMAX 2D",
+        "hall": "2号厅",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "夏日终曲",
+        "uncertain": [
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 52,
+          "text": "EXAMPLE CINEMA",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 30,
+          "text": "示例影城",
+          "width": 100,
+          "x": 0,
+          "y": 48
+        },
+        {
+          "height": 18,
+          "text": "2号厅",
+          "width": 100,
+          "x": 0,
+          "y": 90
+        },
+        {
+          "height": 28,
+          "text": "夏日终曲（数字IMAX",
+          "width": 100,
+          "x": 0,
+          "y": 130
+        },
+        {
+          "height": 40,
+          "text": "爆米花套餐",
+          "width": 100,
+          "x": 0,
+          "y": 160
+        }
+      ],
+      "text": "EXAMPLE CINEMA\n示例影城\n2号厅\n夏日终曲（数字IMAX\n爆米花套餐",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "EXAMPLE CITY CINEMA",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.10.07",
+        "format": "2D",
+        "hall": "House 5",
+        "note": null,
+        "price": null,
+        "seat": "C8",
+        "special": null,
+        "title": "Summer Light",
+        "uncertain": [
+          "date",
+          "format",
+          "title"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 24,
+          "text": "EXAMPLE CITY CINEMA",
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 24,
+          "text": "Movie: Summer Light",
+          "width": 100,
+          "x": 0,
+          "y": 40
+        },
+        {
+          "height": 24,
+          "text": "House: House 5",
+          "width": 100,
+          "x": 0,
+          "y": 80
+        },
+        {
+          "height": 24,
+          "text": "Seat: C-8",
+          "width": 100,
+          "x": 0,
+          "y": 120
+        },
+        {
+          "height": 24,
+          "text": "Date: 07/10/2026 Time: 08:30 PM",
+          "width": 100,
+          "x": 0,
+          "y": 160
+        }
+      ],
+      "text": "EXAMPLE CITY CINEMA\nMovie: Summer Light\nHouse: House 5\nSeat: C-8\nDate: 07/10/2026 Time: 08:30 PM",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.05.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "售票时间：2026-04-30 18:55\n放映日期：\n20260501",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.05.01",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "date",
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "下单时间 2026-04-29\n观影 5月1日",
+      "today": "2026-04-30"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.06",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "放映日期20261206",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.06",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [
+        {
+          "height": 25,
+          "text": "放映日期：",
+          "width": 100,
+          "x": 0,
+          "y": 10
+        },
+        {
+          "height": 25,
+          "text": "副券",
+          "width": 60,
+          "x": 300,
+          "y": 10
+        },
+        {
+          "height": 25,
+          "text": "20261206",
+          "width": 100,
+          "x": 0,
+          "y": 42
+        }
+      ],
+      "text": "放映日期： 副券\n20261206",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2026年2月29日",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "2026-04-31",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "取票码 20260501",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "售票 2026-08-01 16:00",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "放映日期：—\n取票码 20260501",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 0,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "总价 ¥69 实付：¥0.00",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "3号厅",
+        "note": null,
+        "price": null,
+        "seat": "5排7座",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价 —\n3号厅 5排7座\n服务费 5元",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "2026.12.06",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\n2026-12-06 18:00",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 45,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format",
+          "price"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "服务费 0.00元\n45.00元",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "服务费 PRICE 票价 4.00元 12.00元",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价 4.00元\nPRICE 12.00元\n服务费",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 68,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "金额：68\n优惠金额 6.00元",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": null,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "优惠金额 6.00元",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 65,
+        "seat": "7排2座",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format",
+          "price"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "7排2座 65.00\n0.00\n0.00",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "CNY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\n¥42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "HKD",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\nHK$42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "MOP",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\nMOP$42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "TWD",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\nNT$42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "USD",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\nUS$42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "EUR",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\n€42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "JPY",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\nJP¥42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "KRW",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 42,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价\n₩42",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "",
+        "city": "",
+        "currency": "KRW",
+        "date": "",
+        "format": "2D",
+        "hall": "",
+        "note": null,
+        "price": 22000,
+        "seat": "",
+        "special": null,
+        "title": "",
+        "uncertain": [
+          "format"
+        ]
+      },
+      "knownRegions": [],
+      "lines": [],
+      "text": "票价 ₩22,000",
+      "today": "2026-12-19"
+    },
+    {
+      "expected": {
+        "cinema": "某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
@@ -833,6 +2393,7 @@
         "special": null,
         "title": "",
         "uncertain": [
+          "format",
           "price"
         ]
       },
@@ -843,7 +2404,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "万达影城（东莞华南MALL店）",
         "city": "东莞",
         "currency": "CNY",
         "date": "",
@@ -854,7 +2415,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [
         "东",
@@ -867,7 +2430,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某影城",
         "city": "",
         "currency": "CNY",
         "date": "",
@@ -878,7 +2441,9 @@
         "seat": "",
         "special": null,
         "title": "",
-        "uncertain": []
+        "uncertain": [
+          "format"
+        ]
       },
       "knownRegions": [
         "深圳"
@@ -889,7 +2454,7 @@
     },
     {
       "expected": {
-        "cinema": "",
+        "cinema": "某影城",
         "city": "",
         "currency": "CNY",
         "date": "2026.12.20",
@@ -901,6 +2466,7 @@
         "special": null,
         "title": "沙丘3",
         "uncertain": [
+          "format",
           "title"
         ]
       },

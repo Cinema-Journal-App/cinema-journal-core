@@ -1,3 +1,4 @@
+use crate::models::brands::cinema_chain_keyword;
 use serde::{Deserialize, Serialize};
 
 /// 原点在左上角，单位为像素。
@@ -13,24 +14,23 @@ impl OcrLine {
     pub fn bottom(&self) -> f64 {
         self.y + self.height
     }
+    pub fn mid_y(&self) -> f64 {
+        self.y + self.height / 2.
+    }
 }
 
+// 以本排第一个文字块的中心为准，防止大字号的副券把相邻几排连在一起。
 pub fn rows(lines: &[OcrLine]) -> Vec<Vec<&OcrLine>> {
     let mut sorted: Vec<_> = lines.iter().collect();
-    sorted.sort_by(|a, b| a.y.total_cmp(&b.y));
+    sorted.sort_by(|a, b| a.mid_y().total_cmp(&b.mid_y()));
     let mut rows: Vec<Vec<&OcrLine>> = vec![];
-    let (mut top, mut bottom) = (0_f64, 0_f64);
     for line in sorted {
-        let overlap = bottom.min(line.bottom()) - top.max(line.y);
         if let Some(row) = rows.last_mut()
-            && overlap > (bottom - top).min(line.height) / 2.
+            && line.mid_y() - row[0].mid_y() < row[0].height.min(line.height) / 2.
         {
             row.push(line);
-            bottom = bottom.max(line.bottom());
         } else {
             rows.push(vec![line]);
-            top = line.y;
-            bottom = line.bottom();
         }
     }
     for row in &mut rows {
@@ -51,4 +51,31 @@ pub(crate) fn join_rows(rows: &[Vec<&OcrLine>]) -> String {
 }
 pub fn full_text(lines: &[OcrLine]) -> String {
     join_rows(&rows(lines))
+}
+
+// 转正后二次采样可能误读院线名。只保留原图上已知院线的完整分店名，行框仍取转正后的坐标。
+pub(crate) fn keep_venue(original: &[String], aligned: &mut [OcrLine]) {
+    let Some(venue) = original.iter().find(|s| {
+        re!(r"(?i)(?:店[）)]?| CINEMAS?)$").is_match(s) && cinema_chain_keyword(s).is_some()
+    }) else {
+        return;
+    };
+    let english = original
+        .iter()
+        .any(|s| re!(r"(?i)\bHouse *[:：]").is_match(s))
+        && original
+            .iter()
+            .any(|s| re!(r"(?i)\bSeat *[:：]").is_match(s));
+    if let Some(line) = aligned.iter_mut().find(|l| {
+        l.text.chars().count() == venue.chars().count()
+            && l.text
+                .chars()
+                .zip(venue.chars())
+                .filter(|(a, b)| a != b)
+                .count()
+                == 1
+    }) && (english || cinema_chain_keyword(&line.text).is_none())
+    {
+        line.text.clone_from(venue);
+    }
 }

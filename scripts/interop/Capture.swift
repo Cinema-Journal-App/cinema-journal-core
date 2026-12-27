@@ -59,12 +59,15 @@ func captureCity(city:String,cinema:String,candidates:[CinemaLocation],line:Int 
     return selected
 }
 
+// 识票用例串行采集，同一行可能循环验证多种票面、币种和厅名。
+private var ticketSampleIndex = 0
 func captureTicket(_ text:String, lines:[OCRLine], knownRegions:[String]=[],
-                   today:Date=Date(timeIntervalSince1970:1797638400),line:Int = #line) -> TicketDraft {
+                   today:Date=Date(timeIntervalSince1970:1797638400)) -> TicketDraft {
     let result = TicketText.parse(text,lines:lines,knownRegions:knownRegions,today:today)
     let c = Calendar(identifier:.gregorian).dateComponents([.year,.month,.day],from:today)
     let date = String(format:"%04d-%02d-%02d",c.year!,c.month!,c.day!)
-    capture("ticket",["text":text,"lines":lines,"knownRegions":knownRegions,"today":date,"expected":result],line:line)
+    ticketSampleIndex += 1
+    capture("ticket",["text":text,"lines":lines,"knownRegions":knownRegions,"today":date,"expected":result],line:ticketSampleIndex)
     return result
 }
 

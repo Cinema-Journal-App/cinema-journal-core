@@ -127,6 +127,17 @@ fn web_ticket_text() {
         let text = v["text"].as_str().unwrap();
         let mut expected: TicketDraft = serde_json::from_value(v["expected"].clone()).unwrap();
         expected.date = normalize_date(&expected.date);
+        // 固定版本的 Web 样本沿用了旧的厅名和制式规则，移动端按新版 iOS 的同一张票核对。
+        if let Some(reference) = VISION["tickets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["text"] == text)
+        {
+            let ios: TicketDraft = serde_json::from_value(reference["expected"].clone()).unwrap();
+            expected.hall = ios.hall;
+            expected.special = ios.special;
+        }
         let mut actual = parse_ticket_text(text, &lines, &[], "2026-12-18".parse().unwrap());
         actual.uncertain.clear();
         actual.city.clear();

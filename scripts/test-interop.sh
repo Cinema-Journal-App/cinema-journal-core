@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ios=${IOS_REPO:-../cinema-journal-swiftui}
 web=${WEB_REPO:-../movie-tracker}
-ios_rev=6d2dc9a
+ios_rev=61806a3
 web_rev=de86547
 work="$PWD/target/interop"
 mkdir -p "$work/ios" "$work/web"

@@ -253,11 +253,31 @@ pub fn posters_to_match(input: String) -> Result<String> {
     encode(rules::posters_to_match(&p.records, &p.posters))
 }
 pub fn parse_ticket_ocr(lines: String, regions: String, today: String) -> Result<String> {
-    encode(vision::parse_ticket_ocr(
-        &decode::<Vec<_>>(&lines)?,
-        &decode::<Vec<_>>(&regions)?,
-        day(&today)?,
-    ))
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Scan {
+        Single(Vec<vision::OcrLine>),
+        Straightened {
+            original: Vec<String>,
+            aligned: Vec<vision::OcrLine>,
+        },
+    }
+    let (lines, original) = match decode(&lines)? {
+        Scan::Single(lines) => (lines, None),
+        Scan::Straightened {
+            original,
+            mut aligned,
+        } => {
+            vision::ocr_layout::keep_venue(&original, &mut aligned);
+            (aligned, Some(original))
+        }
+    };
+    let today = day(&today)?;
+    let mut ticket = vision::parse_ticket_ocr(&lines, &decode::<Vec<_>>(&regions)?, today);
+    if let Some(original) = original {
+        vision::ticket_text::fill_from_original(&mut ticket.draft, &original, today);
+    }
+    encode(ticket)
 }
 pub fn resolve_ticket_draft(
     local_draft: String,

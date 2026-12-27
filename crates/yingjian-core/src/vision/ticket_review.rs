@@ -42,7 +42,7 @@ fn form_key(field: TicketField) -> &'static str {
 }
 
 // 两端表单用同一组字符串。缺项不覆盖手填值，默认的 2D 不算识别结果。
-fn form_values(ticket: &GroundedTicket) -> Values {
+fn form_values(ticket: &GroundedTicket, local: bool) -> Values {
     let d = &ticket.draft;
     let mut fields = Values::new();
     for (key, value) in [
@@ -57,7 +57,9 @@ fn form_values(ticket: &GroundedTicket) -> Values {
             fields.insert(key, value.clone());
         }
     }
-    if !d.format.is_empty() && d.format != "2D" {
+    if !d.format.is_empty()
+        && (d.format != "2D" || (local && !d.uncertain.contains(&TicketField::Format)))
+    {
         fields.insert("format", d.format.clone());
     }
     if let Some(s) = &d.special {
@@ -98,7 +100,7 @@ pub fn resolve_ticket_draft<'a>(
             (local, "local")
         };
     let ticket = ground_ticket_draft(recognized, &KnownNames::from_records(records), aliases);
-    let fields = form_values(&ticket);
+    let fields = form_values(&ticket, source == "local");
     let draft = &ticket.draft;
     let mut doubtful: BTreeSet<_> = draft
         .uncertain

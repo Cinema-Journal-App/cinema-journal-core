@@ -1,6 +1,7 @@
 pub mod ocr_layout;
 pub mod ticket_draft;
 pub mod ticket_grounding;
+mod ticket_price;
 mod ticket_review;
 pub mod ticket_text;
 pub use ticket_review::{Completion, TicketReview, resolve_ticket_draft};
