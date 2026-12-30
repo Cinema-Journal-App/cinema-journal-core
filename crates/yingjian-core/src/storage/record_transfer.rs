@@ -284,8 +284,8 @@ pub fn parse_import(data: &str, extension: &str) -> Result<ParsedImport> {
 }
 
 fn prepare_import(r: &mut MovieRecord, regions: &HashMap<String, String>, now: i64) {
-    if r.region.is_empty() {
-        r.region = regions.get(&r.cinema).cloned().unwrap_or_default();
+    if r.region.trim().is_empty() {
+        r.region = regions.get(r.cinema.trim()).cloned().unwrap_or_default();
     }
     r.year = derive_year(&r.date);
     r.updated_at = now;
@@ -298,7 +298,7 @@ pub fn merge_into(
 ) -> MergeImportResult {
     let mut seats = HashMap::<String, HashSet<String>>::new();
     let mut ids = HashSet::new();
-    let regions = learn_region_map(&existing);
+    let regions = learn_region_map(existing.iter().chain(&incoming));
     for r in &existing {
         seats
             .entry(dedup_base(r))
@@ -309,6 +309,7 @@ pub fn merge_into(
     let count = incoming.len();
     let mut skipped = 0;
     for mut r in incoming {
+        prepare_import(&mut r, &regions, now);
         let seen = seats.entry(dedup_base(&r)).or_default();
         let seat = norm_seat(&r.seat);
         if (!seen.is_empty() && seat.is_empty()) || seen.contains("") || !seen.insert(seat) {
@@ -319,7 +320,6 @@ pub fn merge_into(
             r.id = Uuid::new_v4().to_string();
             ids.insert(r.id.clone());
         }
-        prepare_import(&mut r, &regions, now);
         existing.push(r);
     }
     MergeImportResult {

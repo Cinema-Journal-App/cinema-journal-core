@@ -8,8 +8,8 @@ Android 和鸿蒙共用 52 个入口。片库保留一份完整的快照字符�
 
 | 方法 | 输入与返回 |
 | --- | --- |
-| `buildLibrary(input, today, seed)` | `input` 是同步快照或记录数组。`today` 传 `2026.12.22` 形式的日期。`seed` 从 0 开始，换一批时加 1，跨日归零。返回已排序的 `items`、年份 `sections`、至多 5 张 `featured`、`canShuffle`、`cinemas`、`cinemaCount`、`regions`、`regionCount` 和按使用频次排列的 `formats` |
-| `prepareRecord(input, draft, editingId)` | 新增传空 ID，编辑传原 ID。返回规范化的 `record`、同片同日已有的 `duplicate` 与识票候选 `completionId`。手填只凭 `duplicate` 提醒用户，识票允许用完整日期补全同月的缺日记录 |
+| `buildLibrary(input, today, seed)` | `input` 是同步快照或记录数组。`today` 传 `2026.12.22` 形式的日期。`seed` 从 0 开始，换一批时加 1，跨日归零。返回已排序的 `items`、年份 `sections`、至多 5 张 `featured`、`canShuffle`、`cinemas`、`cinemaCount`、`regionByCinema`、`regions`、`regionCount` 和按使用频次排列的 `formats` |
+| `prepareRecord(input, draft, editingId)` | 新增传空 ID，编辑传原 ID。返回规范化的 `record`、同片同日已有的 `duplicate` 与识票候选 `completionId`。手填只凭 `duplicate` 提醒用户，识票允许用完整日期补全同月的缺日记录。编辑时影院名未变，手动清空的城市保持为空 |
 | `applyRecordChange(input, action, now)` | `now` 是 Unix 毫秒，返回 `id`、`changed`、`deletion` 和字符串 `payloadJson`。只有 `changed` 为真才调用 `localStoreSave(directory, payloadJson)`。写盘成功后再发布新数据，写盘失败时保留原快照和草稿 |
 
 `items[n].record` 是原记录。`ordinal` 和 `yearOrdinal` 从 1 起算，`ticketNumber` 为 8 位字符串。`print` 提供票面 Logo 和颜色，`poster` 为可空匹配，`posterText`、`vertical`、`topColor`、`bottomColor` 用于离线封面。`sections` 中的 `start` 是 `items` 零基偏移，`count` 为场数。日期、花费标签、推荐批次和列表序号仅用于显示。
@@ -110,7 +110,7 @@ Android 异常为 `CoreException.Failure`，读取 `reason`。ArkTS 同步调用
 `exportJson(records)` 和 `exportCsv(records)` 只接受记录数组。CSV 使用 UTF-8 BOM，支持双引号、逗号和换行，导入识别中英文列名。`exportFullBackup(input, settings)` 接受快照和独立的本机设置。写出的 `yingjian-backup` 版本为 1，schema 为 3 或 4。它省略顶层 `apiKeys`，本机非空 TMDB、OMDb Key 以明文写入 `settings.tmdbKey`、`settings.omdbKey`。请把该文件当作含凭据的备份保管。
 
 1. `parseImport(data, extension)` 接受文件文本和 `json`、`csv` 或空串，空串自动识别。返回 `records`、`dropped`、`isFullBackup`、`posters`、`cinemaCorrections`、`tombstones` 与 `settings`。导入前用这些字段向用户展示范围。
-2. `mergeImport(input, parsed, now)` 补充记录，按片名、归一化日期、影院和座位判重。任一侧缺少座位时，同场次按重复处理。`replacePayload(input, parsed, now)` 替换记录并为被移除的记录补墓碑。两者都保留已有密钥槽，合并海报与影院校正，恢复不与存活 ID 冲突的备份墓碑。结果为 `{payload, settings, added, skipped}`。
+2. `mergeImport(input, parsed, now)` 补充记录，先从本地和导入记录中为缺城市的影院补全唯一已知城市，再按片名、归一化日期、城市、影院和座位判重。同城同场任一侧缺座位时按重复处理。同名异地的场次分别保留。`replacePayload(input, parsed, now)` 替换记录并为被移除的记录补墓碑。两者都保留已有密钥槽，合并海报与影院校正，恢复不与存活 ID 冲突的备份墓碑。结果为 `{payload, settings, added, skipped}`。
 3. 若选择恢复设置，将返回的非空设置传给 `applyPreferences(current, imported, hasCustomKey)`。它合并忽略列表、票根别名和各服务商模型。已保存自定义网关密钥且导入地址不同时，保留原地址并返回 `keepGateway: true`。通过 `keyChanges` 写入安全存储，开关开启时也可将该对象传给 `updateApiKeys`。空白备份值不会清除已保存的凭据。
 
 ## 查找、资料与片名纠错
@@ -132,10 +132,10 @@ Android 异常为 `CoreException.Failure`，读取 `reason`。ArkTS 同步调用
 | --- | --- |
 | `recordOptions()` | 拷贝制式、特效厅、币种、近似人民币汇率和七家识票服务商的配置 |
 | `resolveBrandsAndFormat(cinema, format, special, date)` | 院线、拷贝、声音与影厅信息，包含颜色及资源名。无特效厅或日期时传空串 |
-| `filterRecords(records, filter)` | 记录数组与筛选对象，空筛选用 `{}`。支持 `query`、`year`、`region`、`cinema`、`formatCategory`、`onlyWithPhoto`、`photoIDs`、`posterTitles` 和 `sort` |
-| `computeStats(records, year)` | 年份传 `null` 表示全部。结果含分币种统计、年度与月度趋势、制式分布、影院榜、重看榜、同比和日历数据。近似汇率只用于排序 |
+| `filterRecords(records, filter)` | 记录数组与筛选对象，空筛选用 `{}`。支持 `query`、`year`、`region`、`cinema`、`formatCategory`、`onlyWithPhoto`、`photoIDs`、`posterTitles` 和 `sort`。选中分店时同时传 `cinema` 与 `region`，未填城市传空串，省略地区则适用于全部城市 |
+| `computeStats(records, year)` | 年份传 `null` 表示全部。结果含分币种统计、年度与月度趋势、制式分布、影院榜、重看榜、同比和日历数据。影院数与常去榜按城市和影院名统计，依次按场次降序、最近观影日期降序、影院名和城市排列。近似汇率只用于排序 |
 | `featured(records, today)` | 输入按日期降序排列，返回最多五个 `{record, label}`。优先当天、待看和纪念日 |
-| `buildCleanupReport(input)` | 影院合并建议 `cinemaMerges`，片名修正和海报复核 `titles` |
+| `buildCleanupReport(input)` | 同城影院合并建议 `cinemaMerges` 带原城市 `region` 和分店范围内的建议 ID，另含片名修正和海报复核 `titles` |
 | `cinemaDesk(input, filter)` | 见[影院总览与变更](#影院总览与变更)。返回全库影院、院线、城市、合并建议和筛选结果 |
 | `previewCinemaChange(input, edit)` | 预览将更新的场次、目标已有场次和校正迁移。传给 `applyCleanup` 的同一份变更 JSON |
 | `applyCleanup(input, action, now)` | 把整理操作应用于快照，联动更新校正或海报 |
@@ -151,8 +151,8 @@ Android 异常为 `CoreException.Failure`，读取 `reason`。ArkTS 同步调用
 ```json
 [
   {"action":"changeCinema","city":"北京","names":["万达影城（CBD店）","万达影城(CBD店)"],"region":"北京","target":"万达影城（CBD店）"},
-  {"action":"renameCinemas","names":["百老匯","百老汇影城"],"target":"百老汇"},
-  {"action":"setRegion","cinema":"百老汇","region":"香港"},
+  {"action":"renameCinemas","city":"香港","names":["百老匯","百老汇影城"],"target":"百老汇"},
+  {"action":"setRegion","city":"","cinema":"百老汇","region":"香港"},
   {"action":"renameTitle","old":"花樣年華","target":"花样年华"},
   {"action":"unifyTitles","titles":["雾港来信","雾港 来信"],"target":"雾港来信"},
   {"action":"setPoster","title":"花样年华","match":null},
@@ -160,13 +160,16 @@ Android 异常为 `CoreException.Failure`，读取 `reason`。ArkTS 同步调用
 ]
 ```
 
+`renameCinemas` 和 `setRegion` 的 `city` 指原城市，空串只匹配未填城市的记录。省略时仅接受原城市唯一的名称，存在多个可能的原城市时返回 `InvalidFormat`。同时改名和迁移城市用 `changeCinema`。
+
 每次向 `applyCleanup` 传一个对象。跨年度统一换海报用 `setPoster`，按缓存键写入用 `setPosterMatches`。原生自动搜索完成时，将 `matchMissing` 应用到最新快照。它重算仍缺失的片名与最早年份，只写仍有效的结果。用户已手选、改名、删掉的条目均会跳过。请求失败的键不传入 `matches`，只有响应成功且无候选时才传 `null`。
 
 ### 影院总览与变更
 
 `cinemaDesk(input, filter)` 使用快照和 JSON 文本。空筛选传 `{}`，`query` 搜影院或城市，`region` 省略表示全部，空串只看没填城市的影院。`chain` 使用 `chains` 对应的 `label`，`sort` 可取 `visits`（默认）、`recent` 或 `name`。
 
-- `venues` 包含影院键 `key`、名称、城市、院线和标志、从新到旧的场次 `ids`、首末观影日期、花费、拷贝制式、特效厅和影厅频次、已保存的 `correction`。键由城市、换行、影院名组成。`buildLibrary` 的 `cinemaCount` 使用相同口径，录入建议仍按名称聚合。
+- `venues` 包含影院键 `key`、名称、城市、院线和标志、从新到旧的场次 `ids`、首末观影日期、花费、拷贝制式、特效厅和影厅频次、已保存的 `correction`。键由城市、换行、影院名组成。`buildLibrary` 的 `cinemas` 和 `cinemaCount` 使用相同口径。每项的 `key` 标识分店，`label` 在重名时带城市或「未填城市」，影厅建议 `halls` 仅来自本店。
+- 录入时可将分店名称去重。`regionByCinema` 只收录能确定唯一已知城市的名称。遇到同名异地的影院，保留票面或手填城市，缺失时留空。
 - `specials`、`formats`、`halls` 按原始 `label` 计数，`count` 为场次数。展示时用 `logo`、`tint` 和 `caption`，`caption` 为 `null` 时显示原名，空串表示只画标志。`sounds` 依次给出每个独立音效的 `logo` 和 `tint`。例如 `IMAX GT` 显示 IMAX 标志和「GT 激光」，`CINITY LED 2D` 用组合标志和「2D」。
 - `count`、`chainCount` 和 `cities` 的到访统计忽略未知影院。`cities` 含 `name`、`visits`、`keys` 和可空的 `center`。`unassigned` 为未填城市的影院数。`chains` 随城市筛选变化。
 - `groups` 每组返回 `label`、总场次 `visits` 和已排序的影院 `keys`。选「全部城市」时，所有匹配的影院跨城市统一排序，筛选院线后也一样。未填城市的影院参与排序，缺影院名的记录单列在末尾的「没填影院」组。空组省略。
@@ -188,8 +191,8 @@ Android 异常为 `CoreException.Failure`，读取 `reason`。ArkTS 同步调用
 | --- | --- |
 | `source`、`recognized`、`draft` | `local` 或 `cloud`、历史纠正前的识别值、纠正后的票面 |
 | `fields`、`doubtful` | 表单值和待核对字段名。地区为 `region`，票价为 `priceText`，和 `currency` 一起使用。默认 2D 不作为自动填写项 |
-| `cinemaNote`、`rememberedSpecial`、`region` | 影院原名或建议、是否带出历史特效厅、建议地区 |
-| `completion`、`rewatch` | 优先同片同日，再找同片同月缺日记录。无匹配时 `completion` 为 `null`，`rewatch` 表示同名片已有场数 |
+| `cinemaNote`、`rememberedSpecial`、`region` | 影院原名或建议、是否带出历史特效厅、建议地区。票面城市优先。票面上的影院简称按城市记忆，影厅纠错和特效厅按分店记忆 |
+| `completion`、`rewatch` | 排除已知城市不同的记录后，优先同片同日，再找同片同月缺日记录。无匹配时 `completion` 为 `null`，`rewatch` 表示同名片已有场数 |
 
 可独立使用 `groundTicketDraft(draft, records, aliases)` 做历史名称校正，`applyTicketDraft(draft, record, region, fillingGaps)` 返回修改后记录和变更字段。见[识票与原图留档](p1.4/README.md)。
 

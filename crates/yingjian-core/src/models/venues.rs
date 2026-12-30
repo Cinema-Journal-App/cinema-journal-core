@@ -174,13 +174,6 @@ pub struct Footprint {
 }
 
 #[derive(Serialize)]
-pub struct Proposal<'a> {
-    region: &'a str,
-    #[serde(flatten)]
-    item: CinemaMerge,
-}
-
-#[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CinemaDesk<'a> {
     venues: Vec<Venue<'a>>,
@@ -190,7 +183,7 @@ pub struct CinemaDesk<'a> {
     chain_count: usize,
     chains: Vec<Frequency>,
     groups: Vec<VenueGroup>,
-    proposals: Vec<Proposal<'a>>,
+    proposals: Vec<CinemaMerge>,
 }
 
 fn center(name: &str) -> Option<Coordinate> {
@@ -253,7 +246,7 @@ pub fn desk(p: &SyncPayload, filter: CinemaFilter) -> CinemaDesk<'_> {
     let mut records = BTreeMap::new();
     for r in ordered_records(&p.records) {
         records
-            .entry((r.region.trim(), r.cinema.trim()))
+            .entry(r.cinema_id())
             .or_insert_with(Vec::new)
             .push(r);
     }
@@ -290,13 +283,6 @@ pub fn desk(p: &SyncPayload, filter: CinemaFilter) -> CinemaDesk<'_> {
             center: center(c.name),
         })
         .collect();
-    let proposals = cleanup::city_merges(&p.records)
-        .into_iter()
-        .map(|(region, mut item)| {
-            item.id = format!("{region}\n{}", item.id);
-            Proposal { region, item }
-        })
-        .collect();
     CinemaDesk {
         groups: select_groups(&venues, &filter),
         count: known.len(),
@@ -311,17 +297,17 @@ pub fn desk(p: &SyncPayload, filter: CinemaFilter) -> CinemaDesk<'_> {
                 ..Default::default()
             })
             .collect(),
-        proposals,
+        proposals: cleanup::cinema_merge_suggestions(&p.records),
         venues,
     }
 }
 
 #[derive(Debug, Deserialize)]
 pub struct CinemaEdit {
-    city: String,
-    names: Vec<String>,
-    region: String,
-    target: String,
+    pub(super) city: String,
+    pub(super) names: Vec<String>,
+    pub(super) region: String,
+    pub(super) target: String,
 }
 
 #[derive(Serialize)]
@@ -339,7 +325,8 @@ pub struct Preview {
 
 impl CinemaEdit {
     fn includes(&self, r: &MovieRecord) -> bool {
-        r.region.trim() == self.city && self.names.iter().any(|n| n == r.cinema.trim())
+        r.region.trim() == self.city.trim()
+            && self.names.iter().any(|n| n.trim() == r.cinema.trim())
     }
 
     pub fn preview(&self, p: &SyncPayload) -> Preview {
@@ -360,7 +347,8 @@ impl CinemaEdit {
                     existing += 1;
                 } else if self.includes(r) {
                     ids.push(r.id.clone());
-                    moves_location |= located(&CinemaCorrection::key(&self.city, r.cinema.trim()));
+                    moves_location |=
+                        located(&CinemaCorrection::key(self.city.trim(), r.cinema.trim()));
                 }
             }
         }
@@ -376,10 +364,10 @@ impl CinemaEdit {
         }
     }
 
-    pub(super) fn apply(self, p: &mut SyncPayload, now: i64) {
+    pub(super) fn apply(self, p: &mut SyncPayload, now: i64) -> usize {
         let target = cleaned_name(&self.target);
         if is_unknown_cinema(&target) {
-            return;
+            return 0;
         }
         let region = self.region.trim();
         cleanup::change_venues(p, now, |r| {
@@ -387,6 +375,6 @@ impl CinemaEdit {
                 r.cinema.clone_from(&target);
                 r.region = region.into();
             }
-        });
+        })
     }
 }

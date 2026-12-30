@@ -1,4 +1,4 @@
-use super::{MovieRecord, PosterEntries, poster_cache_key};
+use super::{MovieRecord, PosterEntries, brands::is_unknown_cinema, poster_cache_key};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
@@ -82,10 +82,11 @@ pub fn norm_seat(seat: &str) -> String {
 
 pub fn dedup_base(r: &MovieRecord) -> String {
     format!(
-        "{}|{}|{}",
+        "{}|{}|{}|{}",
         norm_seat(&r.title),
         normalize_date(&r.date),
-        norm_seat(&r.cinema)
+        norm_seat(&r.cinema),
+        r.region.trim()
     )
 }
 
@@ -102,17 +103,24 @@ pub fn ranked_values<'a>(values: impl IntoIterator<Item = &'a str>) -> Vec<Strin
     order.into_iter().map(str::to_owned).collect()
 }
 
-pub fn learn_region_map(records: &[MovieRecord]) -> HashMap<String, String> {
-    let mut entries = HashMap::<&str, Vec<&str>>::new();
-    for r in records
-        .iter()
-        .filter(|r| !r.cinema.is_empty() && !r.region.is_empty())
-    {
-        entries.entry(&r.cinema).or_default().push(&r.region);
+/// 只有一个已知城市的影院才可自动补全地区。
+pub fn learn_region_map<'a>(
+    records: impl IntoIterator<Item = &'a MovieRecord>,
+) -> HashMap<String, String> {
+    let mut cities = HashMap::new();
+    for r in records {
+        let (city, name) = r.cinema_id();
+        if city.is_empty() || is_unknown_cinema(name) {
+            continue;
+        }
+        let entry = cities.entry(name).or_insert(Some(city));
+        if *entry != Some(city) {
+            *entry = None;
+        }
     }
-    entries
+    cities
         .into_iter()
-        .map(|(name, regions)| (name.to_owned(), ranked_values(regions).remove(0)))
+        .filter_map(|(name, city)| Some((name.to_owned(), city?.to_owned())))
         .collect()
 }
 

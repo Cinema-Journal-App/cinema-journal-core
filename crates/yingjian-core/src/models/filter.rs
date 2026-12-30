@@ -100,8 +100,8 @@ impl RecordFilter {
                         .and_then(|s| s.parse().ok())
                         .unwrap_or(r.year)
                         != y
-                }) || self.region.as_ref().is_some_and(|s| s != &r.region)
-                    || self.cinema.as_ref().is_some_and(|s| s != &r.cinema)
+                }) || self.region.as_ref().is_some_and(|s| s != r.region.trim())
+                    || self.cinema.as_ref().is_some_and(|s| s != r.cinema.trim())
                     || self
                         .format_category
                         .as_ref()

@@ -1,7 +1,7 @@
 use super::{
     MovieRecord, SyncPayload, Tombstone,
     record::{currency, derive_year, nonempty},
-    rules::{normalize_date, ranked_values},
+    rules::{learn_region_map, normalize_date},
 };
 use crate::{Error, Result};
 use chrono::NaiveDate;
@@ -52,6 +52,7 @@ pub(crate) fn record_matches<'a>(
     records: &'a [MovieRecord],
     title: &str,
     date: &str,
+    region: &str,
 ) -> (Option<&'a MovieRecord>, Option<&'a MovieRecord>) {
     if title.trim().is_empty() || date.is_empty() {
         return (None, None);
@@ -59,12 +60,22 @@ pub(crate) fn record_matches<'a>(
     let same_title = || records.iter().filter(|r| r.title.trim() == title.trim());
     let duplicate = same_title().find(|r| normalize_date(&r.date) == date);
     let completion = if date.len() == 10 {
-        duplicate.or_else(|| {
-            same_title().find(|r| {
-                let candidate = normalize_date(&r.date);
-                candidate.ends_with(".?") && candidate.starts_with(&date[..7])
+        // 同片同日仍然提醒，识票补全只能选本地或尚未填写城市的记录。
+        let local = || {
+            same_title().filter(|r| {
+                region.is_empty()
+                    || matches!(r.region.trim(), "" | "未知")
+                    || r.region.trim() == region
             })
-        })
+        };
+        local()
+            .find(|r| normalize_date(&r.date) == date)
+            .or_else(|| {
+                local().find(|r| {
+                    let candidate = normalize_date(&r.date);
+                    candidate.ends_with(".?") && candidate.starts_with(&date[..7])
+                })
+            })
     } else {
         None
     };
@@ -86,18 +97,19 @@ pub fn prepare_record<'a>(
     }
     let cinema = draft.cinema.trim().to_owned();
     let mut region = draft.region.trim().to_owned();
-    if region.is_empty() && !cinema.is_empty() {
-        let regions = records
-            .iter()
-            .filter(|r| r.id != editing_id && r.cinema == cinema)
-            .map(|r| r.region.as_str());
-        region = ranked_values(regions)
-            .into_iter()
-            .next()
+    if region.is_empty()
+        && !cinema.is_empty()
+        && (editing_id.is_empty()
+            || !records
+                .iter()
+                .any(|r| r.id == editing_id && r.cinema.trim() == cinema))
+    {
+        region = learn_region_map(records.iter().filter(|r| r.cinema.trim() == cinema))
+            .remove(&cinema)
             .unwrap_or_default();
     }
     let (duplicate, completion) = if editing_id.is_empty() {
-        record_matches(records, &title, &date)
+        record_matches(records, &title, &date, &region)
     } else {
         (None, None)
     };

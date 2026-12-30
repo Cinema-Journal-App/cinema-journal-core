@@ -85,7 +85,7 @@ fn history_and_aliases_preserve_recognized_text() {
         assert!(
             !known
                 .special_by_hall
-                .contains_key("万达影城 (华南 MALL 店)|3号厅")
+                .contains_key("东莞\n万达影城 (华南 MALL 店)|3号厅")
         );
     }
 }
@@ -111,7 +111,7 @@ fn learn_forget_and_fill_only_gaps() {
     let mut aliases = TicketAliases::default();
     assert!(aliases.learn(&draft, &saved));
     assert_eq!(aliases.titles["星海归逢"], saved.title);
-    assert_eq!(aliases.halls["万达影城 (华南 MALL 店)|3厅"], "3号厅");
+    assert_eq!(aliases.halls["\n万达影城 (华南 MALL 店)|3厅"], "3号厅");
     saved.title.clone_from(&draft.title);
     assert!(aliases.learn(&draft, &saved));
     assert!(!aliases.learn(&draft, &saved));
@@ -382,4 +382,85 @@ fn combined_date_and_seat_are_not_part_of_the_venue() {
     }
     assert_eq!(local("B万达影城（海滨店）").cinema, "万达影城（海滨店）");
     assert_eq!(local("123排20号").seat, "");
+}
+
+#[test]
+fn same_name_ticket_uses_only_its_city_for_hall_and_special() {
+    let rows = json!([
+        {"id":"1","title":"河岸","date":"2026.04.01","year":2026,"region":"北京","cinema":"城市影院","hall":"3号厅","special":"IMAX"},
+        {"id":"2","title":"长夜","date":"2026.05.01","year":2026,"region":"北京","cinema":"城市影院","hall":"3号厅","special":"IMAX"},
+        {"id":"3","title":"星海","date":"2026.06.01","year":2026,"region":"上海","cinema":"城市影院","hall":"3厅","special":"杜比影院"}
+    ]);
+    let aliases = json!({"halls":{"城市影院|3厅":"3号厅"}});
+    for (city, hall, special) in [
+        ("北京", "3号厅", json!("IMAX")),
+        ("上海", "3厅", json!("杜比影院")),
+        ("", "3厅", Value::Null),
+        ("南京", "3厅", Value::Null),
+    ] {
+        let result = review(
+            json!({"cinema":"城市影院","city":city,"hall":"3厅"}),
+            Value::Null,
+            rows.clone(),
+            aliases.clone(),
+        );
+        assert_eq!(result["region"], city);
+        assert_eq!(result["draft"]["hall"], hall);
+        assert_eq!(result["draft"]["special"], special);
+    }
+    let away = review(
+        json!({"title":"河岸","date":"2026.04.01","cinema":"城市影院","city":"上海","seat":"B2"}),
+        Value::Null,
+        rows.clone(),
+        json!({}),
+    );
+    assert!(away["completion"].is_null());
+    let mut aliases = TicketAliases::default();
+    let raw = TicketDraft {
+        cinema: "城市影院".into(),
+        hall: "误识".into(),
+        ..Default::default()
+    };
+    for row in [&rows[0], &rows[2]] {
+        assert!(aliases.learn(&raw, &serde_json::from_value(row.clone()).unwrap()));
+    }
+    for (city, expected) in [("北京", "3号厅"), ("上海", "3厅"), ("", "误识")] {
+        let result = review(
+            json!({"cinema":"城市影院","city":city,"hall":"误识"}),
+            Value::Null,
+            rows.clone(),
+            json!(aliases),
+        );
+        assert_eq!(result["draft"]["hall"], expected);
+    }
+}
+
+#[test]
+fn ticket_cinema_corrections_are_scoped_to_the_printed_city() {
+    let mut aliases = TicketAliases::default();
+    let mut rows = Vec::new();
+    for (city, name) in [("北京", "北城影城"), ("上海", "南城影城")] {
+        let record = MovieRecord {
+            cinema: name.into(),
+            region: city.into(),
+            ..MovieRecord::new("归途", "2026.04.05")
+        };
+        let scan = TicketDraft {
+            cinema: "城市剧院".into(),
+            city: city.into(),
+            ..Default::default()
+        };
+        assert!(aliases.learn(&scan, &record));
+        rows.push(record);
+    }
+    for (city, name) in [("北京", "北城影城"), ("上海", "南城影城"), ("", "城市剧院")]
+    {
+        let read = review(
+            json!({"cinema":"城市剧院","city":city}),
+            Value::Null,
+            json!(rows),
+            json!(aliases),
+        );
+        assert_eq!(read["draft"]["cinema"], name);
+    }
 }

@@ -1,6 +1,6 @@
 //! 原生片库的只读视图。序号、日期、推荐与分组不进入同步文件。
 use super::{
-    MovieRecord, PosterEntry, PosterMatch, SyncPayload,
+    CinemaCorrection, MovieRecord, PosterEntry, PosterMatch, SyncPayload,
     brands::{
         self, BrandResolution,
         FormatBrand::{self, *},
@@ -8,7 +8,7 @@ use super::{
     format::{format_brand_color, ticket_number},
     library_hero::{Slide, slides},
     record::{CURRENCY_NAMES, SUPPORTED_CURRENCIES, format_price},
-    rules::{normalize_date, ranked_values},
+    rules::{learn_region_map, normalize_date, ranked_values},
 };
 use chrono::{Datelike, NaiveDate};
 use serde::Serialize;
@@ -22,6 +22,7 @@ pub struct Library<'a> {
     pub featured: Vec<Slide<'a>>,
     pub can_shuffle: bool,
     pub cinemas: Vec<Cinema<'a>>,
+    pub region_by_cinema: std::collections::BTreeMap<String, String>,
     pub regions: Vec<String>,
     pub formats: Vec<String>,
     pub region_count: usize,
@@ -31,6 +32,8 @@ pub struct Library<'a> {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Cinema<'a> {
+    pub key: String,
+    pub label: String,
     pub name: &'a str,
     pub region: String,
     pub halls: Vec<String>,
@@ -386,48 +389,69 @@ pub(super) fn year_spend(amount: f64, foreign: bool) -> String {
 }
 
 fn cinemas<'a>(records: &'a [MovieRecord], items: &[LibraryItem<'a>]) -> Vec<Cinema<'a>> {
-    let mut groups: HashMap<&str, Vec<&LibraryItem<'a>>> = HashMap::new();
+    let mut groups = HashMap::new();
     for r in items
         .iter()
         .filter(|r| !brands::is_unknown_cinema(&r.record.cinema))
     {
-        groups.entry(r.record.cinema.as_str()).or_default().push(r);
+        groups
+            .entry(r.record.cinema_id())
+            .or_insert_with(Vec::new)
+            .push(r);
     }
-    let mut stored: HashMap<&str, Vec<&MovieRecord>> = HashMap::new();
-    for r in records {
-        stored.entry(&r.cinema).or_default().push(r);
+    // 同频时沿用录入顺序，首末日期和制式沿用浏览顺序。
+    let mut order = Vec::new();
+    let mut halls = HashMap::new();
+    let mut branches = HashMap::new();
+    for r in records
+        .iter()
+        .filter(|r| !brands::is_unknown_cinema(&r.cinema))
+    {
+        let id = r.cinema_id();
+        halls
+            .entry(id)
+            .or_insert_with(|| {
+                order.push(id);
+                *branches.entry(id.1).or_insert(0) += 1;
+                Vec::new()
+            })
+            .push(r.hall.as_str());
     }
-    // 输入建议以录入顺序打破同频平局，日期和类型取自浏览顺序。
-    ranked_values(
-        records
-            .iter()
-            .filter(|r| !brands::is_unknown_cinema(&r.cinema))
-            .map(|r| r.cinema.as_str()),
-    )
-    .iter()
-    .map(|name| {
-        let rows = &groups[name.as_str()];
-        let history = &stored[name.as_str()];
-        Cinema {
-            name: &rows[0].record.cinema,
-            region: ranked_values(history.iter().map(|r| r.region.as_str()))
-                .into_iter()
-                .next()
-                .unwrap_or_default(),
-            halls: ranked_values(history.iter().map(|r| r.hall.as_str())),
-            visits: rows.len(),
-            first_date: &rows.last().unwrap().record.date,
-            last_date: &rows[0].record.date,
-            spend: rows.iter().filter_map(|r| r.record.approx_cny()).sum(),
-            formats: ranked_values(
-                rows.iter()
-                    .map(|r| r.print.category)
-                    .filter(|s| *s != "其他"),
-            ),
-            chain: brands::cinema_chain(name),
-        }
-    })
-    .collect()
+    order.sort_by_key(|id| std::cmp::Reverse(groups[id].len()));
+    order
+        .into_iter()
+        .map(|id @ (city, name)| {
+            let rows = &groups[&id];
+            Cinema {
+                key: CinemaCorrection::key(city, name),
+                label: if branches[name] > 1 {
+                    format!(
+                        "{} · {name}",
+                        if city.is_empty() {
+                            "未填城市"
+                        } else {
+                            city
+                        }
+                    )
+                } else {
+                    name.to_owned()
+                },
+                name,
+                region: city.to_owned(),
+                halls: ranked_values(halls[&id].iter().copied()),
+                visits: rows.len(),
+                first_date: &rows.last().unwrap().record.date,
+                last_date: &rows[0].record.date,
+                spend: rows.iter().filter_map(|r| r.record.approx_cny()).sum(),
+                formats: ranked_values(
+                    rows.iter()
+                        .map(|r| r.print.category)
+                        .filter(|s| *s != "其他"),
+                ),
+                chain: brands::cinema_chain(name),
+            }
+        })
+        .collect()
 }
 
 pub(super) fn ordered_records(records: &[MovieRecord]) -> Vec<&MovieRecord> {
@@ -506,25 +530,21 @@ pub fn build_library(payload: &SyncPayload, today: NaiveDate, seed: u64) -> Libr
         });
         start += count;
     }
+    let cinemas = cinemas(&payload.records, &items);
     Library {
         sections,
         featured: slides(&items, today, seed),
         can_shuffle: items.iter().filter(|r| !r.upcoming).take(2).count() > 1,
-        cinemas: cinemas(&payload.records, &items),
+        cinema_count: cinemas.len(),
+        region_by_cinema: learn_region_map(&payload.records).into_iter().collect(),
+        cinemas,
         formats: ranked_values(items.iter().map(|it| it.print.category)),
         regions: ranked_values(payload.records.iter().map(|r| r.region.as_str())),
-        cinema_count: payload
-            .records
-            .iter()
-            .filter(|r| !brands::is_unknown_cinema(&r.cinema))
-            .map(|r| (r.region.trim(), r.cinema.trim()))
-            .collect::<HashSet<_>>()
-            .len(),
         region_count: payload
             .records
             .iter()
-            .filter(|r| !brands::is_unknown_cinema(&r.cinema) && !r.region.is_empty())
-            .map(|r| &r.region)
+            .filter(|r| !brands::is_unknown_cinema(&r.cinema) && !r.region.trim().is_empty())
+            .map(|r| r.region.trim())
             .collect::<HashSet<_>>()
             .len(),
         items,

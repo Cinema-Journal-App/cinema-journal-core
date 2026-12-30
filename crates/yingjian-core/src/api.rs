@@ -180,7 +180,7 @@ pub fn build_cleanup_report(input: String) -> Result<String> {
 }
 pub fn apply_cleanup(input: String, action: String, now: i64) -> Result<String> {
     let mut p = payload(&input)?;
-    decode::<cleanup::CleanupAction>(&action)?.apply(&mut p, now);
+    decode::<cleanup::CleanupAction>(&action)?.apply(&mut p, now)?;
     encode(p)
 }
 pub fn featured(records: String, today: String) -> Result<String> {

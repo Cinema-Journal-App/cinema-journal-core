@@ -79,6 +79,10 @@ impl MovieRecord {
         }
     }
 
+    pub fn cinema_id(&self) -> (&str, &str) {
+        (self.region.trim(), self.cinema.trim())
+    }
+
     pub fn approx_cny(&self) -> Option<f64> {
         approx_cny(self.price, &self.currency)
     }

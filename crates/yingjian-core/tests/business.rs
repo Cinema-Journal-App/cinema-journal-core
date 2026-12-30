@@ -73,7 +73,8 @@ fn rules_prices_and_ticket_numbers() {
     list[0].region = "广州".into();
     list[1].cinema = "X".into();
     list[1].region = "东莞".into();
-    assert_eq!(learn_region_map(&list)["X"], "广州");
+    assert_eq!(learn_region_map(&list[..1])["X"], "广州");
+    assert!(!learn_region_map(&list).contains_key("X"));
     let jobs = posters_to_match(&list, &[("A|2023".into(), PosterEntry::default())].into());
     assert_eq!(jobs.len(), 1);
     assert_eq!(jobs[0].key, "沙丘3|2025");

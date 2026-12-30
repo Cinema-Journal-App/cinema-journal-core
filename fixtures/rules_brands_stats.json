@@ -962,18 +962,18 @@
         "spending": [],
         "topCinemas": [
           {
-            "chain": "万达",
-            "count": 1,
-            "latestDate": "2026.03.10",
-            "name": "万达影城（CBD店）",
-            "region": "北京"
-          },
-          {
             "chain": "CGV",
             "count": 1,
             "latestDate": "2026.05.09",
             "name": "CGV影城（颐堤港店）",
             "region": ""
+          },
+          {
+            "chain": "万达",
+            "count": 1,
+            "latestDate": "2026.03.10",
+            "name": "万达影城（CBD店）",
+            "region": "北京"
           }
         ],
         "totalScreenings": 5,
@@ -2823,7 +2823,8 @@
   "mergeCinema": {
     "expected": [
       {
-        "id": "万达影城(华南MALL店)\u001f万达影城（华南Mall店）",
+        "region": "东莞",
+        "id": "东莞\n万达影城(华南MALL店)\u001f万达影城（华南Mall店）",
         "names": [
           "万达影城（华南Mall店）",
           "万达影城(华南MALL店)"
@@ -2831,7 +2832,8 @@
         "reason": "sameName"
       },
       {
-        "id": "CGV影城（万象城IMAX店）\u001fCGV影城（万象城激光IMAX店）",
+        "region": "西安",
+        "id": "西安\nCGV影城（万象城IMAX店）\u001fCGV影城（万象城激光IMAX店）",
         "names": [
           "CGV影城（万象城IMAX店）",
           "CGV影城（万象城激光IMAX店）"

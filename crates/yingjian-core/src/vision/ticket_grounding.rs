@@ -11,7 +11,7 @@ pub struct TicketAliases {
 
 use super::{TicketDraft, TicketField};
 use crate::models::{
-    MovieRecord,
+    CinemaCorrection, MovieRecord,
     brands::is_unknown_cinema,
     name_matching::*,
     rules::{learn_region_map, ranked_values},
@@ -27,6 +27,14 @@ pub struct KnownNames {
     pub special_by_hall: BTreeMap<String, String>,
 }
 
+fn cinema_alias_key(city: &str, name: &str) -> String {
+    if city.is_empty() {
+        name.to_owned()
+    } else {
+        CinemaCorrection::key(city, name)
+    }
+}
+
 fn hall_key(cinema: &str, hall: &str) -> String {
     format!("{cinema}|{hall}")
 }
@@ -37,20 +45,22 @@ impl KnownNames {
         let mut specials = BTreeMap::<String, Vec<&str>>::new();
         for r in records
             .iter()
-            .filter(|r| !r.cinema.is_empty() && !r.hall.is_empty())
+            .filter(|r| !is_unknown_cinema(&r.cinema) && !r.hall.is_empty())
         {
-            halls.entry(r.cinema.clone()).or_default().push(&r.hall);
+            let (city, name) = r.cinema_id();
+            let key = CinemaCorrection::key(city, name);
             specials
-                .entry(hall_key(&r.cinema, &r.hall))
+                .entry(hall_key(&key, &r.hall))
                 .or_default()
                 .push(r.special.as_deref().unwrap_or(""));
+            halls.entry(key).or_default().push(&r.hall);
         }
         Self {
             titles: ranked_values(records.iter().map(|r| r.title.as_str())),
             cinemas: ranked_values(
                 records
                     .iter()
-                    .map(|r| r.cinema.as_str())
+                    .map(|r| r.cinema.trim())
                     .filter(|c| !is_unknown_cinema(c)),
             ),
             region_by_cinema: learn_region_map(records).into_iter().collect(),
@@ -72,12 +82,18 @@ impl KnownNames {
 
 impl TicketAliases {
     pub fn learn(&mut self, recognized: &TicketDraft, saved: &MovieRecord) -> bool {
-        fn remember(table: &mut BTreeMap<String, String>, recognized: &str, saved: &str) -> bool {
-            let key = comparable_name(recognized);
-            if key.is_empty() {
+        fn remember(
+            table: &mut BTreeMap<String, String>,
+            recognized: &str,
+            saved: &str,
+            city: &str,
+        ) -> bool {
+            let name = comparable_name(recognized);
+            if name.is_empty() {
                 return false;
             }
-            if saved.is_empty() || key == comparable_name(saved) {
+            let key = cinema_alias_key(city, &name);
+            if saved.is_empty() || name == comparable_name(saved) {
                 return table.remove(&key).is_some();
             }
             let changed = table.insert(key.clone(), saved.into()).as_deref() != Some(saved);
@@ -95,11 +111,18 @@ impl TicketAliases {
             &mut self.titles,
             &recognized.title,
             if misread { &saved.title } else { "" },
+            "",
         );
-        changed |= remember(&mut self.cinemas, &recognized.cinema, &saved.cinema);
+        let city = recognized.city.trim();
+        if city.is_empty() || city == saved.region.trim() {
+            changed |= remember(&mut self.cinemas, &recognized.cinema, &saved.cinema, city);
+        }
         if !saved.cinema.is_empty() && !recognized.hall.is_empty() {
             let hall = comparable_name(&recognized.hall);
-            let key = hall_key(&saved.cinema, &hall);
+            let key = hall_key(
+                &CinemaCorrection::key(saved.region.trim(), saved.cinema.trim()),
+                &hall,
+            );
             changed |= if saved.hall.is_empty() || comparable_name(&saved.hall) == hall {
                 self.halls.remove(&key).is_some()
             } else {
@@ -147,7 +170,25 @@ pub fn ground_ticket_draft(
     }
     if !d.cinema.is_empty() {
         let key = comparable_name(&d.cinema);
-        if let Some(alias) = aliases.cinemas.get(&key) {
+        let city = d.city.trim();
+        let alias = if city.is_empty() {
+            aliases.cinemas.get(&key).filter(|_| {
+                !known.cinemas.contains(&d.cinema) || known.region_by_cinema.contains_key(&d.cinema)
+            })
+        } else {
+            aliases
+                .cinemas
+                .get(&cinema_alias_key(city, &key))
+                .or_else(|| {
+                    aliases.cinemas.get(&key).filter(|alias| {
+                        known
+                            .region_by_cinema
+                            .get(*alias)
+                            .is_some_and(|r| r == city)
+                    })
+                })
+        };
+        if let Some(alias) = alias {
             if comparable_name(alias) != key {
                 cinema_note = Some(CinemaNote::Remembered(d.cinema));
             }
@@ -168,29 +209,45 @@ pub fn ground_ticket_draft(
             }
         }
     }
+    let region = if d.city.trim().is_empty() {
+        known
+            .region_by_cinema
+            .get(&d.cinema)
+            .cloned()
+            .unwrap_or_default()
+    } else {
+        d.city.trim().to_owned()
+    };
     let mut remembered_special = false;
     if !d.hall.is_empty() && !d.cinema.is_empty() {
+        let key = CinemaCorrection::key(&region, &d.cinema);
+        let hall = comparable_name(&d.hall);
+        // 旧的影厅别名没有城市，只有能确认分店时才能沿用。
+        let unambiguous = known.region_by_cinema.get(&d.cinema) == Some(&region)
+            || !known.cinemas.contains(&d.cinema);
         if let Some(hall) = aliases
             .halls
-            .get(&hall_key(&d.cinema, &comparable_name(&d.hall)))
+            .get(&hall_key(&key, &hall))
+            .or_else(|| {
+                if unambiguous {
+                    aliases.halls.get(&hall_key(&d.cinema, &hall))
+                } else {
+                    None
+                }
+            })
             .cloned()
-            .or_else(|| match_hall(&d.hall, known.halls_by_cinema.get(&d.cinema)?))
+            .or_else(|| match_hall(&d.hall, known.halls_by_cinema.get(&key)?))
         {
             d.hall = hall;
         }
         if d.special.is_none()
-            && let Some(special) = known.special_by_hall.get(&hall_key(&d.cinema, &d.hall))
+            && let Some(special) = known.special_by_hall.get(&hall_key(&key, &d.hall))
         {
             d.special = Some(special.clone());
             d.uncertain.insert(TicketField::Special);
             remembered_special = true;
         }
     }
-    let region = known
-        .region_by_cinema
-        .get(&d.cinema)
-        .unwrap_or(&d.city)
-        .clone();
     GroundedTicket {
         draft: d,
         recognized,

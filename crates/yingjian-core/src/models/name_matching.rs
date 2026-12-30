@@ -57,12 +57,18 @@ pub fn match_cinema(
     if is_unknown_cinema(name) {
         return NameMatch::None;
     }
+    let candidates = known.iter().filter(|candidate| {
+        city.is_empty()
+            || regions
+                .get(*candidate)
+                .is_none_or(|r| r.is_empty() || r == city)
+    });
     let key = comparable_name(name);
-    if let Some(hit) = known.iter().find(|s| comparable_name(s) == key) {
+    if let Some(hit) = candidates.clone().find(|s| comparable_name(s) == key) {
         return NameMatch::Same(hit.clone());
     }
     let key = name_skeleton(name);
-    if let Some(hit) = known.iter().find(|s| name_skeleton(s) == key) {
+    if let Some(hit) = candidates.clone().find(|s| name_skeleton(s) == key) {
         return NameMatch::Same(hit.clone());
     }
     let chain = cinema_chain(name);
@@ -74,13 +80,8 @@ pub fn match_cinema(
     let mut likely = vec![];
     let mut maybe = None;
     let mut best = 0.;
-    for candidate in known {
-        if cinema_chain(candidate) != chain
-            || (!city.is_empty()
-                && regions
-                    .get(candidate)
-                    .is_some_and(|r| !r.is_empty() && r != city))
-        {
+    for candidate in candidates {
+        if cinema_chain(candidate) != chain {
             continue;
         }
         let other = cinema_branch(candidate);

@@ -17,31 +17,26 @@ pub enum CinemaReason {
 
 #[derive(Serialize, Debug, PartialEq, Eq)]
 pub struct CinemaMerge {
+    pub region: String,
     pub reason: CinemaReason,
     pub names: Vec<String>,
     pub id: String,
 }
 
 impl CinemaMerge {
-    fn new(reason: CinemaReason, names: &[&str]) -> Self {
+    fn new(region: &str, reason: CinemaReason, names: &[&str]) -> Self {
         let mut sorted = names.to_vec();
         sorted.sort_unstable();
         Self {
             reason,
-            id: sorted.join("\u{1f}"),
+            region: region.to_owned(),
+            id: CinemaCorrection::key(region, &sorted.join("\u{1f}")),
             names: names.iter().map(|s| s.to_string()).collect(),
         }
     }
 }
 
 pub fn cinema_merge_suggestions(records: &[MovieRecord]) -> Vec<CinemaMerge> {
-    city_merges(records)
-        .into_iter()
-        .map(|(_, item)| item)
-        .collect()
-}
-
-pub(super) fn city_merges(records: &[MovieRecord]) -> Vec<(&str, CinemaMerge)> {
     let mut cities = BTreeMap::<&str, HashMap<&str, usize>>::new();
     for r in records.iter().filter(|r| !is_unknown_cinema(&r.cinema)) {
         *cities
@@ -52,19 +47,19 @@ pub(super) fn city_merges(records: &[MovieRecord]) -> Vec<(&str, CinemaMerge)> {
     }
     let mut out = Vec::new();
     for (&city, counts) in &cities {
-        out.extend(merge_groups(counts).into_iter().map(|g| (city, g)));
+        out.extend(merge_groups(city, counts));
     }
-    out.sort_by(|(ca, a), (cb, b)| {
+    let visits = |m: &CinemaMerge| cities[m.region.as_str()][m.names[0].as_str()];
+    out.sort_by(|a, b| {
         a.reason
             .cmp(&b.reason)
-            .then_with(|| cities[cb][b.names[0].as_str()].cmp(&cities[ca][a.names[0].as_str()]))
+            .then_with(|| visits(b).cmp(&visits(a)))
             .then_with(|| a.id.cmp(&b.id))
-            .then_with(|| ca.cmp(cb))
     });
     out
 }
 
-fn merge_groups(counts: &HashMap<&str, usize>) -> Vec<CinemaMerge> {
+fn merge_groups(city: &str, counts: &HashMap<&str, usize>) -> Vec<CinemaMerge> {
     let mut names: Vec<_> = counts.keys().copied().collect();
     names.sort_by_key(|s| (Reverse(counts[s]), *s));
     let mut groups = HashMap::<String, Vec<&str>>::new();
@@ -83,7 +78,11 @@ fn merge_groups(counts: &HashMap<&str, usize>) -> Vec<CinemaMerge> {
         let bucket = buckets.entry(cinema_chain(name)).or_default();
         for (other, key) in bucket.iter() {
             if core.contains(key) || key.contains(&core) {
-                out.push(CinemaMerge::new(CinemaReason::SimilarName, &[other, name]));
+                out.push(CinemaMerge::new(
+                    city,
+                    CinemaReason::SimilarName,
+                    &[other, name],
+                ));
             }
         }
         bucket.push((name, core));
@@ -92,7 +91,7 @@ fn merge_groups(counts: &HashMap<&str, usize>) -> Vec<CinemaMerge> {
         groups
             .values()
             .filter(|g| g.len() > 1)
-            .map(|g| CinemaMerge::new(CinemaReason::SameName, g)),
+            .map(|g| CinemaMerge::new(city, CinemaReason::SameName, g)),
     );
     out
 }
@@ -141,25 +140,53 @@ pub(super) fn change_venues(
     changed
 }
 
-pub fn rename_cinemas(p: &mut SyncPayload, names: &[String], target: &str, now: i64) -> usize {
-    let target = cleaned_name(target);
-    if target.is_empty() {
-        return 0;
-    }
-    change_venues(p, now, |r| {
-        if names.contains(&r.cinema) {
-            r.cinema.clone_from(&target)
+// 旧调用可省略来源城市，但不能把歧义解释为“所有城市”。
+fn edit_cinemas(
+    p: &mut SyncPayload,
+    city: Option<String>,
+    names: Vec<String>,
+    target: String,
+    region: Option<String>,
+    now: i64,
+) -> crate::Result<usize> {
+    let city = match city {
+        Some(city) => city,
+        None => {
+            let mut cities = p
+                .records
+                .iter()
+                .filter(|r| names.iter().any(|name| name.trim() == r.cinema.trim()))
+                .map(|r| r.region.trim());
+            let city = cities.next().unwrap_or_default();
+            if cities.any(|other| other != city) {
+                return Err(crate::Error::InvalidFormat);
+            }
+            city.to_owned()
         }
-    })
+    };
+    Ok(venues::CinemaEdit {
+        region: region.unwrap_or_else(|| city.clone()),
+        city,
+        names,
+        target,
+    }
+    .apply(p, now))
+}
+
+pub fn rename_cinemas(p: &mut SyncPayload, names: &[String], target: &str, now: i64) -> usize {
+    edit_cinemas(p, None, names.to_vec(), target.into(), None, now).unwrap_or(0)
 }
 
 pub fn set_region(p: &mut SyncPayload, cinema: &str, region: &str, now: i64) -> usize {
-    let region = region.trim();
-    change_venues(p, now, |r| {
-        if r.cinema == cinema {
-            r.region = region.into()
-        }
-    })
+    edit_cinemas(
+        p,
+        None,
+        vec![cinema.into()],
+        cinema.into(),
+        Some(region.into()),
+        now,
+    )
+    .unwrap_or(0)
 }
 
 fn poster_year(key: &str, title: &str) -> Option<i32> {
@@ -239,10 +266,12 @@ pub fn set_poster(p: &mut SyncPayload, title: &str, matched: Option<PosterMatch>
 pub enum CleanupAction {
     ChangeCinema(venues::CinemaEdit),
     RenameCinemas {
+        city: Option<String>,
         names: Vec<String>,
         target: String,
     },
     SetRegion {
+        city: Option<String>,
         cinema: String,
         region: String,
     },
@@ -263,14 +292,24 @@ pub enum CleanupAction {
     },
 }
 impl CleanupAction {
-    pub fn apply(self, p: &mut SyncPayload, now: i64) {
+    pub fn apply(self, p: &mut SyncPayload, now: i64) -> crate::Result<()> {
         match self {
-            Self::ChangeCinema(edit) => edit.apply(p, now),
-            Self::RenameCinemas { names, target } => {
-                rename_cinemas(p, &names, &target, now);
+            Self::ChangeCinema(edit) => {
+                edit.apply(p, now);
             }
-            Self::SetRegion { cinema, region } => {
-                set_region(p, &cinema, &region, now);
+            Self::RenameCinemas {
+                city,
+                names,
+                target,
+            } => {
+                edit_cinemas(p, city, names, target, None, now)?;
+            }
+            Self::SetRegion {
+                city,
+                cinema,
+                region,
+            } => {
+                edit_cinemas(p, city, vec![cinema.clone()], cinema, Some(region), now)?;
             }
             Self::RenameTitle { old, target } => {
                 rename_title(p, &old, &target, now);
@@ -296,6 +335,7 @@ impl CleanupAction {
             }
             Self::SetPoster { title, r#match } => set_poster(p, &title, r#match, now),
         }
+        Ok(())
     }
 }
 

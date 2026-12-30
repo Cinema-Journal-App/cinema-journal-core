@@ -4,7 +4,6 @@ use super::{
     filter::title_cmp,
     format::{format_brand_color, format_category},
     record::approx_cny,
-    rules::ranked_values,
 };
 use serde::Serialize;
 use std::{
@@ -224,7 +223,7 @@ impl MovieStats {
             })
             .collect();
         let mut spend = BTreeMap::<String, (f64, usize)>::new();
-        let mut by_cinema = BTreeMap::<&str, Vec<&MovieRecord>>::new();
+        let mut by_cinema = BTreeMap::<(&str, &str), Vec<&MovieRecord>>::new();
         let mut by_title = BTreeMap::<&str, Vec<&MovieRecord>>::new();
         let mut regions = HashSet::new();
         let mut categories = BTreeMap::<&str, usize>::new();
@@ -251,7 +250,7 @@ impl MovieStats {
                 by_title.entry(title).or_default().push(r);
             }
             if !is_unknown_cinema(&r.cinema) {
-                by_cinema.entry(&r.cinema).or_default().push(r);
+                by_cinema.entry(r.cinema_id()).or_default().push(r);
                 let region = r.region.trim();
                 if !region.is_empty() {
                     regions.insert(region);
@@ -288,14 +287,11 @@ impl MovieStats {
         let unique_cinemas = by_cinema.len();
         let mut top_cinemas: Vec<_> = by_cinema
             .into_iter()
-            .map(|(name, visits)| CinemaRank {
+            .map(|((region, name), visits)| CinemaRank {
                 name: name.into(),
                 chain: cinema_chain(name),
                 count: visits.len(),
-                region: ranked_values(visits.iter().map(|r| r.region.as_str()))
-                    .into_iter()
-                    .next()
-                    .unwrap_or_default(),
+                region: region.into(),
                 latest_date: visits
                     .iter()
                     .map(|r| &r.date)
@@ -307,7 +303,9 @@ impl MovieStats {
         top_cinemas.sort_by(|a, b| {
             b.count
                 .cmp(&a.count)
+                .then_with(|| b.latest_date.cmp(&a.latest_date))
                 .then_with(|| title_cmp(&a.name, &b.name))
+                .then_with(|| a.region.cmp(&b.region))
         });
         top_cinemas.truncate(cinema_limit);
         let unique_films = by_title.len();

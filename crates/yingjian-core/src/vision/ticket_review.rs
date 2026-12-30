@@ -112,7 +112,7 @@ pub fn resolve_ticket_draft<'a>(
     if matches!(ticket.cinema_note, Some(CinemaNote::Suggestion(_))) {
         doubtful.insert("cinema");
     }
-    let (_, candidate) = record_matches(records, &draft.title, &draft.date);
+    let (_, candidate) = record_matches(records, &draft.title, &draft.date, &ticket.region);
     let completion = candidate.map(|original| {
         let changed = draft.apply(&mut original.clone(), &ticket.region, true);
         let mut gaps = Values::new();

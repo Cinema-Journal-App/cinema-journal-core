@@ -49,10 +49,7 @@ pub fn search(p: &SyncPayload, mut filter: RecordFilter) -> Results<'_> {
         let mut grouped = HashMap::<(&str, &str), Vec<&MovieRecord>>::new();
         for r in ordered_records(&p.records) {
             if !is_unknown_cinema(&r.cinema) {
-                grouped
-                    .entry((r.cinema.trim(), r.region.trim()))
-                    .or_default()
-                    .push(r);
+                grouped.entry(r.cinema_id()).or_default().push(r);
             }
         }
         let mut groups: Vec<_> = grouped.into_iter().collect();
@@ -60,9 +57,10 @@ pub fn search(p: &SyncPayload, mut filter: RecordFilter) -> Results<'_> {
             r.len()
                 .cmp(&l.len())
                 .then_with(|| r[0].date.cmp(&l[0].date))
-                .then_with(|| a.cmp(b))
+                .then_with(|| a.1.cmp(b.1))
+                .then_with(|| a.0.cmp(b.0))
         });
-        for ((name, region), visits) in groups {
+        for ((region, name), visits) in groups {
             let fields = [fold(name), fold(region)];
             if tokens.iter().all(|t| fields.iter().any(|s| s.contains(t))) {
                 cinemas.push(CinemaHit {
