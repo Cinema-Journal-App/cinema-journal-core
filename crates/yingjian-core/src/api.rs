@@ -5,14 +5,18 @@ use crate::{
         self, brands, cinema_location, cleanup,
         filter::RecordFilter,
         geo::{self, Coordinate},
-        parse_sync_payload as payload, rules, stats, viewing_city,
+        parse_sync_payload as payload,
+        record::RecordCustomField,
+        record_change::{RecordChange, RecordDraft},
+        rules, stats, viewing_city,
     },
     storage, sync, tmdb,
     vision::{self, KnownNames, TicketAliases, TicketDraft, VisionConfig},
 };
 use chrono::NaiveDate;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use serde_json::json;
+use serde_json::{Value, json};
+use std::{collections::HashMap, sync::Mutex};
 
 fn decode<T: DeserializeOwned>(s: &str) -> Result<T> {
     Ok(serde_json::from_str(s)?)
@@ -45,12 +49,39 @@ pub fn merge_sync_payloads(remote: String, local: String) -> Result<String> {
 pub fn sync_payload_key(input: String) -> Result<String> {
     Ok(models::sync_payload_key(&payload(&input)?))
 }
+
+// 旧宿主可能在重编码时丢弃自定义栏。只补回被省略的属性，显式的 [] 表示清空。
+fn preserve_omitted_fields<'a>(
+    row: &mut Value,
+    find: impl FnOnce(&str) -> Option<&'a MovieRecord>,
+) {
+    if row.get("customFields").is_none()
+        && let Some(id) = row["id"].as_str().filter(|id| !id.is_empty())
+        && let Some(old) = find(id)
+        && !old.custom_fields.is_empty()
+    {
+        row["customFields"] = json!(old.custom_fields);
+    }
+}
+
 pub fn stamp_changes(previous: String, records: String, now: i64) -> Result<String> {
-    encode(sync::stamp_changes(
-        payload(&previous)?,
-        rows(&records)?,
-        now,
-    ))
+    let previous = payload(&previous)?;
+    let with_fields: HashMap<_, _> = previous
+        .records
+        .iter()
+        .filter(|r| !r.custom_fields.is_empty())
+        .map(|r| (r.id.as_str(), r))
+        .collect();
+    let next = if with_fields.is_empty() {
+        rows(&records)?
+    } else {
+        let mut records: Vec<Value> = decode(&records)?;
+        for row in &mut records {
+            preserve_omitted_fields(row, |id| with_fields.get(id).copied());
+        }
+        serde_json::from_value(Value::Array(records))?
+    };
+    encode(sync::stamp_changes(previous, next, now))
 }
 pub fn build_library(input: String, today: String, seed: i64) -> Result<String> {
     encode(models::library::build_library(
@@ -60,18 +91,54 @@ pub fn build_library(input: String, today: String, seed: i64) -> Result<String> 
     ))
 }
 pub fn prepare_record(input: String, draft: String, editing_id: String) -> Result<String> {
-    encode(models::record_change::prepare_record(
-        &payload(&input)?.records,
-        decode(&draft)?,
-        &editing_id,
-    )?)
+    let snapshot = payload(&input)?;
+    let draft: RecordDraft = decode(&draft)?;
+    let fields_provided = draft.custom_fields.is_some();
+    let prepared = models::record_change::prepare_record(&snapshot.records, draft, &editing_id)?;
+    // 存档省略空数组。交给表单回传的编辑结果要保留「清空」的意图。
+    if fields_provided && !editing_id.is_empty() && prepared.record.custom_fields.is_empty() {
+        let mut result = serde_json::to_value(prepared)?;
+        result["record"]["customFields"] = json!([]);
+        return encode(result);
+    }
+    encode(prepared)
 }
+
+// 旧版 Android 把撤销凭据解码成自己的 Movie，回传时会丢掉自定义栏。
+// 客户端只支持撤销最近一次删除。栏位留在进程内，不写入墓碑。
+struct UndoFields {
+    id: String,
+    deleted_at: i64,
+    fields: Vec<RecordCustomField>,
+}
+
 pub fn apply_record_change(input: String, action: String, now: i64) -> Result<String> {
-    encode(models::record_change::apply_record_change(
-        payload(&input)?,
-        decode(&action)?,
-        now,
-    )?)
+    static UNDO_FIELDS: Mutex<Option<UndoFields>> = Mutex::new(None);
+    let snapshot = payload(&input)?;
+    let mut raw: Value = decode(&action)?;
+    if let Some(row) = raw.get_mut("record") {
+        preserve_omitted_fields(row, |id| snapshot.records.iter().find(|r| r.id == id));
+    }
+    let missing_undo_fields = raw["deletion"]["record"].get("customFields").is_none();
+    let mut change = serde_json::from_value(raw)?;
+    if let RecordChange::Undo { deletion } = &mut change
+        && missing_undo_fields
+        && let Some(saved) = UNDO_FIELDS.lock().unwrap().as_ref()
+        && saved.id == deletion.record.id
+        && saved.deleted_at == deletion.deleted_at
+    {
+        deletion.record.custom_fields.clone_from(&saved.fields);
+    }
+    let result = models::record_change::apply_record_change(snapshot, change, now)?;
+    if let Some(deletion) = &result.deletion {
+        let record = &deletion.record;
+        *UNDO_FIELDS.lock().unwrap() = (!record.custom_fields.is_empty()).then(|| UndoFields {
+            id: record.id.clone(),
+            deleted_at: deletion.deleted_at,
+            fields: record.custom_fields.clone(),
+        });
+    }
+    encode(result)
 }
 pub fn local_store_load(
     directory: String,

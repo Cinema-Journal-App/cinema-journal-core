@@ -24,6 +24,10 @@ Android 和鸿蒙共用 52 个入口。片库保留一份完整的快照字符�
 
 新增和编辑传 `{"action":"save","record":…}`，`record` 取准备结果。空 ID 会获得新 UUID，编辑无变化时保留更新时间。删除传 `{"action":"delete","id":"p02"}`。将返回的 `deletion` 在内存中保留 6 秒，用户撤销时传 `{"action":"undo","deletion":…}`。此操作删除对应墓碑、恢复原 ID，更新时间至少为 `deletedAt + 1`。
 
+编辑时，`prepareRecord` 的草稿、`applyRecordChange` 的保存记录和 `stampChanges` 的记录数组都按 ID 处理自定义栏。省略 `customFields` 会保留原值，传数组会按顺序替换，传 `[]` 会清空。新增场次不会继承同片记录的栏位。宿主转交编辑结果时需保留空数组，写入快照后空栏位仍省略。
+
+撤销时应原样传回 `deletion`。旧版 Android 回传时会省略自定义栏，核心在同一进程中仅保留最近一次删除的栏位，按 `id` 和 `deletedAt` 匹配。删除标记和同步文件中不保留这些值。
+
 ## 记录与快照
 
 ```json

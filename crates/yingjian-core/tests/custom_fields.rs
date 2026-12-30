@@ -3,6 +3,134 @@ use yingjian_core::{Error, api, models::*, storage::*};
 
 const IOS: &str = include_str!("../../../fixtures/custom_fields.ios.json");
 
+fn apply(snapshot: &str, action: Value, now: i64) -> Value {
+    serde_json::from_str(
+        &api::apply_record_change(snapshot.into(), action.to_string(), now).unwrap(),
+    )
+    .unwrap()
+}
+
+fn saved_payload(change: &Value) -> Value {
+    serde_json::from_str(change["payloadJson"].as_str().unwrap()).unwrap()
+}
+
+#[test]
+fn legacy_edits_keep_fields_even_when_the_host_discards_unknown_properties() {
+    let original: Value =
+        serde_json::from_str(&api::parse_sync_payload(IOS.into()).unwrap()).unwrap();
+    let fields = &original["records"][0]["customFields"];
+    let mut draft = original["records"][0].clone();
+    draft.as_object_mut().unwrap().remove("customFields");
+    draft["priceText"] = json!("25");
+    draft["note"] = json!("只改备注");
+    let mut expected = original["records"][0].clone();
+    expected["note"] = draft["note"].clone();
+    expected["updatedAt"] = json!(200);
+    let prepare = |id: &str| -> Value {
+        serde_json::from_str(
+            &api::prepare_record(IOS.into(), draft.to_string(), id.into()).unwrap(),
+        )
+        .unwrap()
+    };
+    let mut record = prepare("custom-abc")["record"].clone();
+    assert_eq!(record["customFields"], *fields);
+    // 旧版 Kotlin 只会把认识的字段重新编码。旧版 ArkTS 直接转交整条记录。
+    for strip in [false, true] {
+        if strip {
+            record.as_object_mut().unwrap().remove("customFields");
+        }
+        let saved = saved_payload(&apply(IOS, json!({"action":"save","record":record}), 200));
+        assert_eq!(saved["schema"], 6);
+        assert_eq!(saved["records"][0], expected);
+        assert_eq!(saved["records"][1], original["records"][1]);
+    }
+    assert!(prepare("")["record"].get("customFields").is_none());
+}
+
+#[test]
+fn omitting_fields_does_not_stamp_a_change_but_an_explicit_empty_list_clears_them() {
+    let mut original: Value = serde_json::from_str(IOS).unwrap();
+    let row = &mut original["records"][0];
+    row.as_object_mut().unwrap().remove("customFields");
+    let save = |record: &Value| apply(IOS, json!({"action":"save","record":record}), 300);
+    assert_eq!(save(row)["changed"], false);
+    row["customFields"] = json!([]);
+    let cleared = save(row);
+    assert_eq!(cleared["changed"], true);
+    let payload = saved_payload(&cleared);
+    assert_eq!(payload["schema"], 3);
+    assert_eq!(payload["records"][0]["updatedAt"], 300);
+    assert!(payload["records"][0].get("customFields").is_none());
+}
+
+#[test]
+fn legacy_undo_restores_the_deleted_fields_without_storing_them_in_the_snapshot() {
+    let deleted = apply(IOS, json!({"action":"delete","id":"custom-abc"}), 300);
+    let after_delete = deleted["payloadJson"].as_str().unwrap();
+    assert!(!after_delete.contains("customFields"));
+    assert!(!after_delete.contains("小林"));
+    let mut deletion = deleted["deletion"].clone();
+    let fields = deletion["record"]
+        .as_object_mut()
+        .unwrap()
+        .remove("customFields")
+        .unwrap();
+    let undo = |snapshot: &str, token: &Value| -> Value {
+        saved_payload(&apply(
+            snapshot,
+            json!({"action":"undo","deletion":token}),
+            400,
+        ))
+    };
+    for (id, deleted_at) in [("another", 300), ("custom-abc", 301)] {
+        let other = json!({"records":[], "tombstones":[{"id":id,"deletedAt":deleted_at}]});
+        let mut token = deletion.clone();
+        token["record"]["id"] = json!(id);
+        token["deletedAt"] = json!(deleted_at);
+        let restored = undo(&other.to_string(), &token);
+        assert!(restored["records"][0].get("customFields").is_none());
+    }
+    let restored = undo(after_delete, &deletion);
+    let row = restored["records"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["id"] == "custom-abc")
+        .unwrap();
+    assert_eq!(row["customFields"], fields);
+    assert_eq!(restored["schema"], 6);
+    assert_eq!(row["updatedAt"], 400);
+}
+
+#[test]
+fn batch_edits_preserve_omitted_fields_by_id_and_respect_explicit_removal() {
+    let mut original: Value = serde_json::from_str(IOS).unwrap();
+    let rows = original["records"].as_array_mut().unwrap();
+    rows.reverse();
+    let fields = rows[1]
+        .as_object_mut()
+        .unwrap()
+        .remove("customFields")
+        .unwrap();
+    let stamp = |rows: &[Value]| -> Value {
+        serde_json::from_str(
+            &api::stamp_changes(IOS.into(), serde_json::to_string(rows).unwrap(), 500).unwrap(),
+        )
+        .unwrap()
+    };
+    let unchanged = stamp(rows);
+    assert_eq!(unchanged["records"][1]["updatedAt"], 100);
+    rows[1]["note"] = json!("只改备注");
+    let edited = stamp(rows);
+    assert_eq!(edited["records"][1]["customFields"], fields);
+    assert_eq!(edited["records"][1]["updatedAt"], 500);
+    assert!(edited["records"][0].get("customFields").is_none());
+    rows[1]["customFields"] = json!([]);
+    let cleared = stamp(rows);
+    assert_eq!(cleared["schema"], 3);
+    assert!(cleared["records"][1].get("customFields").is_none());
+}
+
 #[test]
 fn ios_fields_survive_native_library_storage_and_transfer() {
     let mut p = parse_sync_payload(IOS).unwrap();
@@ -53,11 +181,7 @@ fn prepare_edit_clear_and_reject_incomplete_values() {
     let save = |d: &Value| {
         let data: Value = serde_json::from_str(&prepared(d).unwrap()).unwrap();
         let action = json!({"action":"save","record":data["record"]});
-        let changed: Value = serde_json::from_str(
-            &api::apply_record_change(IOS.into(), action.to_string(), 200).unwrap(),
-        )
-        .unwrap();
-        serde_json::from_str::<Value>(changed["payloadJson"].as_str().unwrap()).unwrap()
+        saved_payload(&apply(IOS, action, 200))
     };
     let edited = save(&draft);
     assert_eq!(

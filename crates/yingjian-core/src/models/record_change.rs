@@ -23,7 +23,7 @@ pub struct RecordDraft {
     pub price_text: String,
     pub currency: String,
     pub note: Option<String>,
-    pub custom_fields: Vec<RecordCustomField>,
+    pub custom_fields: Option<Vec<RecordCustomField>>,
 }
 
 #[derive(Serialize)]
@@ -98,12 +98,12 @@ pub fn prepare_record<'a>(
     }
     let cinema = draft.cinema.trim().to_owned();
     let mut region = draft.region.trim().to_owned();
-    if region.is_empty()
-        && !cinema.is_empty()
-        && (editing_id.is_empty()
-            || !records
-                .iter()
-                .any(|r| r.id == editing_id && r.cinema.trim() == cinema))
+    let editing = if editing_id.is_empty() {
+        None
+    } else {
+        records.iter().find(|r| r.id == editing_id)
+    };
+    if region.is_empty() && !cinema.is_empty() && editing.is_none_or(|r| r.cinema.trim() != cinema)
     {
         region = learn_region_map(records.iter().filter(|r| r.cinema.trim() == cinema))
             .remove(&cinema)
@@ -129,7 +129,10 @@ pub fn prepare_record<'a>(
         price: parse_price(&draft.price_text),
         currency: currency(draft.currency.trim()),
         note: optional_trim(draft.note),
-        custom_fields: clean_custom_fields(draft.custom_fields)?,
+        custom_fields: match draft.custom_fields {
+            Some(fields) => clean_custom_fields(fields)?,
+            None => editing.map(|r| r.custom_fields.clone()).unwrap_or_default(),
+        },
         updated_at: 0,
     };
     Ok(PreparedRecord {
