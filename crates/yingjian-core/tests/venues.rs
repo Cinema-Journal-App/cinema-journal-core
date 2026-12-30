@@ -67,10 +67,12 @@ fn overview_counts_real_venues_and_keeps_incomplete_visits_accessible() {
             .sum::<u64>(),
         8
     );
-    assert_eq!(
-        c["groups"].as_array().unwrap().last().unwrap()["label"],
-        "没填影院"
-    );
+    let groups = c["groups"].as_array().unwrap();
+    assert_eq!(groups.len(), 2);
+    assert_eq!(groups[0]["label"], "11 家影院");
+    assert_eq!(groups[0]["visits"], 35);
+    assert_eq!(groups[1]["label"], "没填影院");
+    assert_eq!(groups[1]["visits"], 1);
     assert_eq!(
         c["venues"].as_array().unwrap().last().unwrap()["ids"],
         json!(["p09"])
@@ -85,6 +87,65 @@ fn overview_counts_real_venues_and_keeps_incomplete_visits_accessible() {
         list(SAMPLE, json!({"query":"深圳","region":"北京"}))["groups"],
         json!([])
     );
+}
+
+#[test]
+fn overview_ranks_cinemas_across_cities_before_and_after_chain_filtering() {
+    let mut data = read(SAMPLE);
+    let mut records = Vec::new();
+    for (city, name, visits, date) in [
+        ("北京", "万达影城（西单店）", 2, "2026.12.18"),
+        ("上海", "万达影城（五角场店）", 4, "2026.12.22"),
+        ("北京", CBD, 5, "2026.12.20"),
+        ("上海", "上海影城", 3, "2026.12.25"),
+        ("", "万达影城（中心店）", 3, "2026.12.19"),
+    ] {
+        for _ in 0..visits {
+            let mut r = data["records"][0].clone();
+            r["id"] = json!(format!("r{}", records.len()));
+            r["region"] = json!(city);
+            r["cinema"] = json!(name);
+            r["date"] = json!(date);
+            records.push(r);
+        }
+    }
+    data["records"] = json!(records);
+    let input = data.to_string();
+    let beijing = format!("北京\n{CBD}");
+    let shanghai = "上海\n万达影城（五角场店）";
+    let other = "上海\n上海影城";
+    let unassigned = "\n万达影城（中心店）";
+    let xidan = "北京\n万达影城（西单店）";
+    let ordered = |filters| {
+        let desk = list(&input, filters);
+        assert_eq!(desk["groups"].as_array().unwrap().len(), 1);
+        desk["groups"][0]["keys"].clone()
+    };
+    assert_eq!(
+        ordered(json!({})),
+        json!([beijing, shanghai, other, unassigned, xidan])
+    );
+    assert_eq!(
+        ordered(json!({"chain":"万达", "sort":"visits"})),
+        json!([beijing, shanghai, unassigned, xidan])
+    );
+    assert_eq!(
+        ordered(json!({"chain":"万达", "sort":"recent"})),
+        json!([shanghai, beijing, unassigned, xidan])
+    );
+    assert_eq!(
+        ordered(json!({"chain":"万达", "sort":"name"})),
+        json!([shanghai, xidan, unassigned, beijing])
+    );
+    assert_eq!(
+        ordered(json!({"query":"万达"})),
+        json!([beijing, shanghai, unassigned, xidan])
+    );
+    assert_eq!(
+        ordered(json!({"chain":"万达", "region":"北京"})),
+        json!([beijing, xidan])
+    );
+    assert_eq!(ordered(json!({"region":""})), json!([unassigned]));
 }
 
 #[test]

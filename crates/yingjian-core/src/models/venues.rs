@@ -213,7 +213,7 @@ fn center(name: &str) -> Option<Coordinate> {
 
 fn select_groups(venues: &[Venue], filter: &CinemaFilter) -> Vec<VenueGroup> {
     let query = comparable_name(&filter.query);
-    let mut shown: Vec<_> = venues
+    let (mut shown, missing): (Vec<_>, Vec<_>) = venues
         .iter()
         .filter(|v| {
             filter
@@ -228,49 +228,25 @@ fn select_groups(venues: &[Venue], filter: &CinemaFilter) -> Vec<VenueGroup> {
                     || comparable_name(v.name).contains(&query)
                     || comparable_name(v.region).contains(&query))
         })
-        .collect();
+        .partition(|v| !v.unknown);
+    // desk 已按单家影院的到访次数排序。城市和院线只筛选，不改变名次。
     match filter.sort.as_str() {
         "recent" => shown.sort_by_key(|v| Reverse(v.last_date)),
         "name" => shown.sort_by(|a, b| title_cmp(a.name, b.name)),
         _ => {}
     }
-    if shown.is_empty() {
-        return Vec::new();
-    }
-    let group = filter.region.is_none()
-        && query.is_empty()
-        && !matches!(filter.sort.as_str(), "name" | "recent");
-    if !group {
-        return vec![VenueGroup {
-            label: format!("{} 家影院", shown.len()),
-            visits: shown.iter().map(|v| v.ids.len()).sum(),
-            keys: shown.iter().map(|v| v.key.clone()).collect(),
-        }];
-    }
-    let mut groups = BTreeMap::new();
-    for v in shown {
-        let (order, label) = if v.unknown {
-            (2, "没填影院")
-        } else if v.region.is_empty() {
-            (1, "没填城市")
-        } else {
-            (0, v.region)
-        };
-        let list = groups.entry((order, label)).or_insert_with(|| VenueGroup {
-            label: label.to_owned(),
-            visits: 0,
-            keys: Vec::new(),
-        });
-        list.visits += v.ids.len();
-        list.keys.push(v.key.clone());
-    }
-    let mut groups: Vec<_> = groups.into_iter().collect();
-    groups.sort_by(|((a, _), x), ((b, _), y)| {
-        a.cmp(b)
-            .then_with(|| y.visits.cmp(&x.visits))
-            .then_with(|| title_cmp(&x.label, &y.label))
-    });
-    groups.into_iter().map(|(_, v)| v).collect()
+    [
+        (format!("{} 家影院", shown.len()), shown),
+        ("没填影院".to_owned(), missing),
+    ]
+    .into_iter()
+    .filter(|(_, rows)| !rows.is_empty())
+    .map(|(label, rows)| VenueGroup {
+        label,
+        visits: rows.iter().map(|v| v.ids.len()).sum(),
+        keys: rows.into_iter().map(|v| v.key.clone()).collect(),
+    })
+    .collect()
 }
 
 pub fn desk(p: &SyncPayload, filter: CinemaFilter) -> CinemaDesk<'_> {

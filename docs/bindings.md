@@ -168,7 +168,8 @@ Android 异常为 `CoreException.Failure`，读取 `reason`。ArkTS 同步调用
 
 - `venues` 包含影院键 `key`、名称、城市、院线和标志、从新到旧的场次 `ids`、首末观影日期、花费、拷贝制式、特效厅和影厅频次、已保存的 `correction`。键由城市、换行、影院名组成。`buildLibrary` 的 `cinemaCount` 使用相同口径，录入建议仍按名称聚合。
 - `specials`、`formats`、`halls` 按原始 `label` 计数，`count` 为场次数。展示时用 `logo`、`tint` 和 `caption`，`caption` 为 `null` 时显示原名，空串表示只画标志。`sounds` 依次给出每个独立音效的 `logo` 和 `tint`。例如 `IMAX GT` 显示 IMAX 标志和「GT 激光」，`CINITY LED 2D` 用组合标志和「2D」。
-- `count`、`chainCount` 和 `cities` 的到访统计忽略未知影院。`cities` 含 `name`、`visits`、`keys` 和可空的 `center`。`unassigned` 为未填城市的影院数。`chains` 随城市筛选变化，`groups` 按筛选和排序返回 `label`、`visits` 与 `keys`。
+- `count`、`chainCount` 和 `cities` 的到访统计忽略未知影院。`cities` 含 `name`、`visits`、`keys` 和可空的 `center`。`unassigned` 为未填城市的影院数。`chains` 随城市筛选变化。
+- `groups` 每组返回 `label`、总场次 `visits` 和已排序的影院 `keys`。选「全部城市」时，所有匹配的影院跨城市统一排序，筛选院线后也一样。未填城市的影院参与排序，缺影院名的记录单列在末尾的「没填影院」组。空组省略。
 - `proposals` 按城市列出候选名称、来源和稳定的 `id`。忽略建议存入设置 `ignoredCinemaMerges`。
 
 `changeCinema` 用 `city` 和 `names` 指定原城市和要改的影院，用 `region` 和 `target` 指定新城市和保留名称。`previewCinemaChange` 返回 `key`、`region`、`target`、待改 `ids`、目标已有场次数 `existing`、合并后总数 `total`。`movesLocation` 说明源影院有校正，`keepsLocation` 说明目标已有校正。只在用户确认且有改动时调用 `applyCleanup`。源键留下带时间戳的清除记录，目标已有的校正优先保留。
