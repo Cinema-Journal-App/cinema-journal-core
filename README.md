@@ -47,7 +47,7 @@ Android 和鸿蒙的构建脚本都从同级目录 `yingjian-core` 读取绑定�
 
 ## 四端互通
 
-当前最高支持 schema 5。同步默认不包含影片服务密钥。完整备份是明文文件，可能包含 TMDB 和 OMDb 密钥。测试请使用合成片库。
+当前最高支持 schema 6。含自定义栏的记录使用有序的 `customFields` 数组，可在 Android 和鸿蒙的录入页直接填写。无自定义栏的快照仍使用 schema 3–5。同步默认不包含影片服务密钥。完整备份是明文文件，可能包含 TMDB 和 OMDb 密钥。测试请使用合成片库。
 
 在 `yingjian-core` 中运行下列命令。脚本从两侧的 Git 历史读取[固定基准版本](docs/interop.md)，需要 macOS、Swift、Node.js 和 npm。已有相邻仓库时可以直接运行最后一行。
 

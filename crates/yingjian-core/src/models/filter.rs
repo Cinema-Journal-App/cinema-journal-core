@@ -125,7 +125,14 @@ impl RecordFilter {
                     &r.date,
                     self.poster_titles.get(&r.id).map_or("", String::as_str),
                 ]
-                .map(fold);
+                .into_iter()
+                .chain(
+                    r.custom_fields
+                        .iter()
+                        .flat_map(|f| [f.name.as_str(), f.value.as_str()]),
+                )
+                .map(fold)
+                .collect::<Vec<_>>();
                 tokens.iter().all(|t| fields.iter().any(|s| s.contains(t)))
             })
             .collect();

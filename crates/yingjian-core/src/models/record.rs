@@ -23,6 +23,33 @@ fn cny() -> String {
     "CNY".into()
 }
 
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RecordCustomField {
+    pub name: String,
+    pub value: String,
+}
+
+pub(crate) fn clean_custom_fields(
+    fields: Vec<RecordCustomField>,
+) -> crate::Result<Vec<RecordCustomField>> {
+    let mut rows = Vec::with_capacity(fields.len());
+    for field in fields {
+        let name = field.name.trim();
+        let value = field.value.trim();
+        if name.is_empty() && value.is_empty() {
+            continue;
+        }
+        if name.is_empty() || value.is_empty() {
+            return Err(crate::Error::InvalidFormat);
+        }
+        rows.push(RecordCustomField {
+            name: name.to_owned(),
+            value: value.to_owned(),
+        });
+    }
+    Ok(rows)
+}
+
 // 与 Web sanitizeRecord 的字段顺序一致；同步平局比较使用这个顺序。
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -43,6 +70,8 @@ pub struct MovieRecord {
     #[serde(default = "cny")]
     pub currency: String,
     pub note: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub custom_fields: Vec<RecordCustomField>,
     pub special: Option<String>,
     #[serde(default)]
     pub region: String,
@@ -73,6 +102,7 @@ impl MovieRecord {
             price: None,
             currency: cny(),
             note: None,
+            custom_fields: vec![],
             special: None,
             region: String::new(),
             updated_at: 0,
@@ -176,21 +206,32 @@ fn sanitize(row: &Value, source: RecordSource) -> Option<MovieRecord> {
         price: number(&row["price"]),
         currency: currency(&text(&row["currency"])),
         note: nonempty(text(&row["note"])),
+        custom_fields: vec![],
         special: nonempty(text(&row["special"])),
         region: text(&row["region"]),
         updated_at: number(&row["updatedAt"]).unwrap_or_default().max(0.) as i64,
     })
 }
 
-pub(crate) fn sanitize_records(rows: &[Value], source: RecordSource) -> Vec<MovieRecord> {
+pub(crate) fn sanitize_records(
+    rows: &[Value],
+    source: RecordSource,
+) -> crate::Result<Vec<MovieRecord>> {
     let mut out = Vec::with_capacity(rows.len());
     let mut ids = HashSet::new();
-    for mut record in rows.iter().filter_map(|r| sanitize(r, source)) {
+    for row in rows {
+        let Some(mut record) = sanitize(row, source) else {
+            continue;
+        };
+        if !row["customFields"].is_null() {
+            record.custom_fields =
+                clean_custom_fields(serde_json::from_value(row["customFields"].clone())?)?;
+        }
         if !ids.insert(record.id.clone()) {
             record.id = Uuid::new_v4().to_string();
             ids.insert(record.id.clone());
         }
         out.push(record);
     }
-    out
+    Ok(out)
 }

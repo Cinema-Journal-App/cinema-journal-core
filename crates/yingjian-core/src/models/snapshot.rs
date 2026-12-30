@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize, Serializer, ser::SerializeStruct};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
-pub const SCHEMA_VERSION: u32 = 5;
+pub const SCHEMA_VERSION: u32 = 6;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -79,8 +79,17 @@ pub struct SyncPayload {
 
 impl SyncPayload {
     pub fn required_schema(&self) -> u32 {
+        let schema = self.schema_without_keys();
         if self.api_keys.as_ref().is_some_and(|k| !k.is_empty()) {
-            5
+            schema.max(5)
+        } else {
+            schema
+        }
+    }
+
+    pub(crate) fn schema_without_keys(&self) -> u32 {
+        if self.records.iter().any(|r| !r.custom_fields.is_empty()) {
+            6
         } else if !self.cinema_corrections.is_empty() {
             4
         } else {
@@ -160,7 +169,7 @@ impl TryFrom<Value> for SyncPayload {
                 .or_else(|| raw["records"].as_array())
                 .ok_or(Error::InvalidFormat)?;
             let mut p = Self {
-                records: sanitize_records(rows, RecordSource::LegacySnapshot),
+                records: sanitize_records(rows, RecordSource::LegacySnapshot)?,
                 ..Self::default()
             };
             let tombs = raw["tombstones"]

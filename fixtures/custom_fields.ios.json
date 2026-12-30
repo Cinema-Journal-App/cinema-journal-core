@@ -1,0 +1,50 @@
+{
+  "cinemaCorrections": {},
+  "posters": {},
+  "records": [
+    {
+      "cinema": "红楼影院",
+      "currency": "CNY",
+      "customFields": [
+        {
+          "name": "同行人",
+          "value": "小林"
+        },
+        {
+          "name": "票类",
+          "value": "VIP, \"双人\"\n特典 / 🎟️"
+        },
+        {
+          "name": "同行人",
+          "value": "Yui"
+        }
+      ],
+      "date": "2027.01.05",
+      "format": "2D",
+      "hall": "2",
+      "id": "custom-abc",
+      "note": "重映",
+      "price": 25,
+      "region": "北京",
+      "seat": "A8",
+      "title": "花样年华",
+      "updatedAt": 100,
+      "year": 2027
+    },
+    {
+      "cinema": "",
+      "currency": "CNY",
+      "date": "2026.03.01",
+      "format": "",
+      "hall": "",
+      "id": "legacy-def",
+      "region": "",
+      "seat": "",
+      "title": "无字段",
+      "updatedAt": 50,
+      "year": 2026
+    }
+  ],
+  "schema": 6,
+  "tombstones": []
+}

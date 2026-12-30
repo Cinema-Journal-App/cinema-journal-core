@@ -24,6 +24,7 @@ pub struct Library<'a> {
     pub cinemas: Vec<Cinema<'a>>,
     pub region_by_cinema: std::collections::BTreeMap<String, String>,
     pub regions: Vec<String>,
+    pub custom_field_names: Vec<String>,
     pub formats: Vec<String>,
     pub region_count: usize,
     pub cinema_count: usize,
@@ -540,6 +541,12 @@ pub fn build_library(payload: &SyncPayload, today: NaiveDate, seed: u64) -> Libr
         cinemas,
         formats: ranked_values(items.iter().map(|it| it.print.category)),
         regions: ranked_values(payload.records.iter().map(|r| r.region.as_str())),
+        custom_field_names: ranked_values(
+            payload
+                .records
+                .iter()
+                .flat_map(|r| r.custom_fields.iter().map(|f| f.name.as_str())),
+        ),
         region_count: payload
             .records
             .iter()

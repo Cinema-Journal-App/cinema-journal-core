@@ -88,8 +88,8 @@ fn schema_legacy_config_and_reseeding() {
     .unwrap();
     assert!(!c.auto_sync && !c.sync_api_keys);
     assert!(matches!(
-        parse_sync_payload(r#"{"schema":6,"records":[]}"#),
-        Err(Error::SchemaTooNew(6))
+        parse_sync_payload(r#"{"schema":7,"records":[]}"#),
+        Err(Error::SchemaTooNew(7))
     ));
     assert!(parse_sync_payload("{}").is_err());
     let mut p =
@@ -212,8 +212,8 @@ fn legacy_web_snapshots_and_future_shape() {
         }]
     );
     assert!(matches!(
-        parse_sync_payload(r#"{"schema":6,"records":{"data":[]}}"#),
-        Err(Error::SchemaTooNew(6))
+        parse_sync_payload(r#"{"schema":7,"records":{"data":[]}}"#),
+        Err(Error::SchemaTooNew(7))
     ));
 }
 

@@ -1,7 +1,10 @@
 use crate::{
     Error, Result,
     models::{
-        record::{RecordSource, currency, derive_year, nonempty, number, sanitize_records},
+        record::{
+            RecordSource, clean_custom_fields, currency, derive_year, nonempty, number,
+            sanitize_records,
+        },
         rules::*,
         *,
     },
@@ -116,11 +119,7 @@ pub fn export_full_backup(
         version: 1,
         exported_at: exported_at
             .unwrap_or_else(|| Utc::now().to_rfc3339_opts(SecondsFormat::Secs, true)),
-        schema: if payload.cinema_corrections.is_empty() {
-            3
-        } else {
-            4
-        },
+        schema: payload.schema_without_keys(),
         records: &payload.records,
         tombstones: &payload.tombstones,
         cinema_corrections: &payload.cinema_corrections,
@@ -130,7 +129,7 @@ pub fn export_full_backup(
     Ok(serde_json::to_string_pretty(&backup)?)
 }
 
-const CSV_COLUMNS: [&[&str]; 11] = [
+const CSV_COLUMNS: [&[&str]; 12] = [
     &["影片", "片名", "title"],
     &["日期", "date"],
     &["地区", "城市", "region"],
@@ -142,12 +141,18 @@ const CSV_COLUMNS: [&[&str]; 11] = [
     &["币种", "currency"],
     &["备注", "note"],
     &["特效厅标注", "特效厅", "特效", "special"],
+    &["自定义栏", "customfields"],
 ];
 
 pub fn export_csv(records: &[MovieRecord]) -> Result<String> {
     let mut writer = csv::Writer::from_writer(vec![0xEF, 0xBB, 0xBF]);
+    let column_count = if records.iter().any(|r| !r.custom_fields.is_empty()) {
+        CSV_COLUMNS.len()
+    } else {
+        CSV_COLUMNS.len() - 1
+    };
     writer
-        .write_record(CSV_COLUMNS.map(|col| col[0]))
+        .write_record(CSV_COLUMNS[..column_count].iter().map(|col| col[0]))
         .map_err(|_| Error::InvalidFormat)?;
     for r in records {
         let price = r
@@ -159,20 +164,30 @@ pub fn export_csv(records: &[MovieRecord]) -> Result<String> {
             "" => "CNY",
             s => s,
         };
+        let fields = if r.custom_fields.is_empty() {
+            String::new()
+        } else {
+            serde_json::to_string(&r.custom_fields)?
+        };
         writer
-            .write_record([
-                r.title.as_str(),
-                &r.date,
-                &r.region,
-                &r.format,
-                &r.cinema,
-                &r.hall,
-                &r.seat,
-                &price,
-                cur,
-                r.note.as_deref().unwrap_or_default(),
-                r.special.as_deref().unwrap_or_default(),
-            ])
+            .write_record(
+                [
+                    r.title.as_str(),
+                    &r.date,
+                    &r.region,
+                    &r.format,
+                    &r.cinema,
+                    &r.hall,
+                    &r.seat,
+                    &price,
+                    cur,
+                    r.note.as_deref().unwrap_or_default(),
+                    r.special.as_deref().unwrap_or_default(),
+                    &fields,
+                ]
+                .into_iter()
+                .take(column_count),
+            )
             .map_err(|_| Error::InvalidFormat)?;
     }
     let mut bytes = writer.into_inner().map_err(|e| e.into_error())?;
@@ -210,7 +225,7 @@ pub fn parse_json(json: &str) -> Result<ParsedImport> {
         raw = raw["records"].take();
     }
     let rows = raw.as_array().ok_or(Error::InvalidFormat)?;
-    out.records = sanitize_records(rows, RecordSource::Transfer);
+    out.records = sanitize_records(rows, RecordSource::Transfer)?;
     out.dropped = rows.len() - out.records.len();
     Ok(out)
 }
@@ -252,6 +267,7 @@ pub fn parse_csv(data: &str) -> Result<ParsedImport> {
             cur,
             note,
             special,
+            custom_fields,
         ] = map.map(|i| i.and_then(|n| row.get(n)).unwrap_or_default().trim());
         if title.is_empty() {
             out.dropped += 1;
@@ -266,6 +282,11 @@ pub fn parse_csv(data: &str) -> Result<ParsedImport> {
             price: price.parse::<f64>().ok().filter(|n| n.is_finite()),
             currency: currency(cur),
             note: nonempty(note.into()),
+            custom_fields: if custom_fields.is_empty() {
+                Vec::new()
+            } else {
+                clean_custom_fields(serde_json::from_str(custom_fields)?)?
+            },
             special: nonempty(special.into()),
             ..MovieRecord::new(title, normalize_date(date))
         });

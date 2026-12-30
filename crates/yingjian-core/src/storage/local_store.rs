@@ -105,11 +105,7 @@ impl LocalStore {
     pub fn save(&self, p: &SyncPayload) -> Result<()> {
         let keys = p.api_keys.as_ref();
         let disk = LocalSnapshot {
-            schema: if p.cinema_corrections.is_empty() {
-                3
-            } else {
-                4
-            },
+            schema: p.schema_without_keys(),
             records: &p.records,
             tombstones: &p.tombstones,
             posters: &p.posters,

@@ -1,6 +1,6 @@
 use super::{
     MovieRecord, SyncPayload, Tombstone,
-    record::{currency, derive_year, nonempty},
+    record::{RecordCustomField, clean_custom_fields, currency, derive_year, nonempty},
     rules::{learn_region_map, normalize_date},
 };
 use crate::{Error, Result};
@@ -23,6 +23,7 @@ pub struct RecordDraft {
     pub price_text: String,
     pub currency: String,
     pub note: Option<String>,
+    pub custom_fields: Vec<RecordCustomField>,
 }
 
 #[derive(Serialize)]
@@ -128,6 +129,7 @@ pub fn prepare_record<'a>(
         price: parse_price(&draft.price_text),
         currency: currency(draft.currency.trim()),
         note: optional_trim(draft.note),
+        custom_fields: clean_custom_fields(draft.custom_fields)?,
         updated_at: 0,
     };
     Ok(PreparedRecord {

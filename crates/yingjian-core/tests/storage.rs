@@ -92,8 +92,8 @@ fn full_backup_interop_and_field_whitelist() {
         assert_eq!(imported.settings, parsed.settings);
     }
     assert!(matches!(
-        parse_json(r#"{"schema":6,"records":[]}"#),
-        Err(Error::SchemaTooNew(6))
+        parse_json(r#"{"schema":7,"records":[]}"#),
+        Err(Error::SchemaTooNew(7))
     ));
     assert!(parse_json(r#"{"_type":"yingjian-backup","version":2,"records":[]}"#).is_err());
 }

@@ -323,13 +323,13 @@ fn bad_download_never_creates_a_replacement() {
     let server = dav(vec![
         status(201),
         HttpResponse {
-            body: encrypt_text(r#"{"schema":6,"records":[]}"#, "pw").unwrap(),
+            body: encrypt_text(r#"{"schema":7,"records":[]}"#, "pw").unwrap(),
             ..status(200)
         },
     ]);
     assert!(matches!(
         webdav_sync(&cfg(true), data(), &server),
-        Err(Error::SchemaTooNew(6))
+        Err(Error::SchemaTooNew(7))
     ));
 }
 
