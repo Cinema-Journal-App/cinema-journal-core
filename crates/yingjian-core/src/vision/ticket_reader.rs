@@ -1,4 +1,4 @@
-use super::{TicketDraft, provider};
+use super::{TicketDraft, TicketField, provider, ticket_text::infer_year};
 use crate::{
     Error, HttpRequest, HttpResponse, HttpTransport, Result,
     models::{
@@ -6,7 +6,7 @@ use crate::{
         rules::{FORMAT_OPTIONS, SPECIAL_HALL_OPTIONS, normalize_date},
     },
 };
-use chrono::{Datelike, NaiveDate};
+use chrono::{Datelike, Local, NaiveDate};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use unicode_normalization::UnicodeNormalization;
@@ -185,7 +185,7 @@ impl VisionConfig {
         {
             response = transport.send(self.chat_request(jpeg_base64, ocr_text, today, true)?)?;
         }
-        parse_vlm_response(&self.check_response(response, true)?)
+        parse_vlm_response_on(&self.check_response(response, true)?, today)
     }
 }
 
@@ -236,11 +236,15 @@ pub fn model_choices(ids: &[String], recommended: &[&str]) -> Vec<String> {
 }
 
 pub fn parse_vlm_response(data: &str) -> Result<TicketDraft> {
+    parse_vlm_response_on(data, Local::now().date_naive())
+}
+
+fn parse_vlm_response_on(data: &str, today: NaiveDate) -> Result<TicketDraft> {
     let response: Value = serde_json::from_str(data).map_err(|_| Error::NoResult)?;
     let content = response["choices"][0]["message"]["content"]
         .as_str()
         .ok_or(Error::NoResult)?;
-    parse_draft(content)
+    parse_draft_on(content, today)
 }
 
 pub fn price(value: &Value) -> Option<f64> {
@@ -258,6 +262,10 @@ pub fn price(value: &Value) -> Option<f64> {
 }
 
 pub fn parse_draft(content: &str) -> Result<TicketDraft> {
+    parse_draft_on(content, Local::now().date_naive())
+}
+
+fn parse_draft_on(content: &str, today: NaiveDate) -> Result<TicketDraft> {
     let text = re!(r"(?i)\x60\x60\x60(?:json)?").replace_all(content, "");
     let Some((start, end)) = text.find('{').zip(text.rfind('}')).filter(|(i, j)| i < j) else {
         return Err(Error::NoResult);
@@ -272,7 +280,7 @@ pub fn parse_draft(content: &str) -> Result<TicketDraft> {
     };
     let optional = |k: &str| (!field(k).is_empty()).then(|| field(k).to_owned());
     let currency = field("currency").to_ascii_uppercase();
-    Ok(TicketDraft {
+    let mut draft = TicketDraft {
         title: field("title").into(),
         date: normalize_date(field("date")),
         format: optional("format").unwrap_or_else(|| "2D".into()),
@@ -300,5 +308,14 @@ pub fn parse_draft(content: &str) -> Result<TicketDraft> {
                 serde_json::from_value(Value::String(v.as_str()?.trim().to_ascii_lowercase())).ok()
             })
             .collect(),
-    })
+    };
+    if let Some(parts) = re!(r"^([0-9]{1,2})\.([0-9]{1,2})$").captures(field("date")) {
+        let month = parts[1].parse().unwrap();
+        let day = parts[2].parse().unwrap();
+        draft.date = infer_year(month, day, today).unwrap_or_default();
+        if !draft.date.is_empty() {
+            draft.uncertain.insert(TicketField::Date);
+        }
+    }
+    Ok(draft)
 }

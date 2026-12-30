@@ -4,7 +4,7 @@ use super::{
     ocr_layout::{join_rows, rows},
 };
 use crate::models::brands::{cinema_chain, cinema_chain_keyword};
-use chrono::{Datelike, NaiveDate};
+use chrono::{Datelike, Days, NaiveDate};
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -324,9 +324,13 @@ fn screening(text: &str, lines: &[&OcrLine], today: Option<NaiveDate>) -> Option
 }
 
 pub fn infer_year(month: u32, day: u32, today: NaiveDate) -> Option<String> {
-    let date = NaiveDate::from_ymd_opt(today.year(), month, day)?;
-    let year = today.year() - i32::from((date - today).num_days() > 62);
-    Some(format!("{year}.{month:02}.{day:02}"))
+    // 以预售截止日推算年份，12 月也能识别次年 1 月的场次。
+    let cutoff = today.checked_add_days(Days::new(62))?;
+    [cutoff.year(), cutoff.year() - 1]
+        .into_iter()
+        .filter_map(|year| NaiveDate::from_ymd_opt(year, month, day))
+        .find(|date| *date <= cutoff)
+        .map(|date| date.format("%Y.%m.%d").to_string())
 }
 
 pub fn format_and_special(text: &str, dimension: &str) -> (String, Option<String>) {

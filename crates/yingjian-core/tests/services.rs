@@ -111,6 +111,25 @@ fn vision_response_fences_defaults_and_price() {
 }
 
 #[test]
+fn cloud_month_and_day_use_the_local_presale_window() {
+    let mock = Mock::default();
+    let config = VisionConfig {
+        api_key: "key".into(),
+        ..Default::default()
+    };
+    mock.reply(
+        200,
+        r#"{"choices":[{"message":{"content":"{\"date\":\"01.01\",\"uncertain\":[\"seat\"]}"}}]}"#,
+    );
+    let draft = config.read("", "", today(), &mock).unwrap();
+    assert_eq!(draft.date, "2027.01.01");
+    assert_eq!(
+        draft.uncertain,
+        [TicketField::Date, TicketField::Seat].into()
+    );
+}
+
+#[test]
 fn temperature_retry_only_for_explicit_rejection() {
     let mock = Mock::default();
     let mut config = VisionConfig {

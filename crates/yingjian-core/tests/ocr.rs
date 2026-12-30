@@ -10,6 +10,26 @@ fn date() -> chrono::NaiveDate {
 }
 
 #[test]
+fn new_year_presale_uses_the_screening_date() {
+    let read = |text| parse_ticket_text(text, &[], &[], "2026-12-30".parse().unwrap());
+    let ticket = read("下单时间 2026-12-30\n放映日期 1月1日 周五 19:30");
+    assert_eq!(ticket.date, "2027.01.01");
+    assert!(ticket.uncertain.contains(&TicketField::Date));
+    assert_eq!(read("放映日期 2026年1月1日").date, "2026.01.01");
+    assert_eq!(read("3月2日").date, "2027.03.02");
+    assert_eq!(read("3月3日").date, "2026.03.03");
+    assert_eq!(
+        parse_ticket_text("2月29日", &[], &[], "2027-12-30".parse().unwrap()).date,
+        "2028.02.29"
+    );
+    assert_eq!(
+        parse_ticket_text("2月29日", &[], &[], "2024-12-30".parse().unwrap()).date,
+        "2024.02.29"
+    );
+    assert!(read("2月29日").date.is_empty());
+}
+
+#[test]
 fn swift_ocr_lines_and_rendered_ticket() {
     for name in ["layout", "rendered"] {
         let v = &FIX[name];
