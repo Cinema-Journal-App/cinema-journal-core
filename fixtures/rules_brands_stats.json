@@ -874,7 +874,9 @@
           2026
         ],
         "busiestDay": null,
+        "datedCount": 5,
         "dayCounts": {},
+        "dayRecordIDs": {},
         "dayRecords": {},
         "formats": [
           {
@@ -947,6 +949,7 @@
             "month": 12
           }
         ],
+        "priceSpread": null,
         "rewatched": [
           {
             "count": 2,
@@ -959,6 +962,7 @@
           }
         ],
         "selectedYear": null,
+        "specialFormatCount": 0,
         "spending": [],
         "topCinemas": [
           {
@@ -980,6 +984,17 @@
         "uniqueCinemas": 2,
         "uniqueFilms": 4,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 5,
+        "weekdayCounts": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ],
+        "weekendCount": 3,
         "yearlyTrend": [
           {
             "cnySpend": 0,
@@ -1080,7 +1095,9 @@
           2026
         ],
         "busiestDay": null,
+        "datedCount": 5,
         "dayCounts": {},
+        "dayRecordIDs": {},
         "dayRecords": {},
         "formats": [
           {
@@ -1153,8 +1170,19 @@
             "month": 12
           }
         ],
+        "priceSpread": {
+          "currency": "HKD",
+          "max": 160,
+          "maxRecordID": "5",
+          "maxTitle": "E",
+          "median": 140,
+          "min": 120,
+          "minRecordID": "4",
+          "minTitle": "D"
+        },
         "rewatched": [],
         "selectedYear": null,
+        "specialFormatCount": 0,
         "spending": [
           {
             "average": 140,
@@ -1182,6 +1210,17 @@
         "uniqueCinemas": 1,
         "uniqueFilms": 5,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 5,
+        "weekdayCounts": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "weekendCount": 2,
         "yearlyTrend": [
           {
             "cnySpend": 150,
@@ -1287,9 +1326,18 @@
           "day": 20,
           "month": 5
         },
+        "datedCount": 2,
         "dayCounts": {
           "5-12": 1,
           "5-20": 1
+        },
+        "dayRecordIDs": {
+          "5-12": [
+            "3"
+          ],
+          "5-20": [
+            "4"
+          ]
         },
         "dayRecords": {
           "5-12": [
@@ -1370,8 +1418,19 @@
             "month": 12
           }
         ],
+        "priceSpread": {
+          "currency": "CNY",
+          "max": 80,
+          "maxRecordID": "4",
+          "maxTitle": "D",
+          "median": 75,
+          "min": 70,
+          "minRecordID": "2",
+          "minTitle": "B"
+        },
         "rewatched": [],
         "selectedYear": 2026,
+        "specialFormatCount": 0,
         "spending": [
           {
             "average": 75,
@@ -1399,6 +1458,17 @@
         "uniqueCinemas": 1,
         "uniqueFilms": 3,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 2,
+        "weekdayCounts": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weekendCount": 0,
         "yearlyTrend": [
           {
             "cnySpend": 50,
@@ -1499,7 +1569,9 @@
           2026
         ],
         "busiestDay": null,
+        "datedCount": 4,
         "dayCounts": {},
+        "dayRecordIDs": {},
         "dayRecords": {},
         "formats": [
           {
@@ -1584,8 +1656,10 @@
             "month": 12
           }
         ],
+        "priceSpread": null,
         "rewatched": [],
         "selectedYear": null,
+        "specialFormatCount": 4,
         "spending": [],
         "topCinemas": [
           {
@@ -1600,6 +1674,17 @@
         "uniqueCinemas": 1,
         "uniqueFilms": 4,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 4,
+        "weekdayCounts": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "weekendCount": 2,
         "yearlyTrend": [
           {
             "cnySpend": 0,
@@ -1689,9 +1774,18 @@
           "day": 1,
           "month": 4
         },
+        "datedCount": 2,
         "dayCounts": {
           "1-15": 1,
           "4-1": 1
+        },
+        "dayRecordIDs": {
+          "1-15": [
+            "4"
+          ],
+          "4-1": [
+            "5"
+          ]
         },
         "dayRecords": {
           "1-15": [
@@ -1772,8 +1866,19 @@
             "month": 12
           }
         ],
+        "priceSpread": {
+          "currency": "CNY",
+          "max": 90,
+          "maxRecordID": "5",
+          "maxTitle": "E",
+          "median": 75,
+          "min": 60,
+          "minRecordID": "4",
+          "minTitle": "D"
+        },
         "rewatched": [],
         "selectedYear": 2026,
+        "specialFormatCount": 0,
         "spending": [
           {
             "average": 75,
@@ -1795,6 +1900,17 @@
         "uniqueCinemas": 1,
         "uniqueFilms": 2,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 2,
+        "weekdayCounts": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "weekendCount": 0,
         "yearlyTrend": [
           {
             "cnySpend": 320,
@@ -1916,10 +2032,22 @@
           "day": 10,
           "month": 11
         },
+        "datedCount": 3,
         "dayCounts": {
           "2-10": 1,
           "4-10": 1,
           "11-10": 1
+        },
+        "dayRecordIDs": {
+          "11-10": [
+            "3"
+          ],
+          "2-10": [
+            "1"
+          ],
+          "4-10": [
+            "2"
+          ]
         },
         "dayRecords": {
           "2-10": [
@@ -2003,8 +2131,19 @@
             "month": 12
           }
         ],
+        "priceSpread": {
+          "currency": "CNY",
+          "max": 200,
+          "maxRecordID": "3",
+          "maxTitle": "C",
+          "median": 70,
+          "min": 50,
+          "minRecordID": "1",
+          "minTitle": "A"
+        },
         "rewatched": [],
         "selectedYear": 2025,
+        "specialFormatCount": 0,
         "spending": [
           {
             "average": 106.66666666666667,
@@ -2026,6 +2165,17 @@
         "uniqueCinemas": 1,
         "uniqueFilms": 3,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 3,
+        "weekdayCounts": [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weekendCount": 0,
         "yearlyTrend": [
           {
             "cnySpend": 320,
@@ -2135,10 +2285,24 @@
           "day": 5,
           "month": 3
         },
+        "datedCount": 5,
         "dayCounts": {
           "2-14": 2,
           "3-5": 2,
           "4-10": 1
+        },
+        "dayRecordIDs": {
+          "2-14": [
+            "r5",
+            "r6"
+          ],
+          "3-5": [
+            "r1",
+            "r2"
+          ],
+          "4-10": [
+            "r3"
+          ]
         },
         "dayRecords": {
           "2-14": [
@@ -2224,6 +2388,7 @@
             "month": 12
           }
         ],
+        "priceSpread": null,
         "rewatched": [
           {
             "count": 3,
@@ -2246,6 +2411,7 @@
           }
         ],
         "selectedYear": 2026,
+        "specialFormatCount": 0,
         "spending": [],
         "topCinemas": [
           {
@@ -2274,6 +2440,17 @@
         "uniqueCinemas": 3,
         "uniqueFilms": 3,
         "uniqueRegions": 1,
+        "uniqueViewingDays": 3,
+        "weekdayCounts": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          2
+        ],
+        "weekendCount": 2,
         "yearlyTrend": [
           {
             "cnySpend": 0,

@@ -185,6 +185,52 @@ fn swift_stats_and_city_visits() {
 }
 
 #[test]
+fn stats_date_precision_and_leap_years() {
+    let records = rows(&json!({"records": [
+        {"id":"b","title":"B","year":2024,"date":"2024.02.29"},
+        {"id":"a","title":"A","year":2024,"date":"2024.02.29"},
+        {"id":"c","title":"C","year":2024,"date":"2024.04.31"},
+        {"id":"d","title":"D","year":2024,"date":"2024.05.?"},
+        {"id":"e","title":"E","year":2024,"date":"2024.3.2"},
+        {"id":"f","title":"F","year":1900,"date":"1900.02.29"},
+        {"id":"g","title":"G","year":2000,"date":"2000.02.29"},
+        {"id":"h","title":"H","year":2023,"date":"2023.02.29"}
+    ]}));
+    let all = compute_stats(&records, None);
+    assert_eq!(all.weekday_counts, [0, 0, 1, 0, 2, 0, 0]);
+    assert_eq!(all.dated_count, 3);
+    assert_eq!(all.unique_viewing_days, 2);
+    assert_eq!(all.active_days, 0);
+    assert!(all.day_record_ids.is_empty());
+
+    let year = compute_stats(&records, Some(2024));
+    assert_eq!(year.unique_viewing_days, 1);
+    assert_eq!(year.dated_count, 2);
+    assert_eq!(year.active_days, 3);
+    assert_eq!(year.day_record_ids["2-29"], ["a", "b"]);
+    assert_eq!(year.day_records["2-29"], ["A", "B"]);
+}
+
+#[test]
+fn stats_price_ties_and_format_categories() {
+    let records = rows(&json!({"records": [
+        {"id":"c","title":"C","year":2026,"date":"2026.01.03","price":20,"format":"3D"},
+        {"id":"b","title":"B","year":2026,"date":"2026.01.03","price":20,"currency":" cny ","format":"2D"},
+        {"id":"a","title":"A","year":2026,"date":"2026.01.02","price":20},
+        {"id":"d","title":"D","year":2026,"date":"2026.01.01","price":40,"special":"IMAX"},
+        {"id":"e","title":"E","year":2026,"date":"2026.01.01","price":40,"format":"IMAX"},
+        {"id":"f","title":"F","year":2026,"date":"2026.01.04","price":40}
+    ]}));
+    let stats = compute_stats(&records, None);
+    assert_eq!(stats.special_format_count, 2);
+    assert_eq!(stats.weekend_count, 3);
+    let spread = stats.price_spread.unwrap();
+    assert_eq!(spread.min_record_id, "b");
+    assert_eq!(spread.max_record_id, "e");
+    assert_eq!(spread.median, 30.);
+}
+
+#[test]
 fn web_stats_partial_year_and_currency() {
     let sample = &FIX["web"];
     let records = rows(sample);

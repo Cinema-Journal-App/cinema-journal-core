@@ -5,6 +5,7 @@ use super::{
     format::{format_brand_color, format_category},
     record::approx_cny,
 };
+use chrono::{Datelike, NaiveDate};
 use serde::Serialize;
 use std::{
     cmp::Reverse,
@@ -17,6 +18,20 @@ pub struct CurrencySpend {
     pub total: f64,
     pub count: usize,
     pub average: f64,
+}
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PriceSpread {
+    pub currency: String,
+    pub min: f64,
+    #[serde(rename = "minRecordID")]
+    pub min_record_id: String,
+    pub min_title: String,
+    pub median: f64,
+    pub max: f64,
+    #[serde(rename = "maxRecordID")]
+    pub max_record_id: String,
+    pub max_title: String,
 }
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -90,16 +105,24 @@ pub struct MovieStats {
     pub unique_regions: usize,
     pub spending: Vec<CurrencySpend>,
     pub has_foreign_currency: bool,
+    pub price_spread: Option<PriceSpread>,
     pub yearly_trend: Vec<YearTrendPoint>,
     pub monthly_trend: Vec<MonthTrendPoint>,
     pub formats: Vec<FormatSlice>,
+    pub special_format_count: usize,
     pub top_cinemas: Vec<CinemaRank>,
     pub rewatched: Vec<RewatchRank>,
     pub yoy: Option<YearOverYear>,
     pub day_counts: BTreeMap<String, usize>,
     pub day_records: BTreeMap<String, Vec<String>>,
+    #[serde(rename = "dayRecordIDs")]
+    pub day_record_ids: BTreeMap<String, Vec<String>>,
     pub active_days: usize,
+    pub unique_viewing_days: usize,
     pub busiest_day: Option<BusiestDay>,
+    pub weekday_counts: [usize; 7],
+    pub weekend_count: usize,
+    pub dated_count: usize,
 }
 
 pub fn viewing_year(r: &MovieRecord) -> i32 {
@@ -131,6 +154,39 @@ fn normalized_currency(r: &MovieRecord) -> String {
         s => s.to_uppercase(),
     }
 }
+fn price_spread(records: &[&MovieRecord], currency: &str) -> Option<PriceSpread> {
+    let mut priced: Vec<_> = records
+        .iter()
+        .filter_map(|&r| {
+            let price = r.price?;
+            (normalized_currency(r) == currency).then_some((price, r))
+        })
+        .collect();
+    priced.sort_by(|(a, left), (b, right)| {
+        a.total_cmp(b)
+            .then_with(|| right.date.cmp(&left.date))
+            .then_with(|| left.id.cmp(&right.id))
+    });
+    let &(min, lowest) = priced.first()?;
+    let &(max, highest) = priced.last()?;
+    let mid = priced.len() / 2;
+    let median = if priced.len().is_multiple_of(2) {
+        priced[mid - 1].0.midpoint(priced[mid].0)
+    } else {
+        priced[mid].0
+    };
+    Some(PriceSpread {
+        currency: currency.to_owned(),
+        min,
+        min_record_id: lowest.id.clone(),
+        min_title: lowest.title.clone(),
+        median,
+        max,
+        max_record_id: highest.id.clone(),
+        max_title: highest.title.clone(),
+    })
+}
+
 fn cny_spend(r: &MovieRecord) -> f64 {
     if normalized_currency(r) == "CNY" {
         r.price.unwrap_or_default()
@@ -228,6 +284,8 @@ impl MovieStats {
         let mut regions = HashSet::new();
         let mut categories = BTreeMap::<&str, usize>::new();
         let mut days = BTreeMap::<(u8, u8), Vec<&MovieRecord>>::new();
+        let mut viewing_days = HashSet::new();
+        let mut weekday_counts = [0; 7];
         for &r in &selected {
             if let Some(price) = r.price {
                 let (total, count) = spend.entry(normalized_currency(r)).or_default();
@@ -238,6 +296,14 @@ impl MovieStats {
                 let point = &mut monthly_trend[m as usize - 1];
                 point.count += 1;
                 point.cny_spend += cny_spend(r);
+            }
+            // 热力图沿用原有月日范围，星期分布只计完整有效的公历日期。
+            if r.date.len() == 10
+                && let Ok(date) = NaiveDate::parse_from_str(&r.date, "%Y.%m.%d")
+                && date.year() > 0
+            {
+                viewing_days.insert(date);
+                weekday_counts[date.weekday().num_days_from_sunday() as usize] += 1;
             }
             if let Some(day) = year.and_then(|y| day_key(&r.date, y)) {
                 days.entry(day).or_default().push(r);
@@ -284,6 +350,11 @@ impl MovieStats {
             })
             .collect();
         formats.sort_by_key(|p| Reverse(p.count));
+        let special_format_count = formats
+            .iter()
+            .filter(|slice| !matches!(slice.category, "普通 2D" | "普通 3D" | "其他"))
+            .map(|slice| slice.count)
+            .sum();
         let unique_cinemas = by_cinema.len();
         let mut top_cinemas: Vec<_> = by_cinema
             .into_iter()
@@ -340,10 +411,12 @@ impl MovieStats {
         let active_days = days.len();
         let mut day_counts = BTreeMap::new();
         let mut day_records = BTreeMap::new();
+        let mut day_record_ids = BTreeMap::new();
         for ((m, d), mut group) in days {
             let key = format!("{m}-{d}");
             day_counts.insert(key.clone(), group.len());
             group.sort_by_key(|r| &r.id);
+            day_record_ids.insert(key.clone(), group.iter().map(|r| r.id.clone()).collect());
             day_records.insert(key, group.into_iter().map(|r| r.title.clone()).collect());
         }
         Self {
@@ -354,17 +427,26 @@ impl MovieStats {
             unique_cinemas,
             unique_regions: regions.len(),
             has_foreign_currency: spending.iter().any(|c| c.currency != "CNY"),
+            price_spread: spending
+                .first()
+                .and_then(|s| price_spread(&selected, &s.currency)),
             spending,
             yearly_trend: years.into_values().collect(),
             monthly_trend,
             formats,
+            special_format_count,
             top_cinemas,
             rewatched,
             yoy: year.and_then(|y| year_over_year(y, records, &selected)),
             day_counts,
             day_records,
+            day_record_ids,
             active_days,
+            unique_viewing_days: viewing_days.len(),
             busiest_day,
+            weekday_counts,
+            weekend_count: weekday_counts[0] + weekday_counts[6],
+            dated_count: weekday_counts.iter().sum(),
         }
     }
 }
